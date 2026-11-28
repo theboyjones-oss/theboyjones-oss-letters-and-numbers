@@ -1,5 +1,6 @@
 {
-  "_help": "Piper voices are free and generated on GitHub. To use ElevenLabs instead, add a repo secret ELEVENLABS_API_KEY and put voice ids below.",
-  "rex":  { "piper": "en_GB-northern_english_male-medium", "length_scale": 0.95, "elevenlabs_voice_id": "" },
-  "nina": { "piper": "en_GB-cori-high", "length_scale": 0.95, "elevenlabs_voice_id": "" }
+  "_help": "engine: supertonic (default, same AI voices as BookTalk), piper, or elevenlabs (needs repo secret ELEVENLABS_API_KEY and voice ids). blend mixes Supertonic voices M1-M5 / F1-F5 by weight. speed 1.0 = normal.",
+  "engine": "supertonic",
+  "rex":  { "blend": { "M5": 85, "M2": 15 }, "speed": 1.0, "steps": 10, "piper": "en_GB-northern_english_male-medium", "elevenlabs_voice_id": "" },
+  "nina": { "blend": { "F2": 65, "F1": 35 }, "speed": 1.04, "steps": 10, "piper": "en_GB-cori-high", "elevenlabs_voice_id": "" }
 }

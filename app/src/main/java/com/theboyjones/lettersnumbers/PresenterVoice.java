@@ -35,8 +35,8 @@ public class PresenterVoice implements TextToSpeech.OnInitListener {
             }
         } catch (Exception ignored) { }
         gb.sort((a, b) -> a.getName().compareTo(b.getName()));
-        rex = find(gb, new String[]{"rjs", "gbd", "gbb", "male"});
-        nina = find(gb, new String[]{"gba", "gbc", "gbg", "fis", "female"});
+        rex = find(gb, new String[]{"rjs", "gbd", "gbc", "male"});
+        nina = find(gb, new String[]{"gba", "gbg", "fis", "gbb", "female"});
         if (rex == null && !gb.isEmpty()) rex = gb.get(0);
         if (nina == null && !gb.isEmpty()) nina = gb.get(Math.min(1, gb.size() - 1));
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
