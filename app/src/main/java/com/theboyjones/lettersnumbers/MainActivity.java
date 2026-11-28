@@ -21,6 +21,17 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
+            try {
+                java.io.StringWriter sw = new java.io.StringWriter();
+                error.printStackTrace(new java.io.PrintWriter(sw));
+                String info = "Letters & Numbers " + BuildConfig.VERSION_NAME + " on " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL
+                        + ", Android " + android.os.Build.VERSION.RELEASE + "\n" + sw;
+                getSharedPreferences("crash", 0).edit().putString("last", info.length() > 6000 ? info.substring(0, 6000) : info).commit();
+            } catch (Throwable ignored) { }
+            if (previous != null) previous.uncaughtException(thread, error);
+        });
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
@@ -48,6 +59,14 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return loader.shouldInterceptRequest(request.getUrl());
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Test hook for the emulator check on GitHub: start Google sign-in automatically
+                if ("signin".equals(getIntent().getStringExtra("autotest"))) {
+                    view.postDelayed(() -> view.evaluateJavascript("window.__autoSignIn&&window.__autoSignIn()", null), 4000);
+                }
             }
 
             @Override

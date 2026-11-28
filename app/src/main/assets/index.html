@@ -589,8 +589,10 @@ const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
 try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres'])if(p[k]!=null)S[k]=p[k]}catch(e){}
 window.__appPause=()=>hush();
+window.__autoSignIn=()=>{onlineHome();setTimeout(()=>{const b=$('#gsi');if(b)b.click()},800)};
 window.appBack=()=>{if(document.body.classList.contains('playing')){setup();return true}return false};
 setup();
+try{const crash=window.AndroidApp&&AndroidApp.lastCrash&&AndroidApp.lastCrash();if(crash)setTimeout(()=>{stage.innerHTML=`<p class="kicker">Sorry about that</p><h2>The app crashed last time</h2><p class="note">Please send this report to whoever builds the app, then carry on playing.</p><p class="steps" style="-webkit-line-clamp:4">${esc(crash.split('\n').slice(0,3).join(' '))}</p><div class="row push"><button class="big" id="cr">Share crash report</button><button class="ghost" id="crx">Close</button></div>`;$('#cr').onclick=()=>AndroidApp.share(crash);$('#crx').onclick=setup},300)}catch(e){}
 if(NET.available())NET.session().then(id=>{ON.me=id}).catch(()=>{});
 fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{WORDS=a;DICT=new Set(a);const g=$('#go');if(g){g.disabled=false;g.textContent='Start'}})
   .catch(()=>{const g=$('#go');if(g)g.textContent="Couldn't load the dictionary"});

@@ -54,8 +54,8 @@ public class AppBridge {
                                 if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
                                     try {
                                         reply(GoogleIdTokenCredential.createFrom(((CustomCredential) c).getData()).getIdToken(), null);
-                                    } catch (Exception e) {
-                                        reply(null, "Couldn't read the Google sign-in");
+                                    } catch (Throwable e) {
+                                        reply(null, "Couldn't read the Google sign-in: " + e);
                                     }
                                 } else {
                                     reply(null, "Unexpected sign-in type");
@@ -64,13 +64,22 @@ public class AppBridge {
 
                             @Override
                             public void onError(GetCredentialException e) {
-                                reply(null, e instanceof GetCredentialCancellationException ? "cancelled" : String.valueOf(e.getMessage()));
+                                reply(null, e instanceof GetCredentialCancellationException ? "cancelled" : e.getClass().getSimpleName() + ": " + e.getMessage());
                             }
                         });
-            } catch (Exception e) {
-                reply(null, String.valueOf(e.getMessage()));
+            } catch (Throwable e) {
+                reply(null, "Sign-in error: " + e);
             }
         });
+    }
+
+    /** Error saved by the crash catcher in MainActivity, if the app crashed last time. Cleared once read. */
+    @JavascriptInterface
+    public String lastCrash() {
+        android.content.SharedPreferences p = activity.getSharedPreferences("crash", 0);
+        String c = p.getString("last", "");
+        p.edit().remove("last").apply();
+        return c;
     }
 
     @JavascriptInterface
