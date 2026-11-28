@@ -440,7 +440,7 @@ function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#qui
 
 /* ---------- online play (Android app; Supabase) ---------- */
 const SUPA_URL='https://rowwyhltcoaiwyyanxjm.supabase.co',SUPA_KEY='sb_publishable_fJM4V9FP95Ee_fQRICwZtg_FHt6XDBR';
-const GOOGLE_CLIENT_ID='';   /* Web client ID from Google Cloud (ends .apps.googleusercontent.com) */
+const GOOGLE_CLIENT_ID='91359591942-uqtd4f4vlsq0uk3ht8tm60lurgjjt4is.apps.googleusercontent.com';   /* Web client ID from Google Cloud (ends .apps.googleusercontent.com) */
 const APK_LINK='https://github.com/theboyjones-oss/theboyjones-oss-letters-and-numbers/releases/latest/download/LettersAndNumbers.apk';
 const ON={me:null,name:'',stats:null,game:null,oppId:null,rounds:[],skew:0,poll:null,shown:-1,ans:{},auto:null,prevOpp:null,busy:false};
 let sbc=null;const supa=()=>{if(!sbc&&window.supabase)sbc=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});return sbc};
