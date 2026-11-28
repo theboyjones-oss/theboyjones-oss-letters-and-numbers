@@ -148,6 +148,7 @@ body.t2 .more{display:none}body.t2 .res{grid-template-columns:1fr 1fr}body.t2 .b
     <section class="stage" id="stagewrap"><p class="cap" id="cap" role="button" tabindex="0" aria-live="polite" title="Tap to skip"></p><div class="sb" id="stage"></div></section>
   </main>
 </div>
+<script src="lib/supabase.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -227,13 +228,13 @@ function renderScores(show=true){scoresEl.innerHTML=show?S.names.map((n,i)=>`<di
 const label=t=>(S.seq?`Round ${S.round+1} of ${S.seq.length}`:`Practice round ${S.round+1}`)+' · '+t;
 function award(type,pts){S.score[0]+=pts[0];S.score[1]+=pts[1];S.log.push({type,pts});renderScores()}
 function footer(){const lastR=S.seq&&S.round+1>=S.seq.length;return `<div class="row push"><button class="big" id="next">${lastR?'Final scores':'Next round'}</button>${S.seq?'':'<button class="ghost" id="menu">Back to menu</button>'}</div>`}
-function bindFooter(){$('#next').onclick=()=>{S.round++;nextRound()};const m=$('#menu');if(m)m.onclick=setup;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();$('#next').click()}}}
+function bindFooter(){$('#next').onclick=()=>{if(S.online)return onlineNext(S.round);S.round++;nextRound()};const m=$('#menu');if(m)m.onclick=setup;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();$('#next').click()}}}
 
 let quitArm=null;
-$('#quit').onclick=()=>{const q=$('#quit');if(q.dataset.armed){clearTimeout(quitArm);delete q.dataset.armed;setup();return}q.dataset.armed=1;q.textContent='Sure?';quitArm=setTimeout(()=>{delete q.dataset.armed;q.textContent='Menu'},3000)};
+$('#quit').onclick=()=>{const q=$('#quit');if(q.dataset.armed){clearTimeout(quitArm);delete q.dataset.armed;if(S.online&&ON.game){NET.rpc('leave_game',{p_game:ON.game.id}).catch(()=>{})}setup();return}q.dataset.armed=1;q.textContent='Sure?';quitArm=setTimeout(()=>{delete q.dataset.armed;q.textContent='Menu'},3000)};
 
 /* ---------- setup ---------- */
-function setup(){S.tok++;hush();caption(null);stopClock();clearInterval(spin);keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');
+function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.opp=ON.prevOpp&&ON.prevOpp!=='online'?ON.prevOpp:'medium'}S.tok++;hush();caption(null);stopClock();clearInterval(spin);keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');
   const q=$('#quit');q.hidden=true;delete q.dataset.armed;q.textContent='Menu';
   const b=store.get();
   const seg=(k,opts)=>opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('');
@@ -242,9 +243,9 @@ function setup(){S.tok++;hush();caption(null);stopClock();clearInterval(spin);ke
   <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 seconds'],[45,'45 seconds'],[60,'60 seconds']])}</div></div>
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
-  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><span class="note">${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
+  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><span class="note">${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
   stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
-  $('#go').onclick=start;
+  $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};
 }
 function start(){audio();
   if(!solo()){S.n1=$('#n1').value.trim()||'Player 1';S.n2=$('#n2').value.trim()||'Player 2';if(S.n1===S.n2)S.n2+=' (2)'}
@@ -426,15 +427,163 @@ async function conundrumRound(){const tk=S.tok;tiles(Array(9).fill(''));setClock
 /* ---------- finale ---------- */
 function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#quit').hidden=true;
   const[a,b]=S.score;const win=a===b?null:a>b?0:1;
-  if(solo()){const st=store.get();if(!st.game||a>st.game){st.game=a;store.set(st)}}
+  if(solo()&&!S.online){const st=store.get();if(!st.game||a>st.game){st.game=a;store.set(st)}}
+  if(S.online&&ON.game){stopOnline();NET.rpc('finish',{p_game:ON.game.id,p_winner:win==null?null:win===0?ON.me:ON.oppId}).catch(()=>{})}
   const sum=t=>S.log.filter(r=>r.type===t).reduce((s,r)=>[s[0]+r.pts[0],s[1]+r.pts[1]],[0,0]);
   stage.innerHTML=`<h2>${win==null?`A draw at ${a} each`:solo()?(win===0?`You win, ${a} to ${b}`:`${esc(S.names[1])} wins, ${b} to ${a}`):`${esc(S.names[win])} wins, ${Math.max(a,b)} to ${Math.min(a,b)}`}</h2>
   <div class="final"><span></span><span class="h">${esc(S.names[0])}</span><span class="h">${esc(S.names[1])}</span>
   ${['Letters','Numbers','Conundrum'].map(t=>{const x=sum(t);return `<span>${t}</span><b>${x[0]}</b><b>${x[1]}</b>`}).join('')}
   <span class="t">Total</span><b class="t">${a}</b><b class="t">${b}</b></div>
-  <div class="row push"><button class="big" id="again">Play again</button><button class="ghost" id="menu">Change settings</button></div>`;
+  <div class="row push"><button class="big" id="again">${S.online?'Play online again':'Play again'}</button><button class="ghost" id="menu">Change settings</button></div>`;
   say([solo()?(win==null?'f_draw':win===0?'f_win':'f_lose'):(win==null?'f_draw':'f_friend'),'goodbye','nina_bye']);
-  if(win===0)ding();$('#again').onclick=start;$('#menu').onclick=setup}
+  if(win===0)ding();$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup}
+
+/* ---------- online play (Android app; Supabase) ---------- */
+const SUPA_URL='https://rowwyhltcoaiwyyanxjm.supabase.co',SUPA_KEY='sb_publishable_fJM4V9FP95Ee_fQRICwZtg_FHt6XDBR';
+const GOOGLE_CLIENT_ID='';   /* Web client ID from Google Cloud (ends .apps.googleusercontent.com) */
+const APK_LINK='https://github.com/theboyjones-oss/theboyjones-oss-letters-and-numbers/releases/latest/download/LettersAndNumbers.apk';
+const ON={me:null,name:'',stats:null,game:null,oppId:null,rounds:[],skew:0,poll:null,shown:-1,ans:{},auto:null,prevOpp:null,busy:false};
+let sbc=null;const supa=()=>{if(!sbc&&window.supabase)sbc=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});return sbc};
+const NET=window.NET_OVERRIDE||{
+  available:()=>!!(window.AndroidApp&&window.supabase),
+  async session(){const s=supa();if(!s)return null;const{data}=await s.auth.getSession();return data.session?data.session.user.id:null},
+  async signIn(){if(!GOOGLE_CLIENT_ID)throw new Error("Google sign-in isn't switched on yet. It needs the Google Cloud set-up step.");
+    const raw=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const hashed=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const token=await new Promise((res,rej)=>{window.__googleResult=(t,e)=>t?res(t):rej(new Error(e==='cancelled'?'Sign-in cancelled.':(e||'Sign-in failed.')));AndroidApp.signIn(GOOGLE_CLIENT_ID,hashed)});
+    const{data,error}=await supa().auth.signInWithIdToken({provider:'google',token,nonce:raw});if(error)throw error;return data.user.id},
+  async signOut(){await supa().auth.signOut()},
+  async rpc(fn,args){const{data,error}=await supa().rpc(fn,args||{});if(error)throw new Error(error.message);return data},
+  async profiles(ids){const{data,error}=await supa().from('profiles').select('id,name,played,won').in('id',ids);if(error)throw error;return data},
+  async rename(id,name){const{error}=await supa().from('profiles').update({name}).eq('id',id);if(error)throw error},
+  async game(id){const{data,error}=await supa().from('games').select('id,code,status,host,guest,clock,rounds,round,round_start,left_by').eq('id',id).single();if(error)throw error;return data},
+  async answers(id,round){const{data,error}=await supa().from('answers').select('player,answer,created_at').eq('game_id',id).eq('round',round);if(error)throw error;return data},
+  async answer(id,round,player,answer){const{error}=await supa().from('answers').insert({game_id:id,round,player,answer});if(error&&error.code!=='23505')throw error},
+  share(text){if(window.AndroidApp)AndroidApp.share(text)}
+};
+const sNow=()=>Date.now()+ON.skew;
+const errText=e=>String(e&&e.message||e||'Something went wrong').replace(/^Error:\s*/,'');
+function stopOnline(){clearInterval(ON.poll);ON.poll=null;clearTimeout(ON.auto);ON.busy=false}
+
+/* the same rounds for both players: drawn once, stored with the game */
+function makeRounds(){const vow=pile(VW),con=pile(CW),words=shuffle(CON).slice(0,1);
+  return [...'LLNLLNC'].map(t=>{
+    if(t==='L'){const nv=[3,4,4,4,5][rand(5)],v=pile(VW).slice(0,nv),c=pile(CW).slice(0,9-nv);return{t,letters:shuffle(v.concat(c)).join('')}}
+    if(t==='N'){const nb=[0,1,1,2,2,2,2,3,3,4][rand(10)];return{t,nums:shuffle([25,50,75,100]).slice(0,nb).concat(shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nb)),target:101+rand(899)}}
+    const word=words[0];let sc;do sc=shuffle([...word]).join('');while(sc===word||(DICT&&DICT.has(sc)));return{t,word,sc}})}
+
+function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
+  const back='<button class="ghost" id="back">Back</button>';
+  if(!NET.available()){stage.innerHTML=`<p class="kicker">Play online</p><h2>Online play is in the Android app</h2><p class="note">Install the app to sign in with Google and play friends or random opponents.</p><div class="row push">${back}</div>`;$('#back').onclick=setup;return}
+  const tk=S.tok;
+  if(!ON.me){stage.innerHTML=`<p class="kicker">Play online</p><h2>Sign in to play online</h2><p class="note">Use your Google account to challenge a friend with an invite code, or play someone at random.</p><p class="err" id="oerr">${esc(msg||'')}</p><div class="row push"><button class="big" id="gsi">Sign in with Google</button>${back}</div>`;
+    $('#back').onclick=setup;$('#gsi').onclick=async()=>{audio();const b=$('#gsi');b.disabled=true;b.textContent='Signing in…';
+      try{ON.me=await NET.signIn();ON.name='';onlineHome()}catch(e){if(tk===S.tok)onlineHome(errText(e))}};return}
+  stage.innerHTML=`<p class="kicker">Play online · ${S.time} second clock</p><h2>Hi${ON.name?', '+esc(ON.name):''}!</h2>
+  <p class="note" id="ostats">${ON.stats?`Played ${ON.stats.played} · Won ${ON.stats.won}`:'Loading your stats…'}</p>
+  <div class="row"><button class="big" id="rnd">Random opponent</button><button class="big" id="inv">Invite a friend</button></div>
+  <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
+  <p class="err" id="oerr">${esc(msg||'')}</p>
+  <div class="row push">${back}<button class="ghost" id="so">Sign out</button></div>`;
+  $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}ON.me=null;ON.stats=null;onlineHome()};
+  $('#rnd').onclick=()=>{audio();findRandom()};$('#inv').onclick=()=>{audio();makeInvite()};
+  $('#jf').onsubmit=async e=>{e.preventDefault();audio();const c=$('#code').value.trim().toUpperCase();if(c.length<6){$('#oerr').textContent='Codes are six characters.';return}
+    try{const id=await NET.rpc('join_invite',{p_code:c});startOnline(id)}catch(err){$('#oerr').textContent=errText(err)}};
+  NET.profiles([ON.me]).then(p=>{if(tk!==S.tok||!p[0])return;ON.name=p[0].name;ON.stats=p[0];$('h2').textContent=`Hi, ${p[0].name}!`;$('#ostats').textContent=`Played ${p[0].played} · Won ${p[0].won}`}).catch(()=>{})}
+
+async function findRandom(){const tk=S.tok,rounds=makeRounds(),t0=Date.now();
+  stage.innerHTML=`<p class="kicker">Random opponent · ${S.time} second clock</p><h2>Looking for an opponent…</h2><p class="note" id="wait">Searching. Anyone else looking for a ${S.time} second game will be matched with you.</p><div class="row push"><button class="ghost" id="cx">Cancel</button></div>`;
+  $('#cx').onclick=()=>{NET.rpc('cancel_match').catch(()=>{});onlineHome()};
+  while(tk===S.tok){let id=null;try{id=await NET.rpc('find_match',{p_clock:S.time,p_rounds:rounds})}catch(e){if(tk===S.tok)return onlineHome(errText(e))}
+    if(tk!==S.tok)return;if(id)return startOnline(id);
+    const s=Math.round((Date.now()-t0)/1000);if(s>=120){NET.rpc('cancel_match').catch(()=>{});return onlineHome('Nobody else is searching right now. Try inviting a friend instead.')}
+    const w=$('#wait');if(w)w.textContent=`Searching for ${s} seconds…`;await sleep(2000)}}
+
+async function makeInvite(){const tk=S.tok;let r;
+  try{r=await NET.rpc('create_invite',{p_clock:S.time,p_rounds:makeRounds()})}catch(e){return onlineHome(errText(e))}
+  if(tk!==S.tok)return;const row=Array.isArray(r)?r[0]:r,code=row.invite_code,id=row.game_id;
+  tiles([...code.toLowerCase(),'','',''],'all','reveal');
+  const text=`Play me at Letters & Numbers! Open the app, choose Play online and enter code ${code}. Get the app: ${APK_LINK}`;
+  stage.innerHTML=`<p class="kicker">Invite a friend · ${S.time} second clock</p><h2>Your code is ${esc(code)}</h2><p class="note">Send it to a friend. The game starts as soon as they join.</p>
+  <div class="row push"><button class="big" id="sh">Share invite</button><button class="ghost" id="cx">Cancel</button></div>`;
+  $('#sh').onclick=()=>NET.share(text);$('#cx').onclick=()=>{NET.rpc('cancel_match').catch(()=>{});onlineHome()};
+  while(tk===S.tok){await sleep(2000);if(tk!==S.tok)return;try{const g=await NET.game(id);if(g.status==='playing')return startOnline(id)}catch(e){}}}
+
+async function startOnline(id){const tk=++S.tok;stopOnline();hush();
+  try{const t0=Date.now(),st=await NET.rpc('server_time'),t1=Date.now();ON.skew=Date.parse(st)-(t0+t1)/2;
+    ON.game=await NET.game(id);ON.oppId=ON.game.host===ON.me?ON.game.guest:ON.game.host;
+    const ps=await NET.profiles([ON.me,ON.oppId]);const opp=ps.find(p=>p.id===ON.oppId),mine=ps.find(p=>p.id===ON.me);if(mine)ON.name=mine.name;
+    if(tk!==S.tok)return;
+    if(!S.online)ON.prevOpp=S.opp;S.online=true;S.opp='online';S.names=['You',opp?opp.name:'Opponent'];S.time=ON.game.clock;
+    ON.rounds=ON.game.rounds;S.seq=ON.rounds.map(r=>r.t);S.score=[0,0];S.log=[];ON.shown=-1;ON.ans={};
+    $('#quit').hidden=false;document.body.classList.add('playing');renderScores();
+    tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Online game</p><h2>You v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock. Get ready!</p>`;
+    say(['welcome','nina_hello']);ON.poll=setInterval(onlineTick,1000);onlineTick()}catch(e){if(tk===S.tok)onlineHome(errText(e))}}
+
+async function onlineTick(){if(ON.busy||!ON.game)return;ON.busy=true;
+  try{const g=await NET.game(ON.game.id);ON.game=g;
+    if(g.status==='abandoned'){stopOnline();stopClock();hush();return onlineEnded(g.left_by===ON.me?'You left the game.':`${S.names[1]} left the game.`)}
+    if(g.round!==ON.shown&&g.round>=0&&g.round<ON.rounds.length&&S.online){ON.shown=g.round;onlineRound(g.round,Date.parse(g.round_start))}
+  }catch(e){}finally{ON.busy=false}}
+
+function onlineEnded(msg){S.online=false;$('#quit').hidden=true;stage.innerHTML=`<p class="kicker">Online game</p><h2>${esc(msg)}</h2><div class="row push"><button class="big" id="oh">Play online again</button><button class="ghost" id="menu">Menu</button></div>`;$('#oh').onclick=()=>onlineHome();$('#menu').onclick=setup}
+
+const waitUntil=async(t,tk)=>{while(sNow()<t){if(tk!==S.tok)return false;await sleep(Math.min(250,t-sNow()))}return tk===S.tok};
+async function getAns(r){const a=await NET.answers(ON.game.id,r);const m={};for(const x of a)m[x.player]=x;return m}
+async function submit(r,ans){for(let i=0;i<3;i++){try{await NET.answer(ON.game.id,r,ON.me,ans);return true}catch(e){await sleep(600)}}return false}
+async function waitBoth(r,until,tk,stopIf){while(tk===S.tok){let m={};try{m=await getAns(r)}catch(e){}if(m[ON.me]&&m[ON.oppId])return m;if(stopIf&&stopIf(m))return m;if(sNow()>until)return m;await sleep(1000)}return null}
+
+async function onlineRound(r,start){const tk=++S.tok,R=ON.rounds[r],T=S.time;S.round=r;clearTimeout(ON.auto);keyFn=null;stopClock();setClock(T);
+  const kind={L:'Letters',N:'Numbers',C:'Conundrum'}[R.t],prev=r?ON.rounds[r-1].t:null;
+  if(R.t==='N')numsBoard('',[]);else tiles(Array(9).fill(''));
+  stage.innerHTML=`<p class="kicker">${label(kind)}</p><h2>${r?'Get ready…':'You v '+esc(S.names[1])}</h2><p class="note">${r?'':'Get ready! '}Both players get the same ${R.t==='L'?'letters':R.t==='N'?'numbers':'conundrum'} at the same moment.</p>`;
+  say(R.t==='L'?['letters_start']:R.t==='N'?(prev==='N'?['nina_takes']:['handoff_n','nina_takes','big_'+R.nums.filter(n=>n>=25).length]):['conundrum']);
+  if(!await waitUntil(start,tk))return;
+  const left=Math.max(1,T-(sNow()-start)/1000),endAt=start+(T+7)*1000;
+  if(R.t==='L'){
+    const L=R.letters,c=cnt(L),valid=WORDS.filter(w=>w.length>1&&fits(w,c)).sort((a,b)=>b.length-a.length);tiles([...L]);say(['clock_'+T]);
+    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Find the longest word</h2><form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="Your word" aria-label="Your word"><button class="big" id="lk">Lock in</button></form><p class="err" id="hint"></p>`;
+    const w=$('#w');w.focus();let sent=false;
+    const send=async()=>{if(sent)return;sent=true;stopClock();w.disabled=true;$('#lk').disabled=true;$('#hint').className='note';$('#hint').textContent=`Locked in. Waiting for ${S.names[1]}…`;
+      await submit(r,{w:w.value.toLowerCase().replace(/[^a-z]/g,'')});const m=await waitBoth(r,endAt+4000,tk);if(!m||tk!==S.tok)return;
+      const opp=m[ON.oppId];lettersResult(L,[w.value,opp?opp.answer.w:''],valid);onlineFooter(r)};
+    w.oninput=()=>{if(!sent&&!$('#hint').classList.contains('grace-msg')){const v=w.value.toLowerCase().replace(/[^a-z]/g,'');$('#hint').textContent=v&&!fits(v,c)?"That uses letters that aren't on the board.":''}};
+    $('#f').onsubmit=e=>{e.preventDefault();const v=w.value.toLowerCase().replace(/[^a-z]/g,'');if(v&&!fits(v,c)){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');return}send()};
+    startClock(()=>{if(!sent)grace(send,$('#hint'))},null,T);tLeft=left;
+  }else if(R.t==='N'){
+    const{nums,target}=R,all=solve(nums),opt=nearest(all,target);numsBoard(target,nums);say(['t_'+target,'n_clock_'+T]);
+    stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2 id="nh">Get as close to ${target} as you can</h2><div id="bld" style="display:contents"></div>`;
+    let sent=false,B;const send=async()=>{if(sent)return;sent=true;stopClock();B.stop();const a=B.get();
+      stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>Locked in${a?': '+a.v:''}</h2><p class="note">Waiting for ${esc(S.names[1])}…</p>`;
+      await submit(r,a?{v:a.v,e:a.e}:{v:null});const m=await waitBoth(r,endAt+4000,tk);if(!m||tk!==S.tok)return;
+      const o=m[ON.oppId]&&m[ON.oppId].answer,oa=o&&Number.isInteger(o.v)?{v:o.v,e:String(o.e||''),d:Math.abs(o.v-target)}:null;
+      numbersResult(nums,target,[a,oa],opt);onlineFooter(r)};
+    B=builder($('#bld'),nums,target,'Lock in',send);startClock(()=>{if(!sent)grace(send,$('#nh'),'n_grace')},null,T);tLeft=left;
+  }else{
+    const{word,sc}=R,c=cnt(word);tiles([...sc]);let done=false,mine=null;
+    const ok=g=>{g=String(g||'').toLowerCase().replace(/[^a-z]/g,'');return g.length===9&&fits(g,c)&&(g===word||DICT.has(g))};
+    stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2><form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Nine-letter word" aria-label="Your answer"><button class="big" id="bz">Buzz</button></form><p class="err" id="hint">One guess each. First correct answer wins.</p>`;
+    const w=$('#w');w.focus();
+    const finish=m=>{if(done||tk!==S.tok)return;done=true;stopClock();
+      const rows=Object.values(m).filter(x=>ok(x.answer.g)).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));
+      const win=rows.length?(rows[0].player===ON.me?0:1):null,pts=[0,0];if(win!=null){pts[win]=10;ding()}award('Conundrum',pts);
+      const how=[ON.me,ON.oppId].map(p=>{const x=m[p];if(!x)return'No answer';const t=Math.max(0,Math.floor((Date.parse(x.created_at)-start)/1000));return ok(x.answer.g)?`Buzzed at ${t}s with ${String(x.answer.g).toUpperCase()}`:`Wrong guess: ${String(x.answer.g||'').toUpperCase()||'(blank)'}`});
+      tiles([...word],'all','reveal');say(win==null?['c_nobody']:[win===0?'c_right':'c_cpu']);
+      stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${win==null?'Nobody got it':win===0?'You get it':esc(S.names[1])+' gets it'}</h2>
+      <div class="res">${S.names.map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i])}</span></div>`).join('')}</div>
+      <div class="best"><p>The word was</p><div class="words"><span>${esc(word)}</span></div></div>${footer()}`;bindFooter();onlineFooter(r)};
+    $('#f').onsubmit=async e=>{e.preventDefault();if(mine||done)return;mine=w.value;w.disabled=true;$('#bz').disabled=true;
+      if(!ok(mine)){say(['c_wrong']);beep(150,.4,.1,'sawtooth')}$('#hint').textContent=ok(mine)?'Buzzed in! Checking who was first…':`Wrong, I'm afraid. ${S.names[1]} can still answer.`;
+      await submit(r,{g:mine.toLowerCase().replace(/[^a-z]/g,'')})};
+    startClock(async()=>{const m=await waitBoth(r,sNow()+3000,tk);if(m)finish(m)},null,T);tLeft=left;
+    (async()=>{while(!done&&tk===S.tok){await sleep(1000);let m;try{m=await getAns(r)}catch(e){continue}
+      if(Object.values(m).some(x=>ok(x.answer.g))||(m[ON.me]&&m[ON.oppId]))return finish(m)}})();
+  }}
+
+function onlineFooter(r){const last=r+1>=ON.rounds.length;
+  if(!last)ON.auto=setTimeout(()=>{if(S.online&&ON.shown===r)onlineNext(r)},25000)}
+function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnline();return finale()}
+  const b=$('#next');if(b){b.disabled=true;b.textContent='Next round coming…'}NET.rpc('advance',{p_game:ON.game.id,p_from:r}).catch(()=>{})}
 
 const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing'))B.classList.add('t3')}}};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
@@ -442,6 +591,7 @@ try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mo
 window.__appPause=()=>hush();
 window.appBack=()=>{if(document.body.classList.contains('playing')){setup();return true}return false};
 setup();
+if(NET.available())NET.session().then(id=>{ON.me=id}).catch(()=>{});
 fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{WORDS=a;DICT=new Set(a);const g=$('#go');if(g){g.disabled=false;g.textContent='Start'}})
   .catch(()=>{const g=$('#go');if(g)g.textContent="Couldn't load the dictionary"});
 }

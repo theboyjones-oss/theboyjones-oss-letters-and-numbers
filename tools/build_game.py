@@ -15,5 +15,7 @@ fonts = ''.join(f"@font-face{{font-family:'{f}';src:url(fonts/{fn}.woff2) format
 app = re.sub(r'<link rel="preconnect"[^>]*>\n', '', page)
 app = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '<style>' + fonts + '</style>', app)
 assert 'googleapis' not in app
+app = app.replace('<script>\n{', '<script src="lib/supabase.js"></script>\n<script>\n{', 1)
+assert 'lib/supabase.js' in app
 open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w').write(app)
 print('built', len(page) // 1024, 'KB')

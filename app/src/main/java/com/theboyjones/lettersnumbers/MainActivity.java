@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
 
         voice = new PresenterVoice(this, web);
         web.addJavascriptInterface(voice, "AndroidTTS");
+        web.addJavascriptInterface(new AppBridge(this, web), "AndroidApp");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
