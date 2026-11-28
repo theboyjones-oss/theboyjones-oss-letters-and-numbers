@@ -9,3 +9,17 @@ Every push to `main` builds a signed APK and publishes it as the latest release.
 All builds are signed with the same key (`app/release.jks`), so each new APK installs over the previous one.
 
 `web/` holds the browser version of the same game.
+
+## Presenters
+
+Rex hosts and Nina runs the numbers round. Every line they can say is in `voices/build_script.py`
+(run it to rebuild `voices/script.json`). The build turns each line into a voice clip:
+
+- **Default:** free Piper neural voices, made on GitHub during the build (`voices/config.json` picks them).
+- **ElevenLabs:** add a repo secret `ELEVENLABS_API_KEY` and fill in both `elevenlabs_voice_id` values in `voices/config.json`.
+
+Clips are cached, so they are only remade when the script or voice settings change. Any line without a clip falls back to the phone's own British voices.
+
+## Editing the game
+
+Edit `web/game.src.html`, then run `python3 tools/build_game.py` to rebuild `web/index.html` and the app's copy.

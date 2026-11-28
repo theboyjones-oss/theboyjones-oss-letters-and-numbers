@@ -1,0 +1,5 @@
+{
+  "_help": "Piper voices are free and generated on GitHub. To use ElevenLabs instead, add a repo secret ELEVENLABS_API_KEY and put voice ids below.",
+  "rex":  { "piper": "en_GB-northern_english_male-medium", "length_scale": 0.95, "elevenlabs_voice_id": "" },
+  "nina": { "piper": "en_GB-cori-high", "length_scale": 0.95, "elevenlabs_voice_id": "" }
+}

@@ -14,6 +14,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # ---- Presenter voices: only regenerated when the script, voice settings or generator change ----
+      - name: Restore voice clips
+        id: voices
+        uses: actions/cache@v4
+        with:
+          path: app/src/main/assets/voice
+          key: voices-${{ hashFiles('voices/script.json', 'voices/config.json', 'voices/make_voices.py') }}-${{ secrets.ELEVENLABS_API_KEY != '' }}
+
+      - uses: actions/setup-python@v5
+        if: steps.voices.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Generate voice clips
+        if: steps.voices.outputs.cache-hit != 'true'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q piper-tts==1.8.0
+          python voices/make_voices.py
+
+      - name: Upload voice clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-clips
+          path: app/src/main/assets/voice
+
+      # ---- Android app ----
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

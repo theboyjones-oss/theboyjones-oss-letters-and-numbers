@@ -16,6 +16,7 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private PresenterVoice voice;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -38,6 +39,9 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
+
+        voice = new PresenterVoice(this, web);
+        web.addJavascriptInterface(voice, "AndroidTTS");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -78,7 +82,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        web.evaluateJavascript("window.__appPause&&window.__appPause()", null);
         web.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (voice != null) voice.shutdown();
+        web.destroy();
+        super.onDestroy();
     }
 
     @Override
