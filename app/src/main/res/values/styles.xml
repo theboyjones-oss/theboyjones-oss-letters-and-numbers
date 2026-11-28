@@ -1,0 +1,9 @@
+<resources>
+    <color name="cobalt">#16339F</color>
+    <color name="cobalt_dark">#0F2780</color>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cobalt_dark</item>
+        <item name="android:statusBarColor">@color/cobalt</item>
+        <item name="android:navigationBarColor">@color/cobalt_dark</item>
+    </style>
+</resources>

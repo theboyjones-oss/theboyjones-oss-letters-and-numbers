@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letters & Numbers</title>
+<style>@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-600.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-700.woff2) format('woff2');font-weight:700;font-display:swap}</style>
+<style>
+/* VOICE: bright teatime game show, cheeky and quick, never corporate
+   IDEA: the studio set: a lit board of tiles beside a big round clock
+   PICTURE: the board itself, 9 white letter tiles or 6 number cards under an orange target, the clock draining
+   COLOUR and TYPE: cobalt ground, white tiles, tangerine accent, sky support; Archivo Black tiles, Archivo body
+   LAYOUT: one screen, never scrolls: slim header, board + clock, controls fill the rest; side by side when wide */
+:root{color-scheme:dark;--bg:#16339f;--panel:#0c2172;--deep:#071552;--tile:#fff;--tink:#0b1640;--ink:#fff;--mute:#c3d0ff;--acc:#ff7a1a;--accd:#b84f00;--sky:#8cbcff;--good:#84ffb0;--bad:#ff9a9a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+html{background:#0f2780;height:100%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(120% 70% at 50% -10%,#3157d8 0,var(--bg) 55%,#0f2780 100%);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+.wrap{height:100%;max-width:1280px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(3vw,10px) max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.top{flex:none;display:flex;align-items:center;gap:8px;min-height:40px}
+h1{font:400 clamp(19px,2.6vw,30px)/1 "Archivo Black",sans-serif;margin:0;margin-right:auto;white-space:nowrap}
+.scores{display:flex;gap:6px;margin-right:auto}
+.chip{display:flex;align-items:baseline;gap:7px;background:var(--deep);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.chip span{font-size:13px;color:var(--mute);max-width:11ch;overflow:hidden;text-overflow:ellipsis}
+.chip b{font:400 19px "Archivo Black";color:var(--acc)}
+.tools{display:flex;gap:6px;flex:none}
+.icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;cursor:pointer;padding:0}
+.icon svg{width:20px;height:20px}
+.main{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
+.set{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.4vh,16px);background:linear-gradient(#0f2786,var(--panel));border-radius:20px;padding:clamp(10px,1.8vw,22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 30px rgba(3,10,50,.4)}
+.board{width:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(3px,.9cqi,9px)}
+.tile{aspect-ratio:1/1.15;display:grid;place-items:center;background:var(--tile);color:var(--tink);border-radius:clamp(5px,1cqi,9px);font:400 clamp(17px,6cqi,50px)/1 "Archivo Black";box-shadow:0 4px 0 #8ea2e6,0 7px 12px rgba(0,0,0,.25)}
+.tile.empty{background:rgba(255,255,255,.07);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.tile.pop{animation:flip .35s both;animation-delay:var(--d,0ms)}
+.board.reveal .tile{background:var(--acc);color:#2a1000;box-shadow:0 4px 0 var(--accd)}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.board.nums{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.2cqi,12px)}
+.target{grid-column:1/-1;justify-self:center;background:#040b30;color:var(--acc);font:400 clamp(36px,11cqi,92px)/1 "Archivo Black";padding:.1em .35em .14em;border-radius:12px;letter-spacing:.06em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 30px rgba(255,122,26,.15);min-width:4.2ch;text-align:center;margin-bottom:clamp(2px,1cqi,10px)}
+.ncard{display:grid;place-items:center;aspect-ratio:1/.82;border:0;padding:0;background:var(--tile);color:var(--tink);border-radius:10px;font:400 clamp(17px,6.2cqi,46px)/1 "Archivo Black";box-shadow:0 4px 0 #8ea2e6}
+.ncard.sm{font-size:clamp(13px,4.2cqi,32px)}
+button.ncard{cursor:pointer}
+.ncard.on{outline:4px solid var(--acc);outline-offset:2px}
+.ncard.hit{background:var(--acc);color:#241000;box-shadow:0 4px 0 var(--accd)}
+.ncard.empty{background:rgba(255,255,255,.07);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.clock{position:relative;flex:none;height:clamp(58px,11vh,150px);aspect-ratio:1}
+.clock svg{width:100%;height:100%;display:block}
+.clock b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(20px,4.4vh,54px) "Archivo Black"}
+.clock.hot b{color:var(--acc)}
+.clock.grace #ring{stroke:#ff4d6d}.clock.grace b{color:#ff8fa3}
+.grace-msg{color:#ffb3c0;font-weight:700}
+#ring{transition:stroke-dashoffset .1s linear}
+.stage{min-height:0;overflow:auto;background:rgba(4,12,60,.35);border-radius:20px;padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
+.stage>*{margin:0}
+.kicker{color:var(--sky);font-weight:600;font-size:14px}
+.kicker+h2{margin-top:-6px}
+h2{font:400 clamp(19px,2.4vw,28px)/1.1 "Archivo Black";text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.push{margin-top:auto}
+.big{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#241000;font:400 17px "Archivo Black";box-shadow:0 4px 0 var(--accd);cursor:pointer;white-space:nowrap}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accd)}
+.big:disabled{opacity:.35;cursor:default;transform:none}
+.big.sq{min-width:58px;font-size:22px;padding:0 10px;flex:1 1 0}
+.ghost{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;cursor:pointer;font-weight:600;white-space:nowrap}
+.ghost:disabled{opacity:.35}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.note{color:var(--mute);font-size:14px}
+.lab{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.seg button{min-height:42px;padding:0 10px;border-radius:999px;border:2px solid rgba(255,255,255,.3);background:transparent;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--tink);border-color:#fff}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.names[hidden]{display:none}
+.names label{display:grid;gap:3px;font-weight:600;font-size:13px}
+.names input{min-height:44px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:var(--tink);font-size:16px;width:100%}
+.entry{display:flex;gap:8px}.entry .big{flex:none}
+.entry input{flex:1 1 0;width:0;min-height:52px;border-radius:12px;border:0;padding:0 14px;background:#fff;color:var(--tink);font:400 22px "Archivo Black";text-transform:uppercase;letter-spacing:.08em}
+.entry input.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.res .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px}
+.res .who{font-weight:700;font-size:15px}
+.res .pts{grid-row:span 2;align-self:center;font:400 24px "Archivo Black";color:var(--acc);white-space:nowrap}
+.res .what{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.res .what strong{color:#fff;letter-spacing:.04em}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.best{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 12px;font-size:15px}
+.best p{margin:0}
+.words{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.words span{background:#fff;color:var(--tink);border-radius:6px;padding:1px 7px;font:400 13px "Archivo Black";letter-spacing:.05em;text-transform:uppercase}
+.ops{display:flex;gap:6px}
+.op{flex:1 1 0;min-height:48px;border:0;border-radius:10px;background:var(--sky);color:var(--tink);font:400 22px "Archivo Black";cursor:pointer}
+.op.on{background:var(--acc);color:#241000}
+.ops .ghost{padding:0 10px}
+.steps{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.closest{font-weight:600;margin-right:auto}
+.closest b{color:var(--acc);font:400 22px "Archivo Black"}
+.err{color:var(--bad);font-size:14px;min-height:1.4em}
+.buzzers{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.buzz{min-height:64px;border:0;border-radius:18px;background:var(--acc);color:#241000;font:400 clamp(18px,2.4vw,26px) "Archivo Black";box-shadow:0 6px 0 var(--accd);cursor:pointer}
+.buzz small{display:block;font:600 14px Archivo}
+.buzz:disabled{opacity:.3}
+.final{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;font-size:15px;background:rgba(0,0,0,.2);border-radius:12px;padding:10px 14px}
+.final b{text-align:right;font-variant-numeric:tabular-nums}
+.final .h{color:var(--mute);font-weight:600;text-align:right}
+.final .t{border-top:1px solid rgba(255,255,255,.2);padding-top:4px;font-weight:700}
+@media(min-aspect-ratio:5/4){.main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.clock{height:clamp(70px,24vh,200px)}.clock b{font-size:clamp(24px,8vh,64px)}}
+@media(max-width:520px){body.playing h1{display:none}}
+@media(max-height:430px){.top{min-height:34px}.wrap{gap:6px}.big{min-height:42px}.op{min-height:42px}.entry input{min-height:44px}}
+body.t1 .stage{gap:6px;padding:10px 12px}body.t1 .kicker,body.t1 .stage .note:not(.keep){display:none}body.t1 .kicker+h2{margin-top:0}body.t1 h2{font-size:18px}body.t1 .res .r{padding:5px 10px}body.t1 .res .pts{font-size:20px}body.t1 .seg button{min-height:36px}
+body.t2 .more{display:none}body.t2 .res{grid-template-columns:1fr 1fr}body.t2 .big{min-height:40px}body.t2 .op{min-height:40px}body.t2 .lab{margin-bottom:2px}body.t2 .best{padding:5px 10px}body.t2 .wrap,body.t2 .main{gap:6px}
+@media(prefers-reduced-motion:reduce){.tile.pop,.entry input.shake{animation:none}#ring{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Letters &amp; Numbers</h1>
+    <div class="scores" id="scores"></div>
+    <div class="tools">
+      <button class="icon" id="mute" type="button" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path id="slash" d="M16 9l6 6M22 9l-6 6" display="none"/></svg></button>
+      <button class="ghost" id="quit" type="button" hidden>Menu</button>
+    </div>
+  </header>
+  <main class="main">
+    <section class="set" aria-label="Board and clock">
+      <div class="board" id="board"></div>
+      <div class="clock" id="clock">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="57" fill="#061245"/>
+          <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="11"/>
+          <circle id="ring" cx="60" cy="60" r="47" fill="none" stroke="#ff7a1a" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="295.3" stroke-dashoffset="0"/>
+        </svg>
+        <b id="secs">30</b>
+      </div>
+    </section>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const board=$('#board'),stage=$('#stage'),secsEl=$('#secs'),ring=$('#ring'),clockEl=$('#clock'),scoresEl=$('#scores');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const cnt=s=>{const c=new Array(26).fill(0);for(const ch of s)c[ch.charCodeAt(0)-97]++;return c};
+const fits=(w,c)=>{const k=c.slice();for(const ch of w){const i=ch.charCodeAt(0)-97;if(i<0||i>25||--k[i]<0)return false}return true};
+const CON="abdominal abruptest absolutes absurdest acclaimed acclimate according acrobatic addiction advantage adversest adversity advertise advocates affluence afternoon aggressor agreeable aimlessly algorithm alienated alienates alignment alleviate allotment alternate aluminium ambiguity ambulance amusement anarchism animation announcer annoyance anthology antipathy appendage appointed archiving armadillo aspersion assaulter assistant associate assurance attention attentive attribute authentic autocracy auxiliary avoidance awareness backfires backslash backstage backtrack bacterium badminton bandstand baptising barometer barrelled bartender bedspread beggaring begrudged believers belonging bequeaths beverages bewilders bilingual billboard biography birthmark blackbird blackmail blanketed bleariest blighting blockhead bloodiest blueprint boomerang bootstrap borrowing botanical boyfriend brainiest brainwash breakable breakdown breakneck brilliant brimstone brittlest brocading bullfight bumblebee buttercup bystander callouses canneries canonical capacitor capillary capsizing carcasses cardboard caressing cartilage casserole castigate catalogue catchiest catchings catchment cathedral causality cavalries celestial censuring character charcoals chestnuts choppered choppiest chubbiest chuckling chummiest cigarette circuitry classical clergyman clergymen coagulate coalition cockroach collector collusion colourful commodore commuters companies companion compasses completed completer compliant composite conceives concisest concourse condiment configure confusing connected connector consented constants constrain constrict contagion contained continuum converter conveying correlate corridors corroding cosmonaut countable countdown courteous cowardice craftiest craftsman creakiest creepiest cremation cretinous crocodile crossroad crossword crumblier cultivate cunninger curiosity curiously currently custodian customary customise cypresses dachshund databases debugging decadents decompose deepening defaulted definable deflation deformity dehydrate delicious demeanour deodorant dependant dependent depravity desperate detecting determine devolving diaphragm diffusing digestive diligence diplomata diplomats direction disagrees disbelief disburses disengage dismantle dispenser dispersal disregard dissected dissident distanced distorter districts divergent diversion divesting divisions documents dormitory downgrade downright dramatise drawbacks dreariest drinkable drowsiest druggists drumstick duellings duplicate dynamical earthiest economise editorial efficient eighteens elaborate electives elevation emanating embellish embroider emotional emphasise emphysema encourage endearing endlessly endurance enjoyment enlighten enrolment ensembles enslaving entangles eradicate ergonomic espionage esteeming etiquette etymology evergreen evidently exceeding excelling exception excessive excrement expedient expedited expelling expensive expounded extolling extremist extricate factorial fanatical fascinate fasteners faultiest fertilise festivity financial financier fingertip fireflies fireplace fisherman flashback flashiest flightier fluctuate fluffiest fluttered folksiest foodstuff foolishly footnoted footnotes footprint forebodes foresight foretaste forfeited forgotten formalise formality formulate forswears fourteens framework franchise frequency fretfully frightens frightful frilliest frizziest furtively gardenias gardening garlanded genealogy generator gentility gentleman gentlemen genuinely geography germicide gibbering glossiest godfather goldsmith governess gradually graduated grandsons greasiest greediest grievance grooviest grubbiest gruelling guideline hallmarks haltering handsomer haphazard harassing hardliner harmonica harmonise haughtily headlands headphone healthier heretical hesitancy hibernate highlight hilarious hobgoblin hollowest holocaust honouring hopefully hostessed houseboat household hurrahing hurricane huskiness imaginary imbalance immediate immigrant immovable impassive imploring impotence inability inanimate incapable incentive incubator indignity indolence induction infection infirmary infirmity infringed infuriate ingenuity initially initiator injection injustice innermost insoluble insolvent inspector insurance integrity intellect interject interpose interpret interview intruders intuition invariant invention inversely invisibly irritably isolating italicise iterative itinerary jackasses jackknife jauntiest jewellery joyfuller keystroke knowledge labelling landowner legislate leisurely lengthens lengthier limbering limestone lionesses liquorice literates lobbyists localises lollipops loveliest lunchtime luxuriate machinist magnesium magnitude majesties mammalian mandatory mandibles mannequin mannerism manoeuvre marijuana martyrdom masculine masochist matchbook matchless maternity mausoleum measliest mechanise mechanism mediating mediation medicinal medicines memorised menstrual mentoring merciless merriment milligram minefield misbehave misinform misshapen mistletoe moderated modernise monastery monkeying monstrous mortaring motorbike mouldiest multitude municipal narrative naughtier naughtily negatived negatives neglected negligent negotiate newspaper nightfall nightgown nineteens ninetieth nominally northward northwest nursemaid objecting obsessive obstacles octagonal ointments optimised optioning organiser orientate orphaning oscillate ostracise outermost outnumber outwardly overborne overdraft overdrawn overeaten oversight overslept overstate overthrew overwhelm ownership oxidation pacemaker pageantry painfully panhandle paradoxes parasitic pardoning parentage parochial parodying parsonage partnered passenger patriarch penalises peninsula penitence penitents pensioned pensioner pensively perchance perennial persevere personify pertinent pervasive pesticide photocopy picnicked pictorial piggyback pineapple pitchfork pitifully placarded placement platforms playfully pleasures plummeted plurality plutonium policeman pollutant polluting ponderous populaces popularly porcelain portended portliest positives possessor posterior postulate potassium potential precisely precision predatory predictor preoccupy prepaying prescribe presently president pretender prettiest prevailed pricklier primarily primitive principle printings procedure proceeded professor proffered profiteer profusion prominent promoting pronounce propeller properest prophetic propriety prosecute prototype purchaser quaintest qualified qualifier quarterly quicksand quizzical racketeer radiators raggedest raspberry realistic rebutting receivers receiving recentest reception recipient recommend recording recruited rectified recursive regularly reimburse rejecting relocates remission reopening repenting replicate represent reprieved reproduce reprogram repugnant repulsion requested reshuffle residence resonance resubmits retaliate retarding retriever reuniting revenging reverence revulsion ricketier rivalries rotations rubbished ruggedest rumouring sacrifice sagebrush sallowest sarcastic satellite satirical scapegoat scarecrow scavenger scrapbook screwiest scripture searching seclusion secretary seduction semifinal sensitive sentiment sequencer serviette shallower sharpness shellfish shoddiest shortfall shortlist shrinkage shrouding shuddered shuttling simulates situating situation skyrocket smoulders snappiest snootiest socialise solemnity somewhats sorrowful southwest sovereign spaghetti spasmodic spearhead specifier speculate spellbind spineless spiralled spiritual splatters splendour spoonfuls spottiest squalider squattest squeaking squeamish squirming stagnates staircase stampedes statelier statistic statutory steadfast steamiest stimulate stopwatch straggler strangest strategic streaking stressing strollers structure stuffiest stuffings stumbling subdivide submitted subsiding substance suggested sullenest sultriest summarily summarise summoning sunscreen superbest superstar supplants supremely surveyors symbolise syndromes syntactic synthetic tactfully taillight tarantula targeting tautology televises temporary tenderise tentative terminate terseness therapist thirstier thorniest threshing threshold ticketing tightrope timetable titillate tolerable tolerably tolerated tombstone toothpick tottering touchdown transited translate trapezoid trappings traumatic trellises trickster trimester trumpeted trustiest turbulent turnstile turquoise typically umbrellas unanimity uncleaner underfoot undergone underwear unethical unfairest unluckier unsavoury unscrewed unwrapped unwritten upheavals uppermost uselessly vacillate vagabonds vagueness vandalise verbosity veritable vestibule viewpoint villagers vineyards visionary vocations voluntary volunteer vulgarity washcloth wasteland watchword wealthier whirlwind whistling wickedest willingly willpower winsomest wintriest withstand woodlands woolliest workbench workforce worldlier worldwide worsening wrestling wrongdoer yardstick yellowest".split(' ');
+const VW={a:15,e:21,i:13,o:13,u:5};
+const CW={b:2,c:3,d:6,f:2,g:3,h:2,j:1,k:1,l:5,m:4,n:8,p:4,q:1,r:9,s:9,t:9,v:1,w:1,x:1,y:1,z:1};
+const pile=w=>{const p=[];for(const k in w)for(let i=0;i<w[k];i++)p.push(k);return shuffle(p)};
+const CPU={easy:'Rookie Rob',medium:'Clever Clara',hard:'Professor Pip'};
+
+let WORDS=[],DICT=null;
+const store={get(){try{return JSON.parse(localStorage.getItem('ln-best')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('ln-best',JSON.stringify(v))}catch(e){}}};
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+const audio=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
+const beep=(f,d,v=.08,type='square')=>{if(muted||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const buzz=()=>{beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
+const ding=()=>{beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
+$('#mute').onclick=()=>{muted=!muted;const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
+
+/* ---------- clock ---------- */
+const C=295.3;let timer=null,tLeft=30,total=30,last=0,onEnd=null,onTick=null,spin=null;
+const drawClock=()=>{ring.style.strokeDashoffset=C*(1-tLeft/total);secsEl.textContent=Math.ceil(tLeft);clockEl.classList.toggle('hot',tLeft<=5&&tLeft>0)};
+const setClock=v=>{stopClock();clockEl.classList.remove('grace');total=tLeft=v;drawClock()};
+function tick(){const now=performance.now(),prev=tLeft;tLeft=Math.max(0,tLeft-(now-last)/1000);last=now;
+  if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0)beep(tLeft<=5?900:520,.04,tLeft<=5?.1:.04);
+  drawClock();if(onTick)onTick(total-tLeft);
+  if(tLeft<=0){const f=onEnd;stopClock();buzz();if(f)f()}}
+function startClock(end,tk,len){stopClock();total=tLeft=len||S.time;clockEl.classList.toggle('grace',!!len&&len<10);onEnd=end;onTick=tk||null;last=performance.now();drawClock();timer=setInterval(tick,100)}
+function stopClock(){clearInterval(timer);timer=null;onEnd=null;onTick=null}
+const pauseClock=()=>{clearInterval(timer);timer=null};
+const resumeClock=()=>{last=performance.now();timer=setInterval(tick,100)};
+const grace=(done,msgEl)=>{if(msgEl){msgEl.textContent='Time! You have 7 seconds to lock in.';msgEl.className='grace-msg'}startClock(done,null,7)};
+const endNow=()=>{if(!onEnd)return;const f=onEnd;tLeft=0;drawClock();stopClock();f()};
+
+/* ---------- board ---------- */
+function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
+function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${String(nums[i]).length>3?' sm':''}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
+
+/* ---------- game state ---------- */
+const S={mode:'quick',opp:'medium',time:30,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
+let keyFn=null;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey)return;if(keyFn)keyFn(e)});
+const solo=()=>S.opp!=='friend';
+function renderScores(show=true){scoresEl.innerHTML=show?S.names.map((n,i)=>`<div class="chip"><span>${esc(n)}</span><b>${S.score[i]}</b></div>`).join(''):''}
+const label=t=>(S.seq?`Round ${S.round+1} of ${S.seq.length}`:`Practice round ${S.round+1}`)+' · '+t;
+function award(type,pts){S.score[0]+=pts[0];S.score[1]+=pts[1];S.log.push({type,pts});renderScores()}
+function footer(){const lastR=S.seq&&S.round+1>=S.seq.length;return `<div class="row push"><button class="big" id="next">${lastR?'Final scores':'Next round'}</button>${S.seq?'':'<button class="ghost" id="menu">Back to menu</button>'}</div>`}
+function bindFooter(){$('#next').onclick=()=>{S.round++;nextRound()};const m=$('#menu');if(m)m.onclick=setup;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();$('#next').click()}}}
+
+let quitArm=null;
+$('#quit').onclick=()=>{const q=$('#quit');if(q.dataset.armed){clearTimeout(quitArm);delete q.dataset.armed;setup();return}q.dataset.armed=1;q.textContent='Sure?';quitArm=setTimeout(()=>{delete q.dataset.armed;q.textContent='Menu'},3000)};
+
+/* ---------- setup ---------- */
+function setup(){stopClock();clearInterval(spin);keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');
+  const q=$('#quit');q.hidden=true;delete q.dataset.armed;q.textContent='Menu';
+  const b=store.get();
+  const seg=(k,opts)=>opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('');
+  stage.innerHTML=`<div><span class="lab">Game</span><div class="seg">${seg('mode',[['quick','Quick · 7 rounds'],['full','Full · 15 rounds'],['L','Letters only'],['N','Numbers only'],['C','Conundrums']])}</div></div>
+  <div><span class="lab">Opponent</span><div class="seg">${seg('opp',[['easy','Rob · easy'],['medium','Clara · medium'],['hard','Pip · hard'],['friend','A friend']])}</div></div>
+  <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 seconds'],[45,'45 seconds'],[60,'60 seconds']])}</div></div>
+  <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
+  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><span class="note">${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
+  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
+  $('#go').onclick=start;
+}
+function start(){audio();
+  if(!solo()){S.n1=$('#n1').value.trim()||'Player 1';S.n2=$('#n2').value.trim()||'Player 2';if(S.n1===S.n2)S.n2+=' (2)'}
+  S.names=solo()?['You',CPU[S.opp]]:[S.n1,S.n2];
+  S.score=[0,0];S.log=[];S.round=0;
+  S.seq=S.mode==='quick'?[...'LLNLLNC']:S.mode==='full'?[...'LLNLLNLLNLLNLNC']:null;
+  $('#quit').hidden=false;document.body.classList.add('playing');renderScores();nextRound()}
+function nextRound(){keyFn=null;if(S.seq&&S.round>=S.seq.length)return finale();const t=S.seq?S.seq[S.round]:S.mode;({L:lettersRound,N:numbersRound,C:conundrumRound})[t]()}
+
+function handover(i,cb){keyFn=null;stage.innerHTML=`<h2>Pass to ${esc(S.names[i])}</h2><p class="note">No peeking, ${esc(S.names[1-i])}.</p><div class="row push"><button class="big" id="ok">I'm ${esc(S.names[i])}, ready</button></div>`;$('#ok').onclick=cb}
+
+/* ---------- letters ---------- */
+function lettersRound(){const R={L:[],V:pile(VW),C:pile(CW),nv:0,nc:0};tiles(Array(9).fill(''));setClock(S.time);
+  const allowed=()=>{const rem=9-R.L.length;return{v:R.nv<5&&rem>Math.max(0,4-R.nc),c:R.nc<6&&rem>Math.max(0,3-R.nv)}};
+  const add=v=>{R.L.push((v?R.V:R.C).pop());v?R.nv++:R.nc++};
+  const after=()=>{tiles(R.L.concat(Array(9-R.L.length).fill('')),R.L.length-1);beep(660,.05,.05,'triangle');R.L.length===9?setTimeout(()=>lettersGo(R.L.join('')),350):draw()};
+  const pick=v=>{const a=allowed();if(R.L.length>=9||(v?!a.v:!a.c))return;add(v);after()};
+  const draw=()=>{const a=allowed();
+    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${R.L.length?`${9-R.L.length} more to pick`:'Pick nine letters'}</h2>
+    <div class="row"><button class="big" id="v" ${a.v?'':'disabled'}>Vowel</button><button class="big" id="c" ${a.c?'':'disabled'}>Consonant</button><button class="ghost" id="r">Random</button></div>
+    <p class="note">At least 3 vowels and 4 consonants. Keys V and C work too.</p>`;
+    $('#v').onclick=()=>pick(true);$('#c').onclick=()=>pick(false);
+    $('#r').onclick=()=>{while(R.L.length<9){const a=allowed();add(a.v&&a.c?Math.random()<.42:a.v)}tiles(R.L.join('').split(''),'all');setTimeout(()=>lettersGo(R.L.join('')),500)}};
+  keyFn=e=>{const k=e.key.toLowerCase();if(k==='v')pick(true);if(k==='c')pick(false)};draw()}
+
+function lettersGo(L){keyFn=null;const c=cnt(L);const valid=WORDS.filter(w=>w.length>1&&fits(w,c)).sort((a,b)=>b.length-a.length);
+  if(solo()){
+    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Find the longest word</h2>
+    <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="Your word" aria-label="Your word"><button class="big">Lock in</button></form>
+    <p class="err" id="hint"></p>`;
+    const w=$('#w');w.focus();
+    w.oninput=()=>{const v=w.value.toLowerCase().replace(/[^a-z]/g,'');if(!$('#hint').classList.contains('grace-msg'))$('#hint').textContent=v&&!fits(v,c)?"That uses letters that aren't on the board.":''};
+    let done=false;const finish=()=>{if(done)return;done=true;lettersResult(L,[w.value,cpuWord(valid)],valid)};
+    $('#f').onsubmit=e=>{e.preventDefault();const v=w.value.toLowerCase().replace(/[^a-z]/g,'');if(v&&!fits(v,c)){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');return}stopClock();finish()};
+    startClock(()=>{if(!done)grace(finish,$('#hint'))});
+  }else{
+    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${S.time} seconds. Write your words down.</h2><p class="note">When the clock stops, each player types their word in turn without the other looking.</p>`;
+    const ask=(i,cb)=>{stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${esc(S.names[i])}, what's your word?</h2>
+      <form id="f" class="entry"><input id="w" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Leave blank if none" aria-label="Your word"><button class="big">Lock in</button></form><p id="gm" class="err"></p>`;
+      let sent=false;const send=()=>{if(sent)return;sent=true;stopClock();cb($('#w').value)};$('#w').focus();$('#f').onsubmit=e=>{e.preventDefault();send()};grace(send,$('#gm'))};
+    startClock(()=>ask(0,a=>handover(1,()=>ask(1,b=>lettersResult(L,[a,b],valid)))));
+  }}
+function cpuWord(valid){if(!valid.length)return'';const max=valid[0].length;const drop={easy:[2,3,3,4],medium:[0,1,1,2],hard:[0,0,0,1]}[S.opp];
+  let n=Math.max(2,max-drop[rand(4)]),pool=valid.filter(w=>w.length===n);while(!pool.length&&n>2){n--;pool=valid.filter(w=>w.length===n)}return pool.length?pool[rand(pool.length)]:''}
+function lettersResult(L,ans,valid){const c=cnt(L);
+  const res=ans.map(raw=>{const w=String(raw||'').toLowerCase().replace(/[^a-z]/g,'');
+    if(!w)return{w,ok:false,why:'No word declared'};if(!fits(w,c))return{w,ok:false,why:"Uses letters that aren't on the board"};
+    if(!DICT.has(w))return{w,ok:false,why:'Not in the dictionary'};return{w,ok:true,why:`${w.length} letters`}});
+  const top=Math.max(0,...res.map(r=>r.ok?r.w.length:0));const max=valid.length?valid[0].length:0;
+  const pts=res.map(r=>r.ok&&r.w.length===top?(top===9?18:top):0);award('Letters',pts);
+  if(solo()&&res[0].ok){const b=store.get();if(!b.word||res[0].w.length>b.word.length){b.word=res[0].w;store.set(b)}}
+  if(pts[0]&&res[0].w.length===max)ding();
+  const longest=valid.filter(w=>w.length===max).slice(0,6);const next=valid.filter(w=>w.length===max-1).slice(0,5);
+  stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${pts[0]&&pts[1]?'Honours even':pts[0]?`${esc(S.names[0])} take${solo()?'':'s'} it`:pts[1]?`${esc(S.names[1])} takes it`:'Nobody scores'}</h2>
+  <div class="res">${res.map((r,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${r.w?`<strong>${esc(r.w.toUpperCase())}</strong> · `:''}<span class="${r.ok?'ok':'no'}">${r.why}${r.ok&&r.w.length===max?', the best possible':''}</span></span></div>`).join('')}</div>
+  <div class="best"><p>Best possible, ${max} letters:</p><div class="words">${longest.map(w=>`<span>${esc(w)}</span>`).join('')}</div>${next.length?`<div class="more"><p class="note">${max-1} letters:</p><div class="words">${next.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`:''}</div>
+  ${footer()}`;bindFooter()}
+
+/* ---------- numbers ---------- */
+function solve(nums){const n=nums.length,F=1<<n,V=new Array(F),pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
+  for(let i=0;i<n;i++)V[1<<i]=new Map([[nums[i],String(nums[i])]]);
+  const masks=Array.from({length:F-1},(_,i)=>i+1).sort((a,b)=>pc(a)-pc(b));
+  for(const m of masks){if(pc(m)<2)continue;const M=new Map(),add=(v,e)=>{if(!M.has(v))M.set(v,e)};
+    for(let s=(m-1)&m;s>0;s=(s-1)&m){const t=m^s;if(s<t)continue;
+      for(const[a,ea]of V[s])for(const[b,eb]of V[t]){add(a+b,`(${ea} + ${eb})`);
+        if(a>b)add(a-b,`(${ea} − ${eb})`);else if(b>a)add(b-a,`(${eb} − ${ea})`);
+        if(a>1&&b>1)add(a*b,`(${ea} × ${eb})`);
+        if(b>1&&a%b===0)add(a/b,`(${ea} ÷ ${eb})`);if(a>1&&b%a===0&&a!==b)add(b/a,`(${eb} ÷ ${ea})`)}}
+    V[m]=M}
+  const all=new Map();for(const m of masks)for(const[v,e]of V[m])if(!all.has(v))all.set(v,e.replace(/^\((.*)\)$/,'$1'));return all}
+const nearest=(all,aim)=>{let best=null;for(const[v,e]of all){const d=Math.abs(v-aim);if(!best||d<best.d)best={v,e,d}}return best};
+const numPts=d=>d===0?10:d<=5?7:d<=10?5:0;
+
+function numbersRound(){setClock(S.time);numsBoard('',[]);
+  stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>How many big numbers?</h2>
+  <div class="row">${[0,1,2,3,4].map(n=>`<button class="big sq" data-n="${n}">${n}</button>`).join('')}</div>
+  <p class="note">Big ones are 25, 50, 75 and 100. The rest are 1 to 10.</p>`;
+  stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>deal(+b.dataset.n));
+  keyFn=e=>{if(/^[0-4]$/.test(e.key))deal(+e.key)}}
+function deal(nBig){keyFn=null;const big=shuffle([25,50,75,100]).slice(0,nBig),small=shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nBig);
+  const nums=big.concat(small),target=101+rand(899);
+  stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>Here comes the target…</h2>`;
+  let k=0;clearInterval(spin);spin=setInterval(()=>{numsBoard(101+rand(899),nums);beep(400+rand(400),.03,.04);if(++k>14){clearInterval(spin);numsBoard(target,nums);numbersGo(nums,target)}},70)}
+function builder(ctrl,nums,target,btn,onBtn){let tl=nums.map((v,i)=>({v,e:String(v),id:i})),nid=nums.length,hist=[],steps=[],sel=null,op=null,best=null,err='',dead=false;
+  const note=t=>{const d=Math.abs(t.v-target);if(!best||d<best.d)best={v:t.v,e:t.e,d}};
+  const draw=()=>{if(dead)return;
+    board.className='board nums';board.innerHTML=`<div class="target">${target}</div>`+Array.from({length:6},(_,i)=>{const t=tl[i];return t?`<button type="button" class="ncard${String(t.v).length>3?' sm':''}${sel===t.id?' on':''}${t.v===target?' hit':''}" data-id="${t.id}">${t.v}</button>`:'<div class="ncard empty"></div>'}).join('');
+    ctrl.innerHTML=`<div class="ops">${['+','−','×','÷'].map(o=>`<button type="button" class="op${op===o?' on':''}" data-o="${o}" aria-label="${{'+':'plus','−':'minus','×':'times','÷':'divide'}[o]}">${o}</button>`).join('')}<button type="button" class="ghost" id="undo" ${hist.length?'':'disabled'}>Undo</button><button type="button" class="ghost" id="reset" ${hist.length?'':'disabled'}>Reset</button></div>
+    ${err?`<p class="err">${esc(err)}</p>`:`<p class="steps">${steps.length?esc(steps.join('  ·  ')):'Tap a number on the board, a sign, then another number.'}</p>`}
+    <div class="row"><p class="closest">Closest <b>${best?best.v:'–'}</b> ${best?(best.d===0?'<span class="ok">bang on!</span>':`${best.d} away`):''}</p><button class="big" id="act">${btn}</button></div>`;
+    board.querySelectorAll('button.ncard').forEach(b=>b.onclick=()=>tap(+b.dataset.id));
+    ctrl.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(sel==null){err='Pick a number on the board first.'}else{op=op===b.dataset.o?null:b.dataset.o;err=''}draw()});
+    $('#undo').onclick=()=>{const h=hist.pop();if(h){tl=h.tl;steps=h.steps;sel=null;op=null;err=''}draw()};
+    $('#reset').onclick=()=>{if(hist.length){tl=hist[0].tl;steps=[];hist=[];sel=null;op=null;err=''}draw()};
+    $('#act').onclick=()=>{stop();onBtn()}};
+  const tap=id=>{err='';if(sel==null||op==null||sel===id){sel=sel===id?null:id;draw();return}
+    const A=tl.find(t=>t.id===sel),B=tl.find(t=>t.id===id);const[hi,lo]=A.v>=B.v?[A,B]:[B,A];let v,e;
+    if(op==='+'){v=A.v+B.v;e=`(${A.e} + ${B.e})`}else if(op==='×'){v=A.v*B.v;e=`(${A.e} × ${B.e})`}
+    else if(op==='−'){v=hi.v-lo.v;e=`(${hi.e} − ${lo.e})`;if(!v){err="That makes zero, which isn't allowed.";draw();return}}
+    else{if(hi.v%lo.v){err=`${hi.v} doesn't divide evenly by ${lo.v}.`;draw();return}v=hi.v/lo.v;e=`(${hi.e} ÷ ${lo.e})`}
+    hist.push({tl:tl.slice(),steps:steps.slice()});steps.push(`${op==='−'||op==='÷'?hi.v:A.v} ${op} ${op==='−'||op==='÷'?lo.v:B.v} = ${v}`);
+    const nt={v,e,id:nid++};tl=tl.map(t=>t===A?nt:t).filter(t=>t!==B);
+    note(nt);sel=nt.id;op=null;if(v===target)ding();else beep(700,.05,.05,'triangle');draw()};
+  const stop=()=>{if(dead)return;dead=true;numsBoard(target,nums)};
+  tl.forEach(note);draw();
+  return{get:()=>best&&{v:best.v,e:best.e.replace(/^\((.*)\)$/,'$1'),d:best.d},stop}}
+function numbersGo(nums,target){const all=solve(nums),opt=nearest(all,target);
+  if(solo()){
+    stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2 id="nh">Get as close to ${target} as you can</h2><div id="bld" style="display:contents"></div>`;
+    let done=false,B;const finish=()=>{if(done)return;done=true;B.stop();numbersResult(nums,target,[B.get(),cpuNums(all,opt,target)],opt)};
+    B=builder($('#bld'),nums,target,'Lock in',()=>{stopClock();finish()});startClock(()=>{if(!done)grace(finish,$('#nh'))});
+  }else{
+    stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${S.time} seconds. Work it out on paper.</h2><p class="note">When the clock stops, each player builds their answer in turn.</p>`;
+    const build=(i,cb)=>{stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${esc(S.names[i])}, show your working</h2><div id="bld" style="display:contents"></div>`;
+      const B=builder($('#bld'),nums,target,'Declare',()=>cb(B.get()))};
+    startClock(()=>build(0,a=>handover(1,()=>build(1,b=>numbersResult(nums,target,[a,b],opt)))));
+  }}
+function cpuNums(all,opt,target){const p={easy:.3,medium:.65,hard:1}[S.opp];if(Math.random()<p)return opt;
+  const off=opt.d+(S.opp==='easy'?3+rand(10):1+rand(6));const r=nearest(all,target+(Math.random()<.5?-off:off));return r?{v:r.v,e:r.e,d:Math.abs(r.v-target)}:null}
+function numbersResult(nums,target,ans,opt){const ds=ans.map(a=>a?a.d:Infinity),bestD=Math.min(...ds);
+  const pts=ds.map(d=>d===bestD?numPts(d):0);award('Numbers',pts);if(pts[0]===10)ding();
+  stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${pts[0]&&pts[1]?'Honours even':pts[0]?`${esc(S.names[0])} take${solo()?'':'s'} it`:pts[1]?`${esc(S.names[1])} takes it`:'Nobody close enough'}</h2>
+  <div class="res">${ans.map((a,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${a?`<strong>${a.v}</strong> · <span class="${a.d<=10?'ok':'no'}">${a.d===0?'bang on':a.d+' away'}</span> · ${esc(a.e)}`:'<span class="no">No answer</span>'}</span></div>`).join('')}</div>
+  <div class="best"><p>${opt.d===0?`It could be done: ${esc(opt.e)} = ${target}`:`${target} can't be reached. Closest is ${opt.v}: ${esc(opt.e)}`}</p></div>
+  <p class="note">Exact scores 10, within 5 scores 7, within 10 scores 5. Closest player only.</p>${footer()}`;bindFooter()}
+
+/* ---------- conundrum ---------- */
+function conundrumRound(){const word=CON[rand(CON.length)];let sc;do sc=shuffle([...word]).join('');while(sc===word||DICT.has(sc));
+  const c=cnt(word);tiles([...sc]);setClock(S.time);let over=false,out=[false,false];
+  const correct=g=>{g=String(g||'').toLowerCase().replace(/[^a-z]/g,'');return g.length===9&&fits(g,c)&&(g===word||DICT.has(g))};
+  const reveal=(winner,how)=>{if(over)return;over=true;stopClock();keyFn=null;tiles([...word],'all','reveal');const pts=[0,0];if(winner!=null){pts[winner]=10;ding()}award('Conundrum',pts);
+    stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${winner==null?'Nobody got it':`${esc(S.names[winner])} ${winner===0&&solo()?'get':'gets'} it`}</h2>
+    <div class="res">${S.names.map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
+    <div class="best"><p>The word was</p><div class="words"><span>${esc(word)}</span></div></div>${footer()}`;bindFooter()};
+  if(solo()){const cpuAt={easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*S.time/30;const how=['',''];
+    stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2>
+    <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Nine-letter word" aria-label="Your answer"><button class="big">Buzz</button></form>
+    <p class="err" id="hint"></p><p class="note">${esc(S.names[1])} is thinking too. One wrong answer and you're out.</p>`;
+    const w=$('#w');w.focus();
+    $('#f').onsubmit=e=>{e.preventDefault();if(out[0]||over)return;if(correct(w.value)){how[0]=`Buzzed at ${Math.floor(total-tLeft)}s with ${w.value.toUpperCase()}`;reveal(0,how)}
+      else{out[0]=true;how[0]=`Wrong guess: ${w.value.toUpperCase()||'(blank)'}`;w.disabled=true;beep(150,.4,.1,'sawtooth');$('#hint').textContent=`Wrong. The clock keeps running for ${S.names[1]}.`}};
+    startClock(()=>{how[0]=how[0]||'No answer';how[1]='No answer';reveal(null,how)},el=>{if(!over&&el>=cpuAt){how[1]=`Buzzed at ${Math.floor(el)}s`;how[0]=how[0]||'Beaten to the buzzer';reveal(1,how)}});
+  }else{const how=['',''];
+    const panel=()=>{stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Buzz when you've got it</h2>
+      <div class="buzzers">${S.names.map((n,i)=>`<button class="buzz" data-i="${i}" ${out[i]?'disabled':''}>${esc(n)}<small>${out[i]?'Out':`Key ${i?'L':'A'}`}</small></button>`).join('')}</div>`;
+      stage.querySelectorAll('.buzz').forEach(b=>b.onclick=()=>buzzIn(+b.dataset.i));keyFn=e=>{const k=e.key.toLowerCase();if(k==='a')buzzIn(0);if(k==='l')buzzIn(1)}};
+    const buzzIn=i=>{if(out[i]||over||!timer)return;pauseClock();beep(1200,.12,.1,'square');keyFn=null;
+      stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${esc(S.names[i])}, your answer?</h2>
+      <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" aria-label="Answer"><button class="big">Answer</button></form>`;
+      $('#w').focus();$('#f').onsubmit=e=>{e.preventDefault();const g=$('#w').value;
+        if(correct(g)){how[i]=`Buzzed at ${Math.floor(total-tLeft)}s with ${g.toUpperCase()}`;how[1-i]=how[1-i]||'Beaten to the buzzer';reveal(i,how)}
+        else{out[i]=true;how[i]=`Wrong guess: ${g.toUpperCase()||'(blank)'}`;beep(150,.4,.1,'sawtooth');if(out[0]&&out[1])return reveal(null,how);panel();resumeClock()}}};
+    panel();startClock(()=>{how[0]=how[0]||'No answer';how[1]=how[1]||'No answer';reveal(null,how)});
+  }}
+
+/* ---------- finale ---------- */
+function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#quit').hidden=true;
+  const[a,b]=S.score;const win=a===b?null:a>b?0:1;
+  if(solo()){const st=store.get();if(!st.game||a>st.game){st.game=a;store.set(st)}}
+  const sum=t=>S.log.filter(r=>r.type===t).reduce((s,r)=>[s[0]+r.pts[0],s[1]+r.pts[1]],[0,0]);
+  stage.innerHTML=`<h2>${win==null?`A draw at ${a} each`:solo()?(win===0?`You win, ${a} to ${b}`:`${esc(S.names[1])} wins, ${b} to ${a}`):`${esc(S.names[win])} wins, ${Math.max(a,b)} to ${Math.min(a,b)}`}</h2>
+  <div class="final"><span></span><span class="h">${esc(S.names[0])}</span><span class="h">${esc(S.names[1])}</span>
+  ${['Letters','Numbers','Conundrum'].map(t=>{const x=sum(t);return `<span>${t}</span><b>${x[0]}</b><b>${x[1]}</b>`}).join('')}
+  <span class="t">Total</span><b class="t">${a}</b><b class="t">${b}</b></div>
+  <div class="row push"><button class="big" id="again">Play again</button><button class="ghost" id="menu">Change settings</button></div>`;
+  if(win===0)ding();$('#again').onclick=start;$('#menu').onclick=setup}
+
+const fit=()=>{const B=document.body;B.classList.remove('t1','t2');const over=()=>stage.scrollHeight-stage.clientHeight>1;if(over()){B.classList.add('t1');if(over())B.classList.add('t2')}};
+new MutationObserver(fit).observe(stage,{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
+window.appBack=()=>{if(document.body.classList.contains('playing')){setup();return true}return false};
+setup();
+fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{WORDS=a;DICT=new Set(a);const g=$('#go');if(g){g.disabled=false;g.textContent='Start'}})
+  .catch(()=>{const g=$('#go');if(g)g.textContent="Couldn't load the dictionary"});
+}
+</script>
+</body>
+</html>
