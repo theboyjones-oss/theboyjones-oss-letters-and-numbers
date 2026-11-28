@@ -1,92 +1,127 @@
-"""Turns voices/script.json into one .ogg clip per line in app/src/main/assets/voice/.
-The engine is set in voices/config.json: supertonic (default; the same AI voices and blending as BookTalk),
-piper, or elevenlabs (needs the ELEVENLABS_API_KEY repo secret and voice ids)."""
-import json, os, subprocess, sys, tempfile, urllib.request, wave
+"""Makes the presenters' voice clips from voices/script.json.
+
+  python voices/make_voices.py rex  OUTDIR      every Rex line  -> OUTDIR/<id>.ogg   (settings: voices/rex.json)
+  python voices/make_voices.py nina OUTDIR      every Nina line -> OUTDIR/<id>.ogg   (settings: voices/nina.json)
+  python voices/make_voices.py merge DIR...     copies clips into app/src/main/assets/voice/ with manifest.json
+
+Engines (the "engine" setting):
+  supertonic  Supertonic 3, the AI voices BookTalk uses; "blend" mixes M1-M5 / F1-F5
+  pocket      Kyutai Pocket TTS (sherpa-onnx), cloning a real voice from kyutai/tts-voices ("reference")
+  piper       Piper neural voices ("piper": model name)
+Every clip is trimmed, optionally pitch-shifted ("pitch"), loudness-levelled and saved as Opus."""
+import glob, json, os, shutil, subprocess, sys, tarfile, tempfile, urllib.request, wave
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'voice')
+MODELS = os.path.join(ROOT, '.voice-models')
+THREADS = int(os.environ.get('VOICE_THREADS', '2'))
 script = json.load(open(os.path.join(HERE, 'script.json')))
-cfg = json.load(open(os.path.join(HERE, 'config.json')))
-os.makedirs(OUT, exist_ok=True)
 
-def to_ogg(src, dst, fmt=None):
-    cmd = ['ffmpeg', '-loglevel', 'error', '-y']
-    if fmt: cmd += ['-f', fmt]
-    cmd += ['-i', src, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.08',
-            '-ac', '1', '-c:a', 'libopus', '-b:a', '40k', dst]
-    subprocess.run(cmd, check=True)
 
-key = os.environ.get('ELEVENLABS_API_KEY', '').strip()
-engine = cfg.get('engine', 'supertonic')
-if engine == 'elevenlabs' and not (key and all(cfg[w].get('elevenlabs_voice_id') for w in ('rex', 'nina'))):
-    print('ElevenLabs needs ELEVENLABS_API_KEY and both voice ids; using Supertonic instead'); engine = 'supertonic'
-print('Engine:', engine)
-tmpdir = tempfile.mkdtemp()
+def to_ogg(src, dst, pitch=1.0):
+    import soundfile as sf
+    sr = sf.info(src).samplerate
+    af = ['silenceremove=start_periods=1:start_threshold=-50dB', 'areverse', 'silenceremove=start_periods=1:start_threshold=-50dB', 'areverse']
+    if abs(pitch - 1) > 0.001:
+        af += [f'asetrate={int(sr * pitch)}', f'aresample={sr}', f'atempo={1 / pitch:.5f}']
+    af += ['loudnorm=I=-16:TP=-1.5:LRA=11', f'aresample={sr}', 'apad=pad_dur=0.08']
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af', ','.join(af), '-ac', '1', '-c:a', 'libopus', '-b:a', '48k', dst], check=True)
 
-if engine == 'elevenlabs':
-    def make(item):
-        cid, line = item
-        vid = cfg[line['who']]['elevenlabs_voice_id']
-        req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_64',
-            data=json.dumps({'text': line['text'], 'model_id': 'eleven_multilingual_v2',
-                             'voice_settings': {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.35}}).encode(),
-            headers={'xi-api-key': key, 'Content-Type': 'application/json'})
-        tmp = os.path.join(tmpdir, cid + '.mp3')
-        with urllib.request.urlopen(req, timeout=120) as r, open(tmp, 'wb') as f: f.write(r.read())
-        to_ogg(tmp, os.path.join(OUT, cid + '.ogg'))
-    with ThreadPoolExecutor(4) as ex: list(ex.map(make, script.items()))
 
-elif engine == 'supertonic':
-    import glob
+def supertonic(lines, cfg, tmp):
     import numpy as np, onnxruntime as ort, soundfile as sf
     from huggingface_hub import snapshot_download
     sys.path.insert(0, HERE)
     from supertonic_helper import TextToSpeech, load_cfgs, load_text_processor, load_voice_style, Style
-    st = os.path.join(ROOT, '.voice-models', 'supertonic-3')
+    st = os.path.join(MODELS, 'supertonic-3')
     snapshot_download('supertone-oss-archive/supertonic-3', revision='aafc6e32416a594460b32413efc49d7fe4ce6d46', local_dir=st)
     onnx = os.path.join(st, 'onnx')
-    o = ort.SessionOptions(); o.intra_op_num_threads = os.cpu_count() or 2; o.inter_op_num_threads = 1
+    o = ort.SessionOptions(); o.intra_op_num_threads = THREADS; o.inter_op_num_threads = 1
     o.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     sess = lambda n: ort.InferenceSession(os.path.join(onnx, n), sess_options=o, providers=['CPUExecutionProvider'])
     tts = TextToSpeech(load_cfgs(onnx), load_text_processor(onnx), sess('duration_predictor.onnx'), sess('text_encoder.onnx'), sess('vector_estimator.onnx'), sess('vocoder.onnx'))
-    def blend(weights):
-        tot = float(sum(weights.values())); ttl = dp = 0
-        for name, w in weights.items():
-            s = load_voice_style([os.path.join(st, 'voice_styles', name + '.json')])
-            ttl = ttl + s.ttl * (w / tot); dp = dp + s.dp * (w / tot)
-        return Style(ttl, dp)
-    styles = {w: blend(cfg[w]['blend']) for w in ('rex', 'nina')}
-    print('voices available:', sorted(os.path.basename(v)[:-5] for v in glob.glob(os.path.join(st, 'voice_styles', '*.json'))))
-    jobs = []
-    for i, (cid, line) in enumerate(script.items()):
-        c = cfg[line['who']]; np.random.seed(1000 + i)
-        wav, _ = tts(line['text'], 'en', styles[line['who']], c.get('steps', 10), speed=c.get('speed', 1.0), silence_duration=0.1)
-        p = os.path.join(tmpdir, cid + '.wav'); sf.write(p, wav[0], tts.sample_rate); jobs.append((p, os.path.join(OUT, cid + '.ogg')))
-        if i % 100 == 0: print(i, cid, flush=True)
-    with ThreadPoolExecutor(os.cpu_count() or 2) as ex: list(ex.map(lambda j: to_ogg(*j), jobs))
+    tot = float(sum(cfg['blend'].values())); ttl = dp = 0
+    for name, w in cfg['blend'].items():
+        s = load_voice_style([os.path.join(st, 'voice_styles', name + '.json')])
+        ttl = ttl + s.ttl * (w / tot); dp = dp + s.dp * (w / tot)
+    style = Style(ttl, dp)
+    for i, (cid, text) in enumerate(lines):
+        np.random.seed(1000 + i)
+        wav, _ = tts(text, 'en', style, cfg.get('steps', 10), speed=cfg.get('speed', 1.0), silence_duration=0.1)
+        sf.write(os.path.join(tmp, cid + '.wav'), wav[0], tts.sample_rate)
+        if i % 100 == 0: print('supertonic', i, '/', len(lines), flush=True)
 
-else:
+
+def pocket(lines, cfg, tmp):
+    import numpy as np, soundfile as sf, sherpa_onnx as so
+    d = os.path.join(MODELS, 'pocket-tts')
+    if not os.path.exists(os.path.join(d, 'lm_main.int8.onnx')):
+        os.makedirs(d, exist_ok=True)
+        tb = os.path.join(MODELS, 'pocket.tar.bz2')
+        urllib.request.urlretrieve('https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2', tb)
+        with tarfile.open(tb) as t:
+            for m in t.getmembers():
+                if m.isfile():
+                    m.name = os.path.basename(m.name); t.extract(m, d)
+    p = so.OfflineTtsPocketModelConfig(lm_flow=f'{d}/lm_flow.int8.onnx', lm_main=f'{d}/lm_main.int8.onnx', encoder=f'{d}/encoder.onnx',
+                                       decoder=f'{d}/decoder.int8.onnx', text_conditioner=f'{d}/text_conditioner.onnx',
+                                       vocab_json=f'{d}/vocab.json', token_scores_json=f'{d}/token_scores.json')
+    tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=p, num_threads=THREADS)))
+    ref_src = os.path.join(MODELS, os.path.basename(cfg['reference']))
+    if not os.path.exists(ref_src):
+        urllib.request.urlretrieve('https://huggingface.co/kyutai/tts-voices/resolve/main/' + cfg['reference'], ref_src)
+    ref_wav = os.path.join(tmp, '_reference.wav')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', ref_src, '-t', '25', '-ac', '1', '-ar', '24000', ref_wav], check=True)
+    ref, sr = sf.read(ref_wav, dtype='float32')
+    gc = so.GenerationConfig()
+    gc.reference_audio = ref.tolist(); gc.reference_sample_rate = sr
+    gc.num_steps = cfg.get('steps', 5); gc.speed = cfg.get('speed', 1.0)
+    gc.extra = {'temperature': str(cfg.get('temperature', 0.7))}
+    for i, (cid, text) in enumerate(lines):
+        a = tts.generate(text, gc)
+        sf.write(os.path.join(tmp, cid + '.wav'), np.array(a.samples, dtype='float32'), a.sample_rate)
+        if i % 100 == 0: print('pocket', i, '/', len(lines), flush=True)
+
+
+def piper(lines, cfg, tmp):
     from piper import PiperVoice, SynthesisConfig
-    models = os.path.join(ROOT, '.voice-models'); os.makedirs(models, exist_ok=True)
-    voices = {}
-    for who in ('rex', 'nina'):
-        name = cfg[who]['piper']; lang, spk, q = name.split('-'); base = lang.split('_')[0]
-        url = f'https://huggingface.co/rhasspy/piper-voices/resolve/main/{base}/{lang}/{spk}/{q}/{name}.onnx'
-        for ext in ('', '.json'):
-            p = os.path.join(models, name + '.onnx' + ext)
-            if not os.path.exists(p): urllib.request.urlretrieve(url + ext, p)
-        voices[who] = (PiperVoice.load(os.path.join(models, name + '.onnx')), SynthesisConfig(length_scale=1 / cfg[who].get('speed', 1.0)))
-    def synth(item):
-        cid, line = item
-        v, sc = voices[line['who']]
-        wav = os.path.join(tmpdir, cid + '.wav')
-        with wave.open(wav, 'wb') as w: v.synthesize_wav(line['text'], w, syn_config=sc)
-        return wav, os.path.join(OUT, cid + '.ogg')
-    jobs = [synth(i) for i in script.items()]
-    with ThreadPoolExecutor(os.cpu_count() or 2) as ex: list(ex.map(lambda j: to_ogg(*j), jobs))
+    os.makedirs(MODELS, exist_ok=True)
+    name = cfg['piper']; lang, spk, q = name.split('-')
+    url = f'https://huggingface.co/rhasspy/piper-voices/resolve/main/{lang.split("_")[0]}/{lang}/{spk}/{q}/{name}.onnx'
+    for ext in ('', '.json'):
+        p = os.path.join(MODELS, name + '.onnx' + ext)
+        if not os.path.exists(p): urllib.request.urlretrieve(url + ext, p)
+    v = PiperVoice.load(os.path.join(MODELS, name + '.onnx')); sc = SynthesisConfig(length_scale=1 / cfg.get('speed', 1.0))
+    for cid, text in lines:
+        with wave.open(os.path.join(tmp, cid + '.wav'), 'wb') as w: v.synthesize_wav(text, w, syn_config=sc)
 
-json.dump(sorted(script), open(os.path.join(OUT, 'manifest.json'), 'w'))
-json.dump(script, open(os.path.join(OUT, 'script.json'), 'w'), ensure_ascii=False)
-print('Made', len(script), 'clips')
+
+def make(who, out):
+    cfg = json.load(open(os.path.join(HERE, who + '.json')))
+    lines = [(cid, l['text']) for cid, l in script.items() if l['who'] == who]
+    part = os.environ.get('VOICE_PART')          # e.g. "1/2": make every other line, for running in parallel
+    if part:
+        k, n = map(int, part.split('/')); lines = lines[k - 1::n]
+    print(who, 'engine', cfg['engine'], '-', len(lines), 'lines', flush=True)
+    os.makedirs(out, exist_ok=True); tmp = tempfile.mkdtemp()
+    {'supertonic': supertonic, 'pocket': pocket, 'piper': piper}[cfg['engine']](lines, cfg, tmp)
+    with ThreadPoolExecutor(THREADS) as ex:
+        list(ex.map(lambda c: to_ogg(os.path.join(tmp, c[0] + '.wav'), os.path.join(out, c[0] + '.ogg'), cfg.get('pitch', 1.0)), lines))
+    print(who, 'made', len(lines), 'clips', flush=True)
+
+
+def merge(dirs):
+    dst = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'voice')
+    shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+    for d in dirs:
+        for f in glob.glob(os.path.join(d, '*.ogg')): shutil.copy(f, dst)
+    have = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(dst, '*.ogg')))
+    json.dump(have, open(os.path.join(dst, 'manifest.json'), 'w'))
+    missing = [c for c in script if c not in have]
+    print('merged', len(have), 'clips; missing', len(missing), missing[:10])
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'merge': merge(sys.argv[2:])
+    else: make(sys.argv[1], sys.argv[2])

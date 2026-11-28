@@ -1,0 +1,8 @@
+{
+  "_help": "Rex: Supertonic 3 (BookTalk's Burt blend) with BookTalk-style excitement: faster, slightly higher pitch. engine can also be pocket (see nina.json) or piper.",
+  "engine": "supertonic",
+  "blend": { "M5": 85, "M2": 15 },
+  "steps": 10,
+  "speed": 1.13,
+  "pitch": 1.05
+}

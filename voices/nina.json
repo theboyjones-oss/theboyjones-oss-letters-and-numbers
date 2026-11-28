@@ -1,0 +1,9 @@
+{
+  "_help": "Nina: Pocket TTS (Kyutai) cloning a real English woman's voice from kyutai/tts-voices, as BookTalk's Anna. Swap reference for vctk/p229_023_enhanced.wav to try BookTalk's Vera. temperature: lower = steadier, higher = livelier.",
+  "engine": "pocket",
+  "reference": "vctk/p228_023_enhanced.wav",
+  "temperature": 0.85,
+  "steps": 5,
+  "speed": 1.05,
+  "pitch": 1.0
+}

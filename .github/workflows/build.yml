@@ -14,28 +14,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ---- Presenter voices: only regenerated when the script, voice settings or generator change ----
-      - name: Restore voice clips
-        id: voices
+      # ---- Presenter voices: each is only remade when its settings, the script or the generator change ----
+      - name: Restore Rex's clips
+        id: rex
         uses: actions/cache@v4
         with:
-          path: app/src/main/assets/voice
-          key: voices-${{ hashFiles('voices/script.json', 'voices/config.json', 'voices/make_voices.py', 'voices/supertonic_helper.py') }}-${{ secrets.ELEVENLABS_API_KEY != '' }}
+          path: .voice-out/rex
+          key: rex-${{ hashFiles('voices/script.json', 'voices/rex.json', 'voices/make_voices.py', 'voices/supertonic_helper.py') }}
+
+      - name: Restore Nina's clips
+        id: nina
+        uses: actions/cache@v4
+        with:
+          path: .voice-out/nina
+          key: nina-${{ hashFiles('voices/script.json', 'voices/nina.json', 'voices/make_voices.py', 'voices/supertonic_helper.py') }}
 
       - uses: actions/setup-python@v5
-        if: steps.voices.outputs.cache-hit != 'true'
         with:
           python-version: '3.12'
 
       - name: Generate voice clips
-        if: steps.voices.outputs.cache-hit != 'true'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        if: steps.rex.outputs.cache-hit != 'true' || steps.nina.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          ENGINE=$(python -c "import json;print(json.load(open('voices/config.json')).get('engine','supertonic'))")
-          if [ "$ENGINE" = piper ]; then pip install -q piper-tts==1.8.0; else pip install -q onnxruntime==1.22.0 numpy soundfile huggingface_hub; fi
-          python voices/make_voices.py
+          pip install -q onnxruntime==1.22.0 numpy soundfile huggingface_hub sherpa-onnx==2.0.3
+          if grep -q '"piper"' voices/rex.json voices/nina.json; then pip install -q piper-tts==1.8.0; fi
+          pids=""
+          if [ "${{ steps.rex.outputs.cache-hit }}" != "true" ]; then python voices/make_voices.py rex .voice-out/rex & pids="$pids $!"; fi
+          if [ "${{ steps.nina.outputs.cache-hit }}" != "true" ]; then
+            VOICE_PART=1/2 python voices/make_voices.py nina .voice-out/nina & pids="$pids $!"
+            VOICE_PART=2/2 python voices/make_voices.py nina .voice-out/nina & pids="$pids $!"
+          fi
+          for p in $pids; do wait $p; done
+
+      - name: Add clips to the app
+        run: |
+          pip install -q soundfile
+          python voices/make_voices.py merge .voice-out/rex .voice-out/nina
 
       - name: Upload voice clips
         uses: actions/upload-artifact@v4

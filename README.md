@@ -15,8 +15,8 @@ All builds are signed with the same key (`app/release.jks`), so each new APK ins
 Rex hosts and Nina runs the numbers round. Every line they can say is in `voices/build_script.py`
 (run it to rebuild `voices/script.json`). The build turns each line into a voice clip:
 
-- **Default:** Supertonic 3, the same AI voices BookTalk uses. Rex is a blend based on BookTalk's Burt (M5 + M2) and Nina on Willow (F2 + F1). Change the blends, speed or engine in `voices/config.json`.
-- **Other engines:** `piper`, or `elevenlabs` (add a repo secret `ELEVENLABS_API_KEY` and both voice ids).
+- **Rex:** Supertonic 3, the same AI voices BookTalk uses, blended like BookTalk's Burt and given BookTalk-style excitement (faster, slightly higher pitch). Settings: `voices/rex.json`.
+- **Nina:** Kyutai Pocket TTS cloning a real English woman's voice from Kyutai's collection (BookTalk's Anna). Settings: `voices/nina.json`.
 
 Clips are cached, so they are only remade when the script or voice settings change. Any line without a clip falls back to the phone's own British voices.
 
