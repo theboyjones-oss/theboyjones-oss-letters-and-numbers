@@ -287,11 +287,17 @@ async function lettersGo(L){keyFn=null;const tk=S.tok;stage.innerHTML=`<p class=
     $('#f').onsubmit=e=>{e.preventDefault();const v=w.value.toLowerCase().replace(/[^a-z]/g,'');if(v&&!fits(v,c)){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');return}stopClock();finish()};
     startClock(()=>{if(!done)grace(finish,$('#hint'))});
   }else{
-    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${S.time} seconds. Write your words down.</h2><p class="note">When the clock stops, each player types their word in turn without the other looking.</p>`;
-    const ask=(i,cb)=>{stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${esc(S.names[i])}, what's your word?</h2>
-      <form id="f" class="entry"><input id="w" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Leave blank if none" aria-label="Your word"><button class="big">Lock in</button></form><p id="gm" class="err"></p>`;
-      let sent=false;const send=()=>{if(sent)return;sent=true;stopClock();cb($('#w').value)};$('#w').focus();$('#f').onsubmit=e=>{e.preventDefault();send()};grace(send,$('#gm'))};
-    startClock(()=>ask(0,a=>handover(1,()=>ask(1,b=>lettersResult(L,[a,b],valid)))));
+    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Type your words, then lock in</h2>
+    ${[0,1].map(i=>`<form class="entry" data-i="${i}"><input id="w${i}" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="${esc(S.names[i])}'s word" aria-label="${esc(S.names[i])}'s word"><button class="big" id="b${i}">Lock in</button></form>`).join('')}
+    <p class="err" id="hint">Words are hidden, so you can take turns without peeking.</p>`;
+    const ans=[null,null];let done=false;
+    const finish=()=>{if(done)return;done=true;stopClock();lettersResult(L,[0,1].map(i=>ans[i]??$('#w'+i).value),valid)};
+    const lock=i=>{const w=$('#w'+i),v=w.value.toLowerCase().replace(/[^a-z]/g,'');
+      if(v&&!fits(v,c)){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');$('#hint').textContent=`${S.names[i]}: that uses letters that aren't on the board.`;return}
+      ans[i]=w.value;w.disabled=true;w.value='';w.placeholder=`${S.names[i]} locked in`;const b=$('#b'+i);b.textContent='Locked';b.disabled=true;beep(880,.08,.06,'triangle');
+      if(ans[0]!=null&&ans[1]!=null)finish();else{const o=$('#w'+(1-i));if(o&&!o.disabled)o.focus()}};
+    stage.querySelectorAll('form.entry').forEach(f=>f.onsubmit=e=>{e.preventDefault();lock(+f.dataset.i)});
+    startClock(()=>{if(!done)grace(()=>{for(const i of [0,1])if(ans[i]==null)ans[i]=$('#w'+i).value;finish()},$('#hint'))});
   }}
 function cpuWord(valid){if(!valid.length)return'';const max=valid[0].length;const drop={easy:[2,3,3,4],medium:[0,1,1,2],hard:[0,0,0,1]}[S.opp];
   let n=Math.max(2,max-drop[rand(4)]),pool=valid.filter(w=>w.length===n);while(!pool.length&&n>2){n--;pool=valid.filter(w=>w.length===n)}return pool.length?pool[rand(pool.length)]:''}
@@ -369,7 +375,7 @@ function numbersGo(nums,target){const all=solve(nums),opt=nearest(all,target);
     let done=false,B;const finish=()=>{if(done)return;done=true;B.stop();numbersResult(nums,target,[B.get(),cpuNums(all,opt,target)],opt)};
     B=builder($('#bld'),nums,target,'Lock in',()=>{stopClock();finish()});startClock(()=>{if(!done)grace(finish,$('#nh'),'n_grace')});
   }else{
-    stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${S.time} seconds. Work it out on paper.</h2><p class="note">When the clock stops, each player builds their answer in turn.</p>`;
+    stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>Work it out in your heads</h2><p class="note">When the clock stops, ${esc(S.names[0])} builds their answer on the board first, then ${esc(S.names[1])}.</p>`;
     const build=(i,cb)=>{stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${esc(S.names[i])}, show your working</h2><div id="bld" style="display:contents"></div>`;
       const B=builder($('#bld'),nums,target,'Declare',()=>cb(B.get()))};
     startClock(()=>build(0,a=>handover(1,()=>build(1,b=>numbersResult(nums,target,[a,b],opt)))));
