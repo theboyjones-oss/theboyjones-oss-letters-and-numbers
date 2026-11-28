@@ -31,11 +31,14 @@ jobs:
           disable-animations: true
           script: |
             adb install -r app/build/outputs/apk/release/app-release.apk
+            adb logcat -G 16M || true
             adb logcat -c
             adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest signin
             sleep 40
             adb exec-out screencap -p > screen.png || true
             adb logcat -d > logcat.txt || true
+            adb logcat -d -s chromium:I AndroidRuntime:E > app.txt || true
+            echo "===== APP LOG =====" ; grep -E "signin|FATAL|Exception|Caused by" app.txt | head -60 || true
             echo "===== CRASHES / ERRORS =====" ; grep -E "FATAL EXCEPTION|E AndroidRuntime|\\[signin\\]|Credential|GoogleId|HiddenActivity|lettersnumbers.*(Exception|Error)" logcat.txt | head -120 || true
       - uses: actions/upload-artifact@v4
         if: always()
