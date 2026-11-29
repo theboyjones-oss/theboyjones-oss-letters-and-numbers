@@ -326,13 +326,14 @@ function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<d
 const SCRIPT=__SCRIPT__;
 const WHO={rex:{name:'Rex',pitch:.85,rate:1.02},nina:{name:'Nina',pitch:1.15,rate:1.05}};
 let HAVE=new Set(),sayGen=0,curA=null,ttsWait=null;const capEl=$('#cap');
-/* Rex speaks in BookTalk's "News reader" voice: the phone's British voice gbb, 7 semitones down, 1.15x, warmth 70,
-   happy 30 / calm 40 (BookTalk's Voice Tuner maths gives pitch 0.675, rate 1.119). The phone records his lines once. */
-const REX_VOICE={voice:'en-gb-x-gbb-local',pitch:.6754,rate:1.119,warmth:70};
+/* Presenters in Gareth's BookTalk voices, recorded once on the phone:
+   Rex = "News reader": phone voice gbb, 7 semitones down, 1.15x, warmth 70, happy 30 / calm 40 (BookTalk's maths: pitch 0.675, rate 1.119)
+   Nina = "Rusty Wanderer": phone voice gbg, untuned */
+const PHONE_VOICES={rex:{voice:'en-gb-x-gbb-local',pitch:.6754,rate:1.119,warmth:70},nina:{voice:'en-gb-x-gbg-local',pitch:1,rate:1,warmth:0}};
 let REXHAVE=new Set(),REXSTATE='';
-window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));if(m.progress!=null){REXSTATE=`Getting Rex's voice ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
+window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));if(m.progress!=null){REXSTATE=`Getting Rex and Nina's voices ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
   REXSTATE='';const n=$('#rexprep');if(n)n.textContent='';if(m.ok)REXHAVE=new Set(m.ids||[])};
-setTimeout(()=>{try{if(window.AndroidRex){const lines=Object.entries(SCRIPT).filter(([,l])=>l.who==='rex').map(([id,l])=>({id,text:l.text}));REXSTATE="Getting Rex's voice ready…";AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(REX_VOICE))}}catch(e){}},1500);
+setTimeout(()=>{try{if(window.AndroidRex){const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex and Nina's voices ready…";AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}},1500);
 fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{HAVE=new Set(a)}).catch(()=>{});
 const presOn=()=>S.pres==='on'&&!muted;
 const pickId=g=>{if(SCRIPT[g])return g;const ids=[];for(let i=1;SCRIPT[g+'.'+i];i++)ids.push(g+'.'+i);return ids.length?ids[rand(ids.length)]:null};
@@ -341,7 +342,7 @@ window.__ttsDone=relTTS;
 function hush(){sayGen++;capEl.classList.remove('on');if(curA){try{curA.pause()}catch(e){}curA=null}try{if(window.AndroidTTS)AndroidTTS.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}relTTS()}
 function caption(id){if(!id){capEl.innerHTML='';return}const L=SCRIPT[id];capEl.innerHTML=`<span class="av ${L.who}">${L.who==='rex'?'R':'N'}</span><span class="ct"><b>${WHO[L.who].name}</b>${esc(L.text)}</span>`}
 function playClip(id){const cap=2500+SCRIPT[id].text.length*120;return new Promise(res=>{let done=false,t=0;const fin=ok=>{if(done)return;done=true;clearTimeout(t);if(curA&&!ok)try{curA.pause()}catch(e){}res(ok)};
-  try{const a=new Audio(REXHAVE.has(id)?'/rexvoice/'+id+'.wav':'voice/'+id+'.ogg');curA=a;a.onended=()=>fin(true);a.onerror=()=>fin(false);t=setTimeout(()=>{try{a.pause()}catch(e){}fin(true)},cap);a.play().catch(()=>fin(false))}catch(e){fin(false)}})}
+  try{const a=new Audio(REXHAVE.has(id)?'/phonevoice/'+id+'.wav':'voice/'+id+'.ogg');curA=a;a.onended=()=>fin(true);a.onerror=()=>fin(false);t=setTimeout(()=>{try{a.pause()}catch(e){}fin(true)},cap);a.play().catch(()=>fin(false))}catch(e){fin(false)}})}
 function speakTTS(id){const L=SCRIPT[id];return new Promise(res=>{const lim=setTimeout(relTTS,1200+L.text.length*90);ttsWait=()=>{clearTimeout(lim);res()};
   try{if(window.AndroidTTS){AndroidTTS.speak(L.text,L.who);return}
     const ss=window.speechSynthesis;if(!ss)return;const u=new SpeechSynthesisUtterance(L.text);u.lang='en-GB';

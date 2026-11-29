@@ -35,9 +35,9 @@ jobs:
             adb logcat -c
             adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest rex
             sleep 120
-            echo "===== VOICES ON EMULATOR ====="; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/rexvoice 2>/dev/null | head || true
+            echo "===== VOICES ON EMULATOR ====="; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice 2>/dev/null | wc -l || true
             adb logcat -d > logcat.txt || true
-            echo "===== APP LOG =====" ; grep -E "\\[rex\\]|signin|FATAL EXCEPTION|E AndroidRuntime|lettersnumbers.*(Exception|Error)" logcat.txt | grep -v "PrefCtrl" | tail -60 || true
+            echo "===== APP LOG =====" ; grep -E "\\[rex\\]|FATAL EXCEPTION|E AndroidRuntime" logcat.txt | tail -40 || true
             echo "===== SCREEN TEXT =====" ; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40 || true
             adb exec-out screencap -p > screen.png || true
       - uses: actions/upload-artifact@v4

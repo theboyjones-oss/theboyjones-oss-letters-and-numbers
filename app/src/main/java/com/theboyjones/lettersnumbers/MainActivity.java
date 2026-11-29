@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-                .addPathHandler("/rexvoice/", new WebViewAssetLoader.InternalStoragePathHandler(this, RexVoice.dir(this)))
+                .addPathHandler("/phonevoice/", new WebViewAssetLoader.InternalStoragePathHandler(this, RexVoice.dir(this)))
                 .build();
 
         WebSettings s = web.getSettings();

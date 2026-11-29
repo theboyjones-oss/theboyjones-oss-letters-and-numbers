@@ -20,10 +20,10 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Rex in BookTalk's "News reader" voice: the phone's own British voice, pitched and paced as
+ * Rex and Nina in BookTalk voices built on the phone's own British voices, pitched and paced as
  * BookTalk's Voice Tuner does it, with the same warmth (low-shelf) filter from BookTalk's sound studio.
- * Every Rex line is recorded once on the phone into files/rexvoice/<id>.wav and then played like
- * the other clips. If the phone doesn't have that voice, the game keeps Rex's built-in clips.
+ * Each line is recorded once on the phone into files/phonevoice/<id>.wav and then played like the
+ * other clips. A presenter whose voice isn't on this phone keeps their built-in clips.
  */
 public class RexVoice {
     private final Context ctx;
@@ -36,7 +36,7 @@ public class RexVoice {
     }
 
     static File dir(Context c) {
-        File d = new File(c.getFilesDir(), "rexvoice");
+        File d = new File(c.getFilesDir(), "phonevoice");
         d.mkdirs();
         return d;
     }
@@ -46,7 +46,7 @@ public class RexVoice {
         web.post(() -> web.evaluateJavascript(js, null));
     }
 
-    /** lines: [{id,text}], settings: {voice, pitch, rate, warmth}. Replies through window.__rexVoice(...). */
+    /** lines: [{id,who,text}], settings: {rex:{voice,pitch,rate,warmth}, nina:{...}}. Replies through window.__rexVoice(...). */
     @JavascriptInterface
     public void prepare(final String linesJson, final String settingsJson) {
         if (busy) return;
@@ -65,14 +65,15 @@ public class RexVoice {
                 final int[] status = {TextToSpeech.ERROR};
                 tts = new TextToSpeech(ctx, s -> { status[0] = s; init.countDown(); });
                 if (!init.await(20, TimeUnit.SECONDS) || status[0] != TextToSpeech.SUCCESS) { reply(false, null, "no-tts"); return; }
-                Voice voice = null;
-                try {
-                    for (Voice v : tts.getVoices()) if (v.getName().equalsIgnoreCase(set.getString("voice"))) { voice = v; break; }
-                } catch (Exception ignored) { }
-                if (voice == null || (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) {
-                    reply(false, null, "voice-missing"); return;
+                java.util.HashMap<String, Voice> voices = new java.util.HashMap<>();
+                java.util.Iterator<String> who = set.keys();
+                while (who.hasNext()) {
+                    String w = who.next(), name = set.getJSONObject(w).getString("voice");
+                    Voice found = null;
+                    try { for (Voice v : tts.getVoices()) if (v.getName().equalsIgnoreCase(name)) { found = v; break; } } catch (Exception ignored) { }
+                    if (found != null && !(found.getFeatures() != null && found.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) voices.put(w, found);
                 }
-                tts.setVoice(voice);
+                if (voices.isEmpty()) { reply(false, null, "voice-missing"); return; }
                 final java.util.concurrent.ConcurrentHashMap<String, CountDownLatch> waits = new java.util.concurrent.ConcurrentHashMap<>();
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override public void onStart(String id) { }
@@ -80,11 +81,15 @@ public class RexVoice {
                     @Override public void onError(String id) { CountDownLatch l = waits.get(id); if (l != null) l.countDown(); }
                 });
                 for (File f : out.listFiles()) f.delete();
-                double pitch = set.optDouble("pitch", 1), rate = set.optDouble("rate", 1), warmth = set.optDouble("warmth", 0) / 100.0;
                 File tmp = new File(ctx.getCacheDir(), "rex-tmp.wav");
                 for (int i = 0; i < lines.length(); i++) {
                     JSONObject l = lines.getJSONObject(i);
-                    String id = l.getString("id"), text = l.getString("text");
+                    String id = l.getString("id"), text = l.getString("text"), w = l.optString("who");
+                    Voice v = voices.get(w);
+                    if (v == null) continue;
+                    JSONObject cfg = set.getJSONObject(w);
+                    double pitch = cfg.optDouble("pitch", 1), rate = cfg.optDouble("rate", 1), warmth = cfg.optDouble("warmth", 0) / 100.0;
+                    tts.setVoice(v);
                     // BookTalk's expressive delivery: exclamations lift, questions rise, trailing lines slow
                     String end = text.trim();
                     double p = 1, r = 1;
