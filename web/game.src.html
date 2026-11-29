@@ -184,41 +184,41 @@ function bus(){if(BUS||!ac)return BUS;try{
   BUS={dry,verb};return BUS}catch(e){return null}}
 const note=m=>440*Math.pow(2,(m-69)/12);
 function thump(t,v,f0){const B=bus();if(muted||!B)return;try{
-  const o=ac.createOscillator(),sh=ac.createWaveShaper(),lp=ac.createBiquadFilter(),g=ac.createGain();
-  o.type='sine';o.frequency.setValueAtTime(f0*2.4,t);o.frequency.exponentialRampToValueAtTime(f0,t+.06);
-  sh.curve=SHAPE;lp.type='lowpass';lp.frequency.value=700;
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.setTargetAtTime(.0001,t+.02,.07);
-  o.connect(sh).connect(lp).connect(g);g.connect(B.dry);o.start(t);o.stop(t+.45);
-  const ns=ac.createBufferSource(),nf=ac.createBiquadFilter(),ng=ac.createGain();ns.buffer=NOISE;nf.type='lowpass';nf.frequency.value=260;
-  ng.gain.setValueAtTime(v*.5,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.06);ns.connect(nf).connect(ng).connect(B.dry);ns.start(t);ns.stop(t+.08)}catch(e){}}
+  const o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain(),g2=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f0*1.8,t);o.frequency.exponentialRampToValueAtTime(f0,t+.05);
+  o2.type='sine';o2.frequency.setValueAtTime(f0*3.6,t);o2.frequency.exponentialRampToValueAtTime(f0*2,t+.05);g2.gain.value=.35;
+  lp.type='lowpass';lp.frequency.value=320;lp.Q.value=.7;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setTargetAtTime(.0001,t+.03,.06);
+  o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(B.dry);o.start(t);o2.start(t);o.stop(t+.5);o2.stop(t+.5)}catch(e){}}
 let nextBeat=0;
 function heart(p){const now=ac.currentTime;if(nextBeat>now+3)nextBeat=0;if(now<nextBeat-.05)return;
-  const bpm=60*(1+.15*p),gap=60/bpm,v=.34+.16*p,t=Math.max(now,nextBeat||now)+.02;
-  thump(t,v,52);thump(t+Math.min(.17,gap*.3),v*.72,60);nextBeat=t+gap}
-/* tension music */
-const TEN={on:false,n:null,next:0,step:0,riser:null};
-function voice(t,f,dur,v,type,cut,dest){const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type=type;o.frequency.value=f;
-  lp.type='lowpass';lp.frequency.value=cut;lp.Q.value=2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.setTargetAtTime(.0001,t+dur*.4,dur*.35);
-  o.connect(lp).connect(g).connect(dest);o.start(t);o.stop(t+dur*2+.1)}
-function hat(t,v,dest){const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NOISE;hp.type='highpass';hp.frequency.value=7000;
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(hp).connect(g).connect(dest);s.start(t,Math.random()*.5);s.stop(t+.06)}
+  const bpm=60*(1+.15*p),gap=60/bpm,v=.5+.2*p,t=Math.max(now,nextBeat||now)+.02;
+  thump(t,v,50);thump(t+.2,v*.7,56);nextBeat=t+gap}
+/* tension music: soft bell-like arpeggio over a breathing pad, steady tempo */
+const TEN={on:false,n:null,next:0,step:0};
+function bell(t,f,v,dest){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
+  o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.001;g2.gain.value=.18;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.018);g.gain.setTargetAtTime(.0001,t+.03,.32);
+  o.connect(g);o2.connect(g2).connect(g);g.connect(dest);o.start(t);o2.start(t);o.stop(t+1.8);o2.stop(t+1.8)}
 function tensionStart(){const B=bus();if(muted||!B||TEN.on)return;try{TEN.on=true;const t=ac.currentTime;
-  const mg=ac.createGain();mg.gain.setValueAtTime(.0001,t);mg.gain.exponentialRampToValueAtTime(.55,t+1.2);mg.connect(B.dry);mg.connect(B.verb);
-  const dl=ac.createBiquadFilter();dl.type='lowpass';dl.frequency.value=180;dl.Q.value=3;const dg=ac.createGain();dg.gain.value=.05;dg.connect(dl).connect(mg);
-  const drone=[note(38),note(38)*1.004,note(45)].map(f=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(dg);o.start(t);return o});
-  TEN.n={mg,dl,dg,drone};TEN.next=t+.15;TEN.step=0;TEN.riser=null}catch(e){TEN.on=false}}
+  const mg=ac.createGain();mg.gain.setValueAtTime(.0001,t);mg.gain.linearRampToValueAtTime(.5,t+1.5);mg.connect(B.dry);mg.connect(B.verb);
+  const pl=ac.createBiquadFilter();pl.type='lowpass';pl.frequency.value=420;pl.Q.value=.5;const pg=ac.createGain();pg.gain.value=.045;pg.connect(pl).connect(mg);
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=160;lfo.connect(lg).connect(pl.frequency);lfo.start(t);
+  const pad=[[38,0],[38,4],[45,-3],[50,2]].map(([m,c])=>{const o=ac.createOscillator();o.type='triangle';o.frequency.value=note(m);o.detune.value=c;o.connect(pg);o.start(t);return o});
+  TEN.n={mg,pl,pg,pad:pad.concat(lfo)};TEN.next=t+.3;TEN.step=0}catch(e){TEN.on=false}}
 function tensionTick(p){if(!TEN.on||!TEN.n)return;const t=ac.currentTime,N=TEN.n;try{
-  const q=Math.min(p,1)*.5;                                  /* hold the first-half character for the whole clock */
-  N.dl.frequency.setTargetAtTime(180+1500*q*q+120*p,t,.4);N.dg.gain.setTargetAtTime(.05+.05*q,t,.4);
-  const bpm=100+64*q,e8=30/bpm,pat=[50,50,53,50,57,50,55,53];
-  while(TEN.next<t+.3){const s=TEN.step,tt=TEN.next;
-    voice(tt,note(pat[s%8]),e8*.9,.05+.07*q+.02*p,'triangle',900+1800*q,N.mg);
-    TEN.step++;TEN.next+=e8}
+  N.pg.gain.setTargetAtTime(.045+.02*p,t,1);
+  const e8=60/104/2,pat=[62,62,65,62,69,62,67,65];
+  while(TEN.next<t+.3){const s=TEN.step;bell(TEN.next,note(pat[s%8]),(s%2?.045:.06)+.02*p,N.mg);TEN.step++;TEN.next+=e8}
   }catch(e){}}
 function tensionStop(){if(!TEN.on)return;TEN.on=false;const N=TEN.n;TEN.n=null;if(!N||!ac)return;try{const t=ac.currentTime;
-  N.mg.gain.cancelScheduledValues(t);N.mg.gain.setTargetAtTime(.0001,t,.06);N.drone.forEach(o=>o.stop(t+.5));if(TEN.riser)TEN.riser.forEach(o=>o.stop(t+.5));TEN.riser=null}catch(e){}}
-function soundtrack(){if(muted||!ac||!onEnd){tensionStop();return}const p=total<10?1:Math.min(1,Math.max(0,1-tLeft/total));
-  if(!TEN.on)tensionStart();heart(p);tensionTick(p)}
+  N.mg.gain.cancelScheduledValues(t);N.mg.gain.setValueAtTime(N.mg.gain.value,t);N.mg.gain.linearRampToValueAtTime(.0001,t+.35);N.pad.forEach(o=>o.stop(t+.4))}catch(e){}}
+function woodTick(){if(muted||!ac)return;const B=bus();if(!B)return;try{const t=ac.currentTime,o=ac.createOscillator(),bp=ac.createBiquadFilter(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(900,t+.03);bp.type='bandpass';bp.frequency.value=1200;bp.Q.value=3;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.003);g.gain.setTargetAtTime(.0001,t+.005,.02);o.connect(bp).connect(g).connect(B.dry);o.start(t);o.stop(t+.15)}catch(e){}}
+function soundtrack(){if(muted||!ac||!onEnd){tensionStop();return}
+  if(total<10){tensionStop();heart(1);return}                     /* 7-second lock-in: heartbeat only */
+  const p=Math.min(1,Math.max(0,1-tLeft/total));if(!TEN.on)tensionStart();heart(p);tensionTick(p)}
 const buzz=()=>{beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
 const ding=()=>{beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
 $('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
@@ -228,7 +228,7 @@ const C=295.3;let timer=null,tLeft=30,total=30,last=0,onEnd=null,onTick=null,spi
 const drawClock=()=>{ring.style.strokeDashoffset=C*(1-tLeft/total);secsEl.textContent=Math.ceil(tLeft);clockEl.classList.toggle('hot',tLeft<=5&&tLeft>0)};
 const setClock=v=>{stopClock();clockEl.classList.remove('grace');total=tLeft=v;drawClock()};
 function tick(){const now=performance.now(),prev=tLeft;tLeft=Math.max(0,tLeft-(now-last)/1000);last=now;
-  if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0&&tLeft<=5)beep(900,.04,.08);
+  if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0&&tLeft<=5&&total>=10)woodTick();
   soundtrack();
   drawClock();if(onTick)onTick(total-tLeft);
   if(tLeft<=0){const f=onEnd;stopClock();buzz();if(f)f()}}

@@ -20,13 +20,26 @@ script = json.load(open(os.path.join(HERE, 'script.json')))
 
 
 def to_ogg(src, dst, pitch=1.0):
+    """Trim silence, optional pitch shift, then clean up: rumble/hiss removal, a touch of presence,
+    gentle compression and loudness levelling, soft fades, high-quality Opus at 48 kHz."""
     import soundfile as sf
     sr = sf.info(src).samplerate
     af = ['silenceremove=start_periods=1:start_threshold=-50dB', 'areverse', 'silenceremove=start_periods=1:start_threshold=-50dB', 'areverse']
     if abs(pitch - 1) > 0.001:
         af += [f'asetrate={int(sr * pitch)}', f'aresample={sr}', f'atempo={1 / pitch:.5f}']
-    af += ['loudnorm=I=-16:TP=-1.5:LRA=11', f'aresample={sr}', 'apad=pad_dur=0.08']
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af', ','.join(af), '-ac', '1', '-c:a', 'libopus', '-b:a', '48k', dst], check=True)
+    af += ['aresample=48000:resampler=soxr', 'highpass=f=75', 'afftdn=nr=8:nf=-42', 'lowpass=f=11500',
+           'equalizer=f=250:t=q:w=1:g=-1.5', 'equalizer=f=3200:t=q:w=1.2:g=2', 'equalizer=f=7000:t=h:w=2000:g=-1.5',
+           'acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2',
+           'loudnorm=I=-16:TP=-1.5:LRA=7', 'aresample=48000',
+           'afade=t=in:d=0.012', 'apad=pad_dur=0.1']
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af', ','.join(af), '-ac', '1', '-ar', '48000',
+                    '-c:a', 'libopus', '-b:a', '64k', '-application', 'audio', dst], check=True)
+    # fade the tail in a second pass (the clip length is only known now)
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dst], capture_output=True, text=True).stdout or 0)
+    if d > 0.2:
+        tmp = dst + '.tmp.ogg'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', dst, '-af', f'afade=t=out:st={d - 0.05:.3f}:d=0.05', '-c:a', 'libopus', '-b:a', '64k', tmp], check=True)
+        os.replace(tmp, dst)
 
 
 def supertonic(lines, cfg, tmp):
