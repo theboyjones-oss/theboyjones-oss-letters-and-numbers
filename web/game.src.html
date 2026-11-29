@@ -330,10 +330,14 @@ let HAVE=new Set(),sayGen=0,curA=null,ttsWait=null;const capEl=$('#cap');
    Rex = "News reader": phone voice gbb, 7 semitones down, 1.15x, warmth 70, happy 30 / calm 40 (BookTalk's maths: pitch 0.675, rate 1.119)
    Nina = "Rusty Wanderer": phone voice gbg, untuned */
 const PHONE_VOICES={rex:{voice:'en-gb-x-gbb-local',pitch:.6754,rate:1.119,warmth:70},nina:{voice:'en-gb-x-gbg-local',pitch:1,rate:1,warmth:0}};
-let REXHAVE=new Set(),REXSTATE='';
+let REXHAVE=new Set(),REXSTATE='',VOICES_MISSING=false;
 window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));if(m.progress!=null){REXSTATE=`Getting Rex and Nina's voices ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
-  REXSTATE='';const n=$('#rexprep');if(n)n.textContent='';if(m.ok)REXHAVE=new Set(m.ids||[])};
-setTimeout(()=>{try{if(window.AndroidRex){const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex and Nina's voices ready…";AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}},1500);
+  REXSTATE='';const n=$('#rexprep');if(n)n.textContent='';if(m.ok)REXHAVE=new Set(m.ids||[]);
+  const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);VOICES_MISSING=!(has('rex')&&has('nina'));
+  const b=$('#getvoices');if(b)b.hidden=!VOICES_MISSING};
+const prepVoices=()=>{try{if(window.AndroidRex){const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex and Nina's voices ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&VOICES_MISSING&&window.__voicesAsked)prepVoices()});
+setTimeout(prepVoices,1500);
 fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{HAVE=new Set(a)}).catch(()=>{});
 const presOn=()=>S.pres==='on'&&!muted;
 const pickId=g=>{if(SCRIPT[g])return g;const ids=[];for(let i=1;SCRIPT[g+'.'+i];i++)ids.push(g+'.'+i);return ids.length?ids[rand(ids.length)]:null};
@@ -380,9 +384,9 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
   <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['glass','Aurora Glass'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
-  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
+  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex and Nina's voices</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
   stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
-  $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};
+  $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};$('#getvoices').onclick=()=>{window.__voicesAsked=true;try{AndroidRex.installVoices()}catch(e){}};
 }
 function start(){audio();
   if(!solo()){S.n1=$('#n1').value.trim()||'Player 1';S.n2=$('#n2').value.trim()||'Player 2';if(S.n1===S.n2)S.n2+=' (2)'}

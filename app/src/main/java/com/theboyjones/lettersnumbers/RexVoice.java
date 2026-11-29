@@ -63,7 +63,11 @@ public class RexVoice {
 
                 final CountDownLatch init = new CountDownLatch(1);
                 final int[] status = {TextToSpeech.ERROR};
-                tts = new TextToSpeech(ctx, s -> { status[0] = s; init.countDown(); });
+                boolean google = false;
+                try { ctx.getPackageManager().getPackageInfo("com.google.android.tts", 0); google = true; } catch (Exception ignored) { }
+                // always use Google's engine when it's installed (the voices live there), whatever the phone's default is
+                tts = google ? new TextToSpeech(ctx, s -> { status[0] = s; init.countDown(); }, "com.google.android.tts")
+                             : new TextToSpeech(ctx, s -> { status[0] = s; init.countDown(); });
                 if (!init.await(20, TimeUnit.SECONDS) || status[0] != TextToSpeech.SUCCESS) { reply(false, null, "no-tts"); return; }
                 java.util.HashMap<String, Voice> voices = new java.util.HashMap<>();
                 java.util.Iterator<String> who = set.keys();
@@ -132,6 +136,27 @@ public class RexVoice {
                 busy = false;
             }
         }, "rex-voice").start();
+    }
+
+    /** Open Google's voice download screen (English UK voices), or its Play Store page if it isn't installed. */
+    @JavascriptInterface
+    public void installVoices() {
+        web.post(() -> {
+            try {
+                android.content.Intent i = new android.content.Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA);
+                i.setPackage("com.google.android.tts");
+                i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(i);
+            } catch (Throwable e) {
+                try {
+                    ctx.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("market://details?id=com.google.android.tts")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Throwable e2) {
+                    ctx.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://play.google.com/store/apps/details?id=com.google.android.tts")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+                }
+            }
+        });
     }
 
     /** Forget the recorded lines (so they are made again next time). */
