@@ -335,12 +335,13 @@ fetch('voice/pack.json').then(r=>r.ok?r.json():null).then(j=>{PACK=j;if(j){const
 window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));REXINFO=m.progress!=null?{state:'recording',progress:m.progress,total:m.total}:m.ok?{state:'done'}:{state:m.why==='voice-missing'?'missing':'error',why:m.why};const os=$('#ostats2');if(os)os.textContent=voiceStatus();if(m.progress!=null){REXSTATE=`Getting Rex's voice ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
   REXSTATE='';const n=$('#rexprep');if(n)n.textContent='';if(m.ok)REXHAVE=new Set(m.ids||[]);
   const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);VOICES_MISSING=!PACK&&!has('rex');
+  if(window.__uploadAfter){window.__uploadAfter=false;if(m.ok&&has('rex'))setTimeout(()=>window.__doUpload&&window.__doUpload(),300);else{const e=$('#oerr');if(e){e.className='err';e.textContent=voiceStatus()}const p=$('#pack');if(p)p.disabled=false}}
   const b=$('#getvoices');if(b)b.hidden=!VOICES_MISSING};
 const voiceStatus=()=>REXINFO.state==='recording'?`Recording Rex's voice on this phone: ${REXINFO.progress} of ${REXINFO.total}. Leave the app open until it finishes.`
-  :REXINFO.state==='missing'?"This phone doesn't have Rex's voice (Google's English UK voice gbb).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex's voice is recorded on this phone (${REXHAVE.size} lines).`:'Getting ready to record Rex and Nina’s voices…';
-const prepVoices=()=>{REXINFO={state:'recording',progress:0,total:Object.values(SCRIPT).filter(l=>l.who==='rex').length};try{if(window.AndroidRex&&!(PACK&&ON.me!==OWNER)){const lines=Object.entries(SCRIPT).filter(([,l])=>PHONE_VOICES[l.who]).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex's voice ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&VOICES_MISSING&&window.__voicesAsked)prepVoices()});
-setTimeout(prepVoices,2500);
+  :REXINFO.state==='missing'?"This phone doesn't have Rex's voice (Google's English UK voice gbb).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex's voice is recorded on this phone (${REXHAVE.size} lines).`:PACK?'Rex and Nina are built into the app. Build voices into app re-records Rex on this phone and uploads him for the next build.':'Getting ready to record Rex’s voice…';
+const prepVoices=force=>{if(!(force||!PACK))return;REXINFO={state:'recording',progress:0,total:Object.values(SCRIPT).filter(l=>l.who==='rex').length};try{if(window.AndroidRex){const lines=Object.entries(SCRIPT).filter(([,l])=>PHONE_VOICES[l.who]).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex's voice ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&VOICES_MISSING&&window.__voicesAsked)prepVoices(false)});
+setTimeout(()=>prepVoices(false),2500);   /* only phones without the built-in voices record anything */
 fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{HAVE=new Set(a)}).catch(()=>{});
 const presOn=()=>S.pres==='on'&&!muted;
 const pickId=g=>{if(SCRIPT[g])return g;const ids=[];for(let i=1;SCRIPT[g+'.'+i];i++)ids.push(g+'.'+i);return ids.length?ids[rand(ids.length)]:null};
@@ -630,14 +631,18 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   <p class="err" id="oerr">${esc(msg||'')}</p>
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
   <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
-  const pk=$('#pack');if(pk)pk.onclick=async()=>{const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);
-    if(!has('rex')){$('#oerr').textContent=REXINFO.state==='recording'?'Not yet: the recording is still going. The button will work when it reaches the end.':voiceStatus();return}
+  const pk=$('#pack');
+  window.__doUpload=async()=>{const pk=$('#pack');if(!pk)return;
     let token='';try{const{data}=await supa().auth.getSession();token=data.session.access_token}catch(e){}
     if(!token){$('#oerr').textContent='Please sign in again first.';return}
-    pk.disabled=true;$('#oerr').className='note';$('#oerr').textContent=`Uploading ${REXHAVE.size} recordings…`;
+    pk.disabled=true;$('#oerr').className='note';$('#oerr').textContent=`Uploading ${REXHAVE.size} recordings of Rex…`;
     window.__packUpload=m=>{const e=$('#oerr');if(!e)return;if(m.progress!=null){e.textContent=`Uploading… ${m.progress} of ${m.total}`;return}
       e.textContent=m.ok?`Done: ${m.count} recordings uploaded. The next app build will include them for everyone.`:(m.why||'Upload failed.');if(!m.ok){e.className='err';pk.disabled=false}};
     AndroidRex.uploadPack(SUPA_URL,SUPA_KEY,token,JSON.stringify({voices:PHONE_VOICES}))};
+  if(pk)pk.onclick=()=>{const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);
+    if(has('rex'))return window.__doUpload();
+    if(REXINFO.state==='recording'&&!PACK){$('#oerr').className='note';$('#oerr').textContent='Rex is still being recorded. It will upload automatically when finished.';window.__uploadAfter=true;return}
+    pk.disabled=true;window.__uploadAfter=true;$('#oerr').className='note';$('#oerr').textContent="Recording Rex's voice on this phone first. Leave the app open: it uploads automatically when finished.";prepVoices(true)};
   $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}ON.me=null;ON.stats=null;onlineHome()};
   $('#rnd').onclick=()=>{audio();findRandom()};$('#inv').onclick=()=>{audio();makeInvite()};
   $('#jf').onsubmit=async e=>{e.preventDefault();audio();const c=$('#code').value.trim().toUpperCase();if(c.length<6){$('#oerr').textContent='Codes are six characters.';return}
