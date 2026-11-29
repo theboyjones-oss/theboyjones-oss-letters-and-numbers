@@ -8,15 +8,14 @@ from huggingface_hub import list_repo_files
 files = sorted(f for f in list_repo_files('kyutai/tts-voices') if f.endswith('.wav'))
 os.makedirs('auditions', exist_ok=True)
 open('auditions/list.txt', 'w').write('\n'.join(files))
-# British women in the VCTK corpus (speaker info: gender F, accent English/Irish)
-WANT = ['p229', 'p236', 'p240', 'p244', 'p250', 'p257', 'p268', 'p276', 'p277', 'p282']
-refs = {}
-for f in files:
-    sp = os.path.basename(f).split('_')[0]
-    if f.startswith('vctk/') and sp in WANT and sp not in refs: refs[sp] = f
+# British women in the VCTK corpus, clean ("enhanced") recordings only
+WANT = ['p236', 'p228', 'p229', 'p240', 'p244', 'p250', 'p257', 'p276']
+refs = {sp: f'vctk/{sp}_023_enhanced.wav' for sp in WANT if f'vctk/{sp}_023_enhanced.wav' in files}
 print('candidates:', refs)
-base = json.load(open(os.path.join(mv.HERE, 'nina.json')))
-lines = [('a', "Thank you, Rex. Now then. How many big ones would you like?"), ('b', "Nine hundred and fifty-two."), ('c', "Spot on. Ten points.")]
+# settings tuned for naturalness: no pitch shift, near-normal pace, more generation steps
+base = dict(json.load(open(os.path.join(mv.HERE, 'nina.json'))), pitch=1.0, speed=0.97, steps=8, temperature=0.6)
+lines = [('a', "Thank you, Rex. Now then. How many big ones would you like?"), ('b', "Nine hundred and fifty-two."),
+         ('c', "Exactly right. Very nice working."), ('d', "That's the numbers. Rex?")]
 for sp, ref in refs.items():
     cfg = dict(base, reference=ref)
     tmp = tempfile.mkdtemp()
