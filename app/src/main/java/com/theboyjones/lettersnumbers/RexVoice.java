@@ -90,13 +90,19 @@ public class RexVoice {
                     @Override public void onDone(String id) { CountDownLatch l = waits.get(id); if (l != null) l.countDown(); }
                     @Override public void onError(String id) { CountDownLatch l = waits.get(id); if (l != null) l.countDown(); }
                 });
-                for (File f : out.listFiles()) f.delete();
+                // keep finished recordings (so an interrupted run carries on); start afresh only if the voice settings changed
+                File setMark = new File(out, "settings-" + Integer.toHexString(settingsJson.hashCode()));
+                if (!setMark.exists()) { for (File f : out.listFiles()) f.delete(); new FileOutputStream(setMark).close(); }
+                for (File f : out.listFiles()) if (f.getName().startsWith("ready-")) f.delete();
+                int made = 0;
                 File tmp = new File(ctx.getCacheDir(), "rex-tmp.wav");
                 for (int i = 0; i < lines.length(); i++) {
                     JSONObject l = lines.getJSONObject(i);
                     String id = l.getString("id"), text = l.getString("text"), w = l.optString("who");
                     Voice v = voices.get(w);
                     if (v == null) continue;
+                    File target = new File(out, id + ".wav");
+                    if (target.exists() && target.length() > 100) { made++; continue; }
                     JSONObject cfg = set.getJSONObject(w);
                     double pitch = cfg.optDouble("pitch", 1), rate = cfg.optDouble("rate", 1), warmth = cfg.optDouble("warmth", 0) / 100.0;
                     tts.setVoice(v);
@@ -118,10 +124,13 @@ public class RexVoice {
                     if (!tmp.exists() || tmp.length() < 100) continue;
                     short[][] pcm = new short[1][];
                     int sr = readWav(tmp, pcm);
-                    writeWav(new File(out, id + ".wav"), finish(pcm[0], sr, warmth), sr);
-                    if (i % 10 == 0) {
+                    File part = new File(out, id + ".part");
+                    writeWav(part, finish(pcm[0], sr, warmth), sr);
+                    part.renameTo(target);
+                    made++;
+                    if (made % 10 == 0) {
                         JSONObject pr = new JSONObject();
-                        pr.put("progress", i);
+                        pr.put("progress", made);
                         pr.put("total", lines.length());
                         send(pr);
                     }
@@ -145,7 +154,7 @@ public class RexVoice {
         busy = true;
         new Thread(() -> {
             try {
-                File[] wavs = dir(ctx).listFiles((d, n) -> n.endsWith(".wav"));
+                final File[] wavs = dir(ctx).listFiles((d, n) -> n.endsWith(".wav"));
                 if (wavs == null || wavs.length == 0) { packReply(false, 0, "No recordings on this phone yet"); return; }
                 final java.util.concurrent.atomic.AtomicInteger done = new java.util.concurrent.atomic.AtomicInteger(), failed = new java.util.concurrent.atomic.AtomicInteger();
                 java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);

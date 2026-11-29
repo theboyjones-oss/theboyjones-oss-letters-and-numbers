@@ -6,7 +6,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -34,17 +34,13 @@ jobs:
             adb logcat -G 16M || true
             adb logcat -c
             adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest voices
-            sleep 70
-            echo "===== VOICES ON EMULATOR ====="; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice 2>/dev/null; adb shell ls -l /data/data/com.theboyjones.lettersnumbers/files/phonevoice 2>/dev/null | head -8 || true
-            adb logcat -d > logcat.txt || true
+            sleep 40
+            echo "===== INTERRUPTED AFTER 40s =====" ; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice | grep -c wav || true
             adb shell am force-stop com.theboyjones.lettersnumbers
-            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest install
-            sleep 15
-            echo "===== SCREEN AFTER GET VOICES =====" ; adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3 || true
-            adb logcat -d | grep -E "FATAL EXCEPTION|E AndroidRuntime" | head -10 || true
-            echo "===== APP LOG =====" ; grep -E "\\[rex\\]|FATAL EXCEPTION|E AndroidRuntime" logcat.txt | tail -40 || true
-            echo "===== SCREEN TEXT =====" ; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40 || true
-            adb exec-out screencap -p > screen.png || true
+            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest voices-resume
+            for i in $(seq 1 40); do sleep 15; n=$(adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice | grep -c wav); echo "recorded: $n"; adb logcat -d | grep -q '"ok":true' && break; done
+            sleep 10
+            echo "===== APP LOG =====" ; adb logcat -d | grep -E "\\[rex\\]|FATAL EXCEPTION|E AndroidRuntime" | tail -25 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

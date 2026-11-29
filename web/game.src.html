@@ -330,13 +330,15 @@ let HAVE=new Set(),sayGen=0,curA=null,ttsWait=null;const capEl=$('#cap');
    Rex = "News reader": phone voice gbb, 7 semitones down, 1.15x, warmth 70, happy 30 / calm 40 (BookTalk's maths: pitch 0.675, rate 1.119)
    Nina = "Rusty Wanderer": phone voice gbg, untuned */
 const PHONE_VOICES={rex:{voice:'en-gb-x-gbb-local',pitch:.6754,rate:1.119,warmth:70},nina:{voice:'en-gb-x-gbg-local',pitch:1,rate:1,warmth:0}};
-let REXHAVE=new Set(),REXSTATE='',VOICES_MISSING=false,PACK=null;const OWNER='ebbe1810-70c8-4949-8fa9-cbe056d2a4ee';
+let REXHAVE=new Set(),REXSTATE='',REXINFO={state:'idle'},VOICES_MISSING=false,PACK=null;const OWNER='ebbe1810-70c8-4949-8fa9-cbe056d2a4ee';
 fetch('voice/pack.json').then(r=>r.ok?r.json():null).then(j=>{PACK=j;if(j){const b=$('#getvoices');if(b)b.hidden=true}}).catch(()=>{});
-window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));if(m.progress!=null){REXSTATE=`Getting Rex and Nina's voices ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
+window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));REXINFO=m.progress!=null?{state:'recording',progress:m.progress,total:m.total}:m.ok?{state:'done'}:{state:m.why==='voice-missing'?'missing':'error',why:m.why};const os=$('#ostats2');if(os)os.textContent=voiceStatus();if(m.progress!=null){REXSTATE=`Getting Rex and Nina's voices ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
   REXSTATE='';const n=$('#rexprep');if(n)n.textContent='';if(m.ok)REXHAVE=new Set(m.ids||[]);
   const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);VOICES_MISSING=!PACK&&!(has('rex')&&has('nina'));
   const b=$('#getvoices');if(b)b.hidden=!VOICES_MISSING};
-const prepVoices=()=>{try{if(window.AndroidRex&&!(PACK&&ON.me!==OWNER)){const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex and Nina's voices ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
+const voiceStatus=()=>REXINFO.state==='recording'?`Recording Rex and Nina's voices on this phone: ${REXINFO.progress} of ${REXINFO.total}. Leave the app open until it finishes.`
+  :REXINFO.state==='missing'?"This phone doesn't have Rex and Nina's voices (Google's English UK voices gbb and gbg).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex and Nina's voices are recorded on this phone (${REXHAVE.size} lines).`:'Getting ready to record Rex and Nina’s voices…';
+const prepVoices=()=>{REXINFO={state:'recording',progress:0,total:Object.keys(SCRIPT).length};try{if(window.AndroidRex&&!(PACK&&ON.me!==OWNER)){const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex and Nina's voices ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&VOICES_MISSING&&window.__voicesAsked)prepVoices()});
 setTimeout(prepVoices,2500);
 fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{HAVE=new Set(a)}).catch(()=>{});
@@ -626,9 +628,10 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   <div class="row"><button class="big" id="rnd">Random opponent</button><button class="big" id="inv">Invite a friend</button></div>
   <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
   <p class="err" id="oerr">${esc(msg||'')}</p>
+  ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
   <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
   const pk=$('#pack');if(pk)pk.onclick=async()=>{const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);
-    if(!(has('rex')&&has('nina'))){$('#oerr').textContent="Rex and Nina's voices aren't recorded on this phone yet. Wait for the start screen to finish getting them ready.";return}
+    if(!(has('rex')&&has('nina'))){$('#oerr').textContent=REXINFO.state==='recording'?'Not yet: the recording is still going. The button will work when it reaches the end.':voiceStatus();return}
     let token='';try{const{data}=await supa().auth.getSession();token=data.session.access_token}catch(e){}
     if(!token){$('#oerr').textContent='Please sign in again first.';return}
     pk.disabled=true;$('#oerr').className='note';$('#oerr').textContent=`Uploading ${REXHAVE.size} recordings…`;
@@ -745,8 +748,8 @@ function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;document.bo
 try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres','skin'])if(p[k]!=null)S[k]=p[k]}catch(e){}
 applySkin();
 window.__appPause=()=>hush();
-window.__testVoices=()=>{try{AndroidRex.reset();const lines=Object.entries(SCRIPT).filter(([id])=>/^(welcome\.1|nina_hello\.1|clock_30\.1|t_952|c_right\.1)$/.test(id)).map(([id,l])=>({id,who:l.who,text:l.text}));
-  const any={voice:'*',pitch:.6754,rate:1.119,warmth:70};window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m));if(m.ok){REXHAVE=new Set(m.ids);setTimeout(async()=>{audio();for(const id of m.ids){const ok=await playClip(id);console.log('[rex] played '+id+': '+ok)}},500)}};
+window.__testVoices=fresh=>{try{if(fresh)AndroidRex.reset();const t0=Date.now();const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));
+  const any={voice:'*',pitch:.6754,rate:1.119,warmth:70};window.__rexVoice=m=>{console.log('[rex] '+Math.round((Date.now()-t0)/1000)+'s '+JSON.stringify(m).slice(0,90));if(m.ok){REXHAVE=new Set(m.ids);setTimeout(async()=>{audio();for(const id of ['welcome.1','t_952']){const ok=await playClip(id);console.log('[rex] played '+id+': '+ok)}},500)}};
   AndroidRex.prepare(JSON.stringify(lines),JSON.stringify({rex:any,nina:{...any,pitch:1,rate:1,warmth:0}}))}catch(e){console.log('[rex] test error '+e)}};
 window.__autoSignIn=()=>{console.log('[signin] autotest start, app bridge: '+!!window.AndroidApp+', supabase: '+!!window.supabase);onlineHome();setTimeout(()=>{const b=$('#gsi');console.log('[signin] button found: '+!!b);if(b)b.click();setTimeout(()=>console.log('[signin] screen now: '+document.querySelector('#stage').innerText.replace(/\n/g,' | ')),8000)},800)};
 window.appBack=()=>{if(document.body.classList.contains('playing')){setup();return true}return false};

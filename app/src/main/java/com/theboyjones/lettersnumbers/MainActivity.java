@@ -69,8 +69,10 @@ public class MainActivity extends Activity {
                 if ("install".equals(getIntent().getStringExtra("autotest"))) {
                     view.postDelayed(() -> view.evaluateJavascript("window.AndroidRex&&AndroidRex.installVoices()", null), 3000);
                 }
-                if ("voices".equals(getIntent().getStringExtra("autotest"))) {
-                    view.postDelayed(() -> view.evaluateJavascript("window.__testVoices&&window.__testVoices()", null), 3000);
+                String at = getIntent().getStringExtra("autotest");
+                if ("voices".equals(at) || "voices-resume".equals(at)) {
+                    final String fresh = "voices".equals(at) ? "true" : "false";
+                    view.postDelayed(() -> view.evaluateJavascript("window.__testVoices&&window.__testVoices(" + fresh + ")", null), 3000);
                 }
                 if ("signin".equals(getIntent().getStringExtra("autotest"))) {
                     view.postDelayed(() -> view.evaluateJavascript("window.__autoSignIn&&window.__autoSignIn()", null), 4000);
