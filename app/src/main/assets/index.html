@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Letters & Numbers</title>
-<style>@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-600.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-700.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Lexend';src:url(fonts/lexend-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Lexend';src:url(fonts/lexend-700.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/playfair-700.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/playfair-900.woff2) format('woff2');font-weight:900;font-display:swap}</style>
+<style>@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-600.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:'Archivo';src:url(fonts/archivo-700.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Lexend';src:url(fonts/lexend-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Lexend';src:url(fonts/lexend-700.woff2) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Space Grotesk';src:url(fonts/spacegrotesk-500.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Space Grotesk';src:url(fonts/spacegrotesk-700.woff2) format('woff2');font-weight:700;font-display:swap}</style>
 <style>
 /* VOICE: bright teatime game show, cheeky and quick, never corporate
    IDEA: the studio set: a lit board of tiles beside a big round clock
@@ -120,7 +120,7 @@ body.t1 .stage,body.t1 .sb{gap:6px}body.t1 .stage{padding:10px 12px}body.t1 .cap
 body:not(.playing).t2 .seg{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}body:not(.playing).t2 .seg button{min-height:36px;font-size:14px}
 body:not(.playing).t3 .set{display:none}body:not(.playing).t3 .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 body.t2 .more{display:none}body.t2 .res{grid-template-columns:1fr 1fr}body.t2 .big{min-height:40px}body.t2 .op{min-height:40px}body.t2 .lab{margin-bottom:2px}body.t2 .best{padding:5px 10px}body.t2 .wrap,body.t2 .main{gap:6px}
-/* ---------- skins (Deep Sea is the default; Puzzle Page and Classic can be chosen in settings) ---------- */
+/* ---------- skins (Deep Sea is the default; Aurora Glass and Classic can be chosen in settings) ---------- */
 body.skin-sea button:focus-visible,body.skin-sea input:focus-visible{outline-color:#7ff3e0!important}
 body.skin-sea,body.skin-sea{background:radial-gradient(circle at 20% 85%,rgba(127,243,224,.18) 0 3px,transparent 4px),radial-gradient(circle at 80% 70%,rgba(127,243,224,.15) 0 5px,transparent 6px),radial-gradient(circle at 60% 92%,rgba(127,243,224,.2) 0 2px,transparent 3px),linear-gradient(#0e6b86 0,#073b55 45%,#021a2b 100%)!important;color:#e8fbff}
 body.skin-sea, body.skin-sea *{font-family:'Lexend',sans-serif}
@@ -159,61 +159,46 @@ body.skin-sea .final{background:rgba(2,26,43,.5)!important}
 body.skin-sea .names input{background:#e8fbff!important;color:#03344a!important}
 body.skin-sea .cap .av.nina{background:#ff9a5c!important;color:#2a0d00!important}
 body.skin-sea .closest b{color:#ffb36b!important}
-body.skin-paper button:focus-visible,body.skin-paper input:focus-visible{outline-color:#121212!important}
-body.skin-paper,body.skin-paper{background:#f3efe6!important;color:#121212}
-body.skin-paper, body.skin-paper *{font-family:Georgia,'Times New Roman',serif}
-body.skin-paper h1,body.skin-paper h2,body.skin-paper .big,body.skin-paper .ncard,body.skin-paper .target,body.skin-paper .chip b{font-family:'Playfair Display',serif!important;font-weight:900!important}
-body.skin-paper .tile,body.skin-paper .clock b,body.skin-paper .cap .av{font-family:'Playfair Display',serif!important;font-weight:700!important}
-body.skin-paper .top{border-bottom:3px double #121212;padding-bottom:8px}
-body.skin-paper h1{font-size:30px!important}
-body.skin-paper .chip{background:transparent;border:1px solid #121212;border-radius:0!important}
-body.skin-paper .chip b{color:#121212}
-body.skin-paper .chip span{color:#121212;font-style:italic}
-body.skin-paper .icon,body.skin-paper .ghost{border:1px solid #121212!important;color:#121212;border-radius:0!important}
-body.skin-paper .set{background:#fff!important;border:2px solid #121212;border-radius:0!important;box-shadow:4px 4px 0 #121212!important}
-body.skin-paper .board{gap:0!important;border:2px solid #121212}
-body.skin-paper .tile{background:#fff!important;color:#121212!important;border:1px solid #121212;border-radius:0!important;box-shadow:none!important;font-size:clamp(20px,6.6cqi,48px)!important;position:relative}
-body.skin-paper .tile::before{content:attr(data-n);position:absolute;top:2px;left:4px;font:600 10px Georgia,serif}
-body.skin-paper .tile.empty{background:#121212!important}
-body.skin-paper #ring{stroke:#121212!important;stroke-linecap:butt!important;stroke-width:5px!important}
-body.skin-paper .clock svg circle:first-child{fill:#fff;stroke:#121212;stroke-width:1px}
-body.skin-paper .clock svg circle:nth-child(2){stroke:#ddd6c6!important;stroke-width:5px!important}
-body.skin-paper .clock b{color:#121212}
-body.skin-paper .stage{background:#fff!important;border:1px solid #121212;border-radius:0!important}
-body.skin-paper .kicker{color:#121212!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px!important;border-bottom:1px solid #121212;padding-bottom:4px}
-body.skin-paper .big{background:#121212!important;color:#f3efe6!important;border-radius:0!important;box-shadow:none!important}
-body.skin-paper .entry input{background:#fff!important;color:#121212!important;border:1px solid #121212!important;border-radius:0!important;font-family:'Playfair Display',serif!important;font-weight:700!important}
-body.skin-paper .cap{font-style:italic;border-color:#121212!important}
-body.skin-paper .cap .av{border-radius:0!important;background:#121212!important;color:#f3efe6!important}
-body.skin-paper{--bg:#f3efe6;--ink:#121212;--mute:#555;--acc:#121212;--accd:#000;--sky:#121212;--tile:#fff;--tink:#121212;--good:#1b6e2d;--bad:#b00020}
-body.skin-paper .icon svg{color:#121212}
-body.skin-paper .ncard{background:#fff!important;color:#121212!important;border:1px solid #121212;border-radius:0!important;box-shadow:none!important;font-family:'Playfair Display',serif!important;font-weight:900!important}
-body.skin-paper .ncard.empty{background:#121212!important}
-body.skin-paper .ncard.on{outline:3px solid #121212!important;outline-offset:2px}
-body.skin-paper .ncard.hit{background:#121212!important;color:#fff!important}
-body.skin-paper .board.nums{gap:6px!important;border:0!important}
-body.skin-paper .target{background:#fff!important;color:#121212!important;border:3px double #121212;border-radius:0!important;box-shadow:none!important}
-body.skin-paper .board.reveal .tile{background:#121212!important;color:#fff!important}
-body.skin-paper .op{background:#fff!important;color:#121212!important;border:1px solid #121212!important;border-radius:0!important}
-body.skin-paper .op.on{background:#121212!important;color:#fff!important}
-body.skin-paper .seg button{border:1px solid #121212!important;border-radius:0!important;color:#121212}
-body.skin-paper .seg button[aria-pressed=true]{background:#121212!important;color:#f3efe6!important}
-body.skin-paper .res .r{background:transparent!important;border:1px solid #121212;border-radius:0!important}
-body.skin-paper .res .pts{color:#121212!important}
-body.skin-paper .res .what strong{color:#121212!important}
-body.skin-paper .best{background:#f3efe6!important;border:1px solid #121212;border-radius:0!important}
-body.skin-paper .words span{background:#121212!important;color:#fff!important;border-radius:0!important}
-body.skin-paper .buzz{background:#121212!important;color:#f3efe6!important;border-radius:0!important;box-shadow:4px 4px 0 #8a8270!important}
-body.skin-paper .final{background:#fff!important;border:1px solid #121212;border-radius:0!important}
-body.skin-paper .names input{background:#fff!important;color:#121212!important;border:1px solid #121212!important;border-radius:0!important}
-body.skin-paper .cap .av.nina{background:#121212!important;color:#f3efe6!important}
-body.skin-paper .closest b{color:#121212!important}
-body.skin-paper .clock.hot b{color:#b00020!important}
-body.skin-paper .clock.grace #ring{stroke:#b00020!important}
-body.skin-paper .clock.grace b{color:#b00020!important}
-body.skin-paper .grace-msg{color:#b00020!important}
-body.skin-paper .ghost{color:#121212}
-html:has(body.skin-sea){background:#021a2b}html:has(body.skin-paper){background:#f3efe6}
+body.skin-glass button:focus-visible,body.skin-glass input:focus-visible{outline-color:#ffd3e0!important}
+body.skin-glass,body.skin-glass{background:radial-gradient(60% 45% at 15% 10%,#7b5cff 0,transparent 70%),radial-gradient(55% 40% at 90% 30%,#ff6f91 0,transparent 70%),radial-gradient(70% 50% at 40% 95%,#00c2a8 0,transparent 70%),#140f2e!important;color:#fff}
+body.skin-glass, body.skin-glass *{font-family:'Space Grotesk',sans-serif}
+body.skin-glass h1,body.skin-glass h2,body.skin-glass .big,body.skin-glass .tile,body.skin-glass .ncard,body.skin-glass .target,body.skin-glass .clock b,body.skin-glass .chip b,body.skin-glass .cap .av,body.skin-glass .entry input{font-family:'Space Grotesk',sans-serif!important;font-weight:700!important}
+body.skin-glass .chip{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+body.skin-glass .chip b{color:#fff}
+body.skin-glass .icon,body.skin-glass .ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35)!important;border-radius:14px!important}
+body.skin-glass .set{background:rgba(255,255,255,.1)!important;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);border-radius:28px!important;box-shadow:0 20px 50px rgba(10,5,40,.45)!important}
+body.skin-glass .tile{background:rgba(255,255,255,.88)!important;color:#22184a!important;border-radius:14px!important;box-shadow:0 6px 16px rgba(20,10,60,.35)!important}
+body.skin-glass .tile.empty{background:rgba(255,255,255,.12)!important;box-shadow:none!important}
+body.skin-glass #ring{stroke:#ffd3e0!important}
+body.skin-glass .clock svg circle:first-child{fill:rgba(255,255,255,.08)}
+body.skin-glass .clock svg circle:nth-child(2){stroke:rgba(255,255,255,.18)!important}
+body.skin-glass .stage{background:rgba(255,255,255,.1)!important;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:28px!important}
+body.skin-glass .kicker{color:#ffd3e0!important}
+body.skin-glass .big{background:#fff!important;color:#22184a!important;border-radius:999px!important;box-shadow:0 8px 20px rgba(20,10,60,.35)!important}
+body.skin-glass .entry input{background:rgba(255,255,255,.92)!important;color:#22184a!important;border-radius:999px!important}
+body.skin-glass .cap .av.rex{background:#fff!important}
+body.skin-glass{--bg:#140f2e;--ink:#fff;--mute:#e4dcff;--acc:#ffd3e0;--accd:#c98aa6;--sky:#ffd3e0;--tile:#fff;--tink:#22184a;--good:#9dffcf;--bad:#ffb3c7}
+body.skin-glass .ncard{background:rgba(255,255,255,.88)!important;color:#22184a!important;border-radius:14px!important;box-shadow:0 6px 16px rgba(20,10,60,.35)!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important}
+body.skin-glass .ncard.empty{background:rgba(255,255,255,.12)!important;box-shadow:none!important}
+body.skin-glass .ncard.on{outline-color:#ffd3e0!important}
+body.skin-glass .ncard.hit{background:#ffd3e0!important;color:#22184a!important}
+body.skin-glass .target{background:rgba(255,255,255,.14)!important;backdrop-filter:blur(14px);color:#fff!important;border:1px solid rgba(255,255,255,.3);border-radius:18px!important;box-shadow:0 10px 30px rgba(10,5,40,.35)!important;font-family:'Space Grotesk',sans-serif!important;font-weight:700!important}
+body.skin-glass .board.reveal .tile{background:#ffd3e0!important;color:#22184a!important}
+body.skin-glass .op{background:rgba(255,255,255,.9)!important;color:#22184a!important;border-radius:14px!important}
+body.skin-glass .op.on{background:#ffd3e0!important}
+body.skin-glass .seg button{border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.06)}
+body.skin-glass .seg button[aria-pressed=true]{background:#fff!important;color:#22184a!important;border-color:#fff!important}
+body.skin-glass .res .r{background:rgba(255,255,255,.1)!important;border-radius:16px!important}
+body.skin-glass .res .pts{color:#ffd3e0!important}
+body.skin-glass .best{background:rgba(255,255,255,.08)!important;border-radius:16px!important}
+body.skin-glass .words span{background:#fff!important;color:#22184a!important;border-radius:8px!important}
+body.skin-glass .buzz{background:#fff!important;color:#22184a!important;border-radius:24px!important;box-shadow:0 10px 24px rgba(20,10,60,.4)!important}
+body.skin-glass .final{background:rgba(255,255,255,.1)!important;border-radius:16px!important}
+body.skin-glass .names input{background:#fff!important;color:#22184a!important;border-radius:14px!important}
+body.skin-glass .cap .av.nina{background:#ffd3e0!important;color:#22184a!important}
+body.skin-glass .closest b{color:#ffd3e0!important}
+body.skin-glass .ghost{color:#fff}
+html:has(body.skin-sea){background:#021a2b}html:has(body.skin-glass){background:#140f2e}
 @media(prefers-reduced-motion:reduce){.cap.on .av,.tile.pop,.entry input.shake{animation:none}#ring{transition:none}}
 </style>
 </head>
@@ -334,7 +319,7 @@ const grace=(done,msgEl,g='grace')=>{say([g]);if(msgEl){msgEl.textContent='Time!
 const endNow=()=>{if(!onEnd)return;const f=onEnd;tLeft=0;drawClock();stopClock();f()};
 
 /* ---------- board ---------- */
-function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div data-n="${i+1}" class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
+function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
 function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${String(nums[i]).length>3?' sm':''}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
 
 /* ---------- presenters ---------- */
@@ -385,7 +370,7 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   <div><span class="lab">Opponent</span><div class="seg">${seg('opp',[['easy','Rob · easy'],['medium','Clara · med'],['hard','Pip · hard'],['friend','A friend']])}</div></div>
   <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 seconds'],[45,'45 seconds'],[60,'60 seconds']])}</div></div>
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
-  <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['paper','Puzzle Page'],['classic','Classic']])}</div></div>
+  <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['glass','Aurora Glass'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
   <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><span class="note">${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
   stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
@@ -732,7 +717,7 @@ function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnlin
 const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing'))B.classList.add('t3')}}};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
 function saveSet(){try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp==='online'?(ON.prevOpp||'medium'):S.opp,time:S.time,pres:S.pres,skin:S.skin}))}catch(e){}}
-const SKIN_BARS={sea:['#0e6b86','#021a2b',false],paper:['#f3efe6','#f3efe6',true],classic:['#16339f','#0f2780',false]};
+const SKIN_BARS={sea:['#0e6b86','#021a2b',false],glass:['#2a1f5c','#140f2e',false],classic:['#16339f','#0f2780',false]};
 function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=SKIN_BARS[k][0];
   try{if(window.AndroidApp&&AndroidApp.setBars)AndroidApp.setBars(SKIN_BARS[k][0],SKIN_BARS[k][1],SKIN_BARS[k][2])}catch(e){}}
