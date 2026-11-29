@@ -153,7 +153,9 @@ public class RexVoice {
                 for (final File f : wavs) {
                     ids.put(f.getName().substring(0, f.getName().length() - 4));
                     pool.submit(() -> {
-                        if (!put(base, apikey, token, f.getName(), "audio/wav", readAll(f))) failed.incrementAndGet();
+                        boolean ok;
+                        try { ok = put(base, apikey, token, f.getName(), "audio/wav", readAll(f)); } catch (IOException e) { ok = false; }
+                        if (!ok) failed.incrementAndGet();
                         int n = done.incrementAndGet();
                         if (n % 25 == 0) try { JSONObject pr = new JSONObject(); pr.put("progress", n); pr.put("total", wavs.length); sendPack(pr); } catch (Exception ignored) { }
                     });
