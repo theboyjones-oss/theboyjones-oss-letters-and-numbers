@@ -13,15 +13,15 @@
 },
 "nina_hello.1": {
 "who": "nina",
-"text": "Hi Rex! Hello everyone."
+"text": "Hello, Rex. Good evening, everyone."
 },
 "nina_hello.2": {
 "who": "nina",
-"text": "Evening Rex. Let's get started!"
+"text": "Evening, Rex. Shall we begin?"
 },
 "nina_hello.3": {
 "who": "nina",
-"text": "Hello! I've had my coffee, so let's do this."
+"text": "Hello there. Lovely to see you all."
 },
 "opp_easy.1": {
 "who": "rex",
@@ -61,7 +61,7 @@
 },
 "practice_n": {
 "who": "nina",
-"text": "Numbers practice! My favourite."
+"text": "Numbers practice. Just you and me, then."
 },
 "practice_c": {
 "who": "rex",
@@ -245,19 +245,19 @@
 },
 "nina_takes.1": {
 "who": "nina",
-"text": "Thanks Rex! How many big ones would you like?"
+"text": "Thank you, Rex. Now then. How many big ones would you like?"
 },
 "nina_takes.2": {
 "who": "nina",
-"text": "Lovely. Big ones, little ones, what's it to be?"
+"text": "Lovely. Big ones, little ones. What's it to be?"
 },
 "nina_takes.3": {
 "who": "nina",
-"text": "Thank you Rex. Right, how many from the top?"
+"text": "Thank you, Rex. So, how many from the top?"
 },
 "big_0": {
 "who": "nina",
-"text": "Six little ones. Brave!"
+"text": "Six little ones. How brave."
 },
 "big_1": {
 "who": "nina",
@@ -273,11 +273,11 @@
 },
 "big_4": {
 "who": "nina",
-"text": "All four large ones! Feeling confident?"
+"text": "All four large ones. Feeling confident, are we?"
 },
 "target_intro.1": {
 "who": "nina",
-"text": "And the target is."
+"text": "And your target is."
 },
 "target_intro.2": {
 "who": "nina",
@@ -285,51 +285,51 @@
 },
 "n_clock_30.1": {
 "who": "nina",
-"text": "Thirty seconds. Off you go!"
+"text": "Thirty seconds. Take your time."
 },
 "n_clock_30.2": {
 "who": "nina",
-"text": "Thirty seconds, go!"
+"text": "Your thirty seconds start now."
 },
 "n_clock_45.1": {
 "who": "nina",
-"text": "Forty five seconds. Off you go!"
+"text": "Forty five seconds. Take your time."
 },
 "n_clock_45.2": {
 "who": "nina",
-"text": "Forty five seconds, go!"
+"text": "Your forty five seconds start now."
 },
 "n_clock_60.1": {
 "who": "nina",
-"text": "Sixty seconds. Off you go!"
+"text": "A full minute. Take your time."
 },
 "n_clock_60.2": {
 "who": "nina",
-"text": "One minute, go!"
+"text": "Your sixty seconds start now."
 },
 "n_grace.1": {
 "who": "nina",
-"text": "Time's up! Seven seconds to lock it in."
+"text": "Time's up. Seven seconds to lock it in."
 },
 "n_grace.2": {
 "who": "nina",
-"text": "That's the clock! Lock in your answer."
+"text": "That's the clock. Lock in your answer."
 },
 "n_exact.1": {
 "who": "nina",
-"text": "Bang on! Ten points."
+"text": "Spot on. Ten points."
 },
 "n_exact.2": {
 "who": "nina",
-"text": "Perfect! Right on the target."
+"text": "Perfect. Right on the target."
 },
 "n_exact.3": {
 "who": "nina",
-"text": "Exactly! Lovely working."
+"text": "Exactly right. Very nice working."
 },
 "n_close5.1": {
 "who": "nina",
-"text": "Very close! Seven points."
+"text": "So close. Seven points."
 },
 "n_close5.2": {
 "who": "nina",
@@ -337,19 +337,19 @@
 },
 "n_close10": {
 "who": "nina",
-"text": "Not bad, within ten. Five points."
+"text": "Not bad at all. Within ten, five points."
 },
 "n_far.1": {
 "who": "nina",
-"text": "Too far away this time, I'm afraid."
+"text": "A little too far this time, I'm afraid."
 },
 "n_far.2": {
 "who": "nina",
-"text": "No points this time."
+"text": "No points this time. Never mind."
 },
 "n_none": {
 "who": "nina",
-"text": "No answer? Don't worry, sums aren't for everyone."
+"text": "No answer? Don't worry. Sums aren't for everyone."
 },
 "n_solve_yes.1": {
 "who": "nina",
@@ -357,11 +357,11 @@
 },
 "n_solve_yes.2": {
 "who": "nina",
-"text": "It was possible. I've popped the solution up."
+"text": "It was possible. I've put the solution up for you."
 },
 "n_solve_no": {
 "who": "nina",
-"text": "And actually, that one couldn't be reached exactly. Tricky!"
+"text": "And actually, that one couldn't be reached exactly. A tricky one."
 },
 "nina_back.1": {
 "who": "nina",
@@ -369,7 +369,7 @@
 },
 "nina_back.2": {
 "who": "nina",
-"text": "That's numbers done. Rex?"
+"text": "That's the numbers. Rex?"
 },
 "rex_thanks.1": {
 "who": "rex",
@@ -449,11 +449,11 @@
 },
 "nina_bye.1": {
 "who": "nina",
-"text": "Bye bye!"
+"text": "Goodnight."
 },
 "nina_bye.2": {
 "who": "nina",
-"text": "See you next time!"
+"text": "See you next time."
 },
 "l_a": {
 "who": "rex",
