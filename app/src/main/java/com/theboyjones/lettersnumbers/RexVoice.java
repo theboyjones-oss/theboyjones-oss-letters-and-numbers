@@ -99,11 +99,11 @@ public class RexVoice {
                     tts.setPitch((float) Math.max(0.5, Math.min(2, pitch * p)));
                     tts.setSpeechRate((float) Math.max(0.4, Math.min(2.5, rate * r)));
                     String uid = "rex" + i;
-                    CountDownLatch w = new CountDownLatch(1);
-                    waits.put(uid, w);
+                    CountDownLatch latch = new CountDownLatch(1);
+                    waits.put(uid, latch);
                     tmp.delete();
                     if (tts.synthesizeToFile(text, new Bundle(), tmp, uid) != TextToSpeech.SUCCESS) continue;
-                    w.await(30, TimeUnit.SECONDS);
+                    latch.await(30, TimeUnit.SECONDS);
                     waits.remove(uid);
                     if (!tmp.exists() || tmp.length() < 100) continue;
                     short[][] pcm = new short[1][];
