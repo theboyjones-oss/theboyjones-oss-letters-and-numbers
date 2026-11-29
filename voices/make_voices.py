@@ -78,10 +78,28 @@ def pocket(lines, cfg, tmp):
     gc.reference_audio = ref.tolist(); gc.reference_sample_rate = sr
     gc.num_steps = cfg.get('steps', 5); gc.speed = cfg.get('speed', 1.0)
     gc.extra = {'temperature': str(cfg.get('temperature', 0.7))}
+    retried = 0
     for i, (cid, text) in enumerate(lines):
-        a = tts.generate(text, gc)
-        sf.write(os.path.join(tmp, cid + '.wav'), np.array(a.samples, dtype='float32'), a.sample_rate)
+        # Pocket TTS occasionally keeps talking after the line ends; remake any clip far longer than the words need
+        limit = (0.5 * len(text.split()) + 0.8) * 1.8 / gc.speed + 1.0
+        best = None
+        for attempt in range(5):
+            if attempt:
+                gc.extra = {'temperature': str(max(0.3, float(cfg.get('temperature', 0.7)) - 0.1 * attempt))}
+            a = tts.generate(text, gc)
+            dur = len(a.samples) / a.sample_rate
+            if best is None or dur < best[1]: best = (a, dur)
+            if dur <= limit: break
+            retried += 1
+        gc.extra = {'temperature': str(cfg.get('temperature', 0.7))}
+        a, dur = best
+        samples = np.array(a.samples, dtype='float32')
+        if dur > limit:   # still rambling after 5 tries: keep only the expected length, faded out
+            n = int(limit * a.sample_rate); samples = samples[:n]; f = min(n, int(0.25 * a.sample_rate)); samples[-f:] *= np.linspace(1, 0, f)
+            print('trimmed', cid, round(dur, 1), 's', flush=True)
+        sf.write(os.path.join(tmp, cid + '.wav'), samples, a.sample_rate)
         if i % 100 == 0: print('pocket', i, '/', len(lines), flush=True)
+    print('pocket remade', retried, 'over-long takes', flush=True)
 
 
 def piper(lines, cfg, tmp):

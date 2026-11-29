@@ -205,8 +205,8 @@ const relTTS=()=>{const f=ttsWait;ttsWait=null;if(f)f()};
 window.__ttsDone=relTTS;
 function hush(){sayGen++;capEl.classList.remove('on');if(curA){try{curA.pause()}catch(e){}curA=null}try{if(window.AndroidTTS)AndroidTTS.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}relTTS()}
 function caption(id){if(!id){capEl.innerHTML='';return}const L=SCRIPT[id];capEl.innerHTML=`<span class="av ${L.who}">${L.who==='rex'?'R':'N'}</span><span class="ct"><b>${WHO[L.who].name}</b>${esc(L.text)}</span>`}
-function playClip(id){return new Promise(res=>{let done=false,t=0;const fin=ok=>{if(done)return;done=true;clearTimeout(t);res(ok)};
-  try{const a=new Audio('voice/'+id+'.ogg');curA=a;a.onended=()=>fin(true);a.onerror=()=>fin(false);t=setTimeout(()=>fin(true),12000);a.play().catch(()=>fin(false))}catch(e){fin(false)}})}
+function playClip(id){const cap=2500+SCRIPT[id].text.length*120;return new Promise(res=>{let done=false,t=0;const fin=ok=>{if(done)return;done=true;clearTimeout(t);if(curA&&!ok)try{curA.pause()}catch(e){}res(ok)};
+  try{const a=new Audio('voice/'+id+'.ogg');curA=a;a.onended=()=>fin(true);a.onerror=()=>fin(false);t=setTimeout(()=>{try{a.pause()}catch(e){}fin(true)},cap);a.play().catch(()=>fin(false))}catch(e){fin(false)}})}
 function speakTTS(id){const L=SCRIPT[id];return new Promise(res=>{const lim=setTimeout(relTTS,1200+L.text.length*90);ttsWait=()=>{clearTimeout(lim);res()};
   try{if(window.AndroidTTS){AndroidTTS.speak(L.text,L.who);return}
     const ss=window.speechSynthesis;if(!ss)return;const u=new SpeechSynthesisUtterance(L.text);u.lang='en-GB';
