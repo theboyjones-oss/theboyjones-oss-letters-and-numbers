@@ -12,7 +12,8 @@ m = json.load(open(man))
 os.makedirs(out, exist_ok=True)
 tmp = tempfile.mkdtemp()
 known = set(mv.script)
-ids = [i for i in m.get('ids', []) if i in known]
+ONLY = {'rex'}   # presenters taken from the phone recordings; Nina uses her generated Pocket TTS voice
+ids = [i for i in m.get('ids', []) if i in known and mv.script[i]['who'] in ONLY]
 
 def one(cid):
     src = os.path.join(tmp, cid + '.wav')

@@ -326,19 +326,19 @@ function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<d
 const SCRIPT=__SCRIPT__;
 const WHO={rex:{name:'Rex',pitch:.85,rate:1.02},nina:{name:'Nina',pitch:1.15,rate:1.05}};
 let HAVE=new Set(),sayGen=0,curA=null,ttsWait=null;const capEl=$('#cap');
-/* Presenters in Gareth's BookTalk voices, recorded once on the phone:
-   Rex = "News reader": phone voice gbb, 7 semitones down, 1.15x, warmth 70, happy 30 / calm 40 (BookTalk's maths: pitch 0.675, rate 1.119)
-   Nina = "Rusty Wanderer": phone voice gbg, untuned */
-const PHONE_VOICES={rex:{voice:'en-gb-x-gbb-local',pitch:.6754,rate:1.119,warmth:70},nina:{voice:'en-gb-x-gbg-local',pitch:1,rate:1,warmth:0}};
+/* Rex speaks in Gareth's BookTalk "News reader" voice, recorded once on the phone (and built into the app from Gareth's upload):
+   phone voice gbb, 7 semitones down, 1.15x, warmth 70, happy 30 / calm 40 (BookTalk's maths: pitch 0.675, rate 1.119).
+   Nina uses her built-in Pocket TTS voice (BookTalk's Vera). */
+const PHONE_VOICES={rex:{voice:'en-gb-x-gbb-local',pitch:.6754,rate:1.119,warmth:70}};
 let REXHAVE=new Set(),REXSTATE='',REXINFO={state:'idle'},VOICES_MISSING=false,PACK=null;const OWNER='ebbe1810-70c8-4949-8fa9-cbe056d2a4ee';
 fetch('voice/pack.json').then(r=>r.ok?r.json():null).then(j=>{PACK=j;if(j){const b=$('#getvoices');if(b)b.hidden=true}}).catch(()=>{});
-window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));REXINFO=m.progress!=null?{state:'recording',progress:m.progress,total:m.total}:m.ok?{state:'done'}:{state:m.why==='voice-missing'?'missing':'error',why:m.why};const os=$('#ostats2');if(os)os.textContent=voiceStatus();if(m.progress!=null){REXSTATE=`Getting Rex and Nina's voices ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
+window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));REXINFO=m.progress!=null?{state:'recording',progress:m.progress,total:m.total}:m.ok?{state:'done'}:{state:m.why==='voice-missing'?'missing':'error',why:m.why};const os=$('#ostats2');if(os)os.textContent=voiceStatus();if(m.progress!=null){REXSTATE=`Getting Rex's voice ready… ${m.progress} of ${m.total}`;const n=$('#rexprep');if(n)n.textContent=REXSTATE;return}
   REXSTATE='';const n=$('#rexprep');if(n)n.textContent='';if(m.ok)REXHAVE=new Set(m.ids||[]);
-  const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);VOICES_MISSING=!PACK&&!(has('rex')&&has('nina'));
+  const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);VOICES_MISSING=!PACK&&!has('rex');
   const b=$('#getvoices');if(b)b.hidden=!VOICES_MISSING};
-const voiceStatus=()=>REXINFO.state==='recording'?`Recording Rex and Nina's voices on this phone: ${REXINFO.progress} of ${REXINFO.total}. Leave the app open until it finishes.`
-  :REXINFO.state==='missing'?"This phone doesn't have Rex and Nina's voices (Google's English UK voices gbb and gbg).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex and Nina's voices are recorded on this phone (${REXHAVE.size} lines).`:'Getting ready to record Rex and Nina’s voices…';
-const prepVoices=()=>{REXINFO={state:'recording',progress:0,total:Object.keys(SCRIPT).length};try{if(window.AndroidRex&&!(PACK&&ON.me!==OWNER)){const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex and Nina's voices ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
+const voiceStatus=()=>REXINFO.state==='recording'?`Recording Rex's voice on this phone: ${REXINFO.progress} of ${REXINFO.total}. Leave the app open until it finishes.`
+  :REXINFO.state==='missing'?"This phone doesn't have Rex's voice (Google's English UK voice gbb).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex's voice is recorded on this phone (${REXHAVE.size} lines).`:'Getting ready to record Rex and Nina’s voices…';
+const prepVoices=()=>{REXINFO={state:'recording',progress:0,total:Object.values(SCRIPT).filter(l=>l.who==='rex').length};try{if(window.AndroidRex&&!(PACK&&ON.me!==OWNER)){const lines=Object.entries(SCRIPT).filter(([,l])=>PHONE_VOICES[l.who]).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex's voice ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&VOICES_MISSING&&window.__voicesAsked)prepVoices()});
 setTimeout(prepVoices,2500);
 fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{HAVE=new Set(a)}).catch(()=>{});
@@ -387,7 +387,7 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
   <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['glass','Aurora Glass'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
-  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex and Nina's voices</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
+  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex's voice</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
   stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
   $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};$('#getvoices').onclick=()=>{window.__voicesAsked=true;try{AndroidRex.installVoices()}catch(e){}};
 }
@@ -631,7 +631,7 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
   <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
   const pk=$('#pack');if(pk)pk.onclick=async()=>{const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);
-    if(!(has('rex')&&has('nina'))){$('#oerr').textContent=REXINFO.state==='recording'?'Not yet: the recording is still going. The button will work when it reaches the end.':voiceStatus();return}
+    if(!has('rex')){$('#oerr').textContent=REXINFO.state==='recording'?'Not yet: the recording is still going. The button will work when it reaches the end.':voiceStatus();return}
     let token='';try{const{data}=await supa().auth.getSession();token=data.session.access_token}catch(e){}
     if(!token){$('#oerr').textContent='Please sign in again first.';return}
     pk.disabled=true;$('#oerr').className='note';$('#oerr').textContent=`Uploading ${REXHAVE.size} recordings…`;
