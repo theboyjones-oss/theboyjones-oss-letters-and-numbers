@@ -147,6 +147,7 @@ def merge(dirs):
     shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
     for d in dirs:
         for f in glob.glob(os.path.join(d, '*.ogg')): shutil.copy(f, dst)
+        if os.path.exists(os.path.join(d, 'pack.json')): shutil.copy(os.path.join(d, 'pack.json'), dst)
     have = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(dst, '*.ogg')))
     json.dump(have, open(os.path.join(dst, 'manifest.json'), 'w'))
     missing = [c for c in script if c not in have]

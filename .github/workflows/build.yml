@@ -47,10 +47,34 @@ jobs:
           fi
           for p in $pids; do wait $p; done
 
+      # ---- Rex and Nina recorded on Gareth's phone (BookTalk voices), if uploaded: these replace the generated clips ----
+      - name: Check for phone voice pack
+        run: |
+          curl -sf https://rowwyhltcoaiwyyanxjm.supabase.co/storage/v1/object/public/voicepack/manifest.json -o .pack-manifest.json || echo '{}' > .pack-manifest.json
+          python -c "import json;m=json.load(open('.pack-manifest.json'));print('voice pack:',m.get('pack'),len(m.get('ids',[])),'recordings')"
+
+      - name: Restore phone voice pack
+        id: pack
+        uses: actions/cache@v4
+        with:
+          path: .voice-out/pack
+          key: pack-${{ hashFiles('.pack-manifest.json', 'voices/script.json', 'voices/make_voices.py', 'voices/fetch_pack.py') }}
+
+      - name: Process phone voice pack
+        if: steps.pack.outputs.cache-hit != 'true'
+        run: |
+          if python -c "import json,sys;sys.exit(0 if json.load(open('.pack-manifest.json')).get('ids') else 1)"; then
+            which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+            pip install -q soundfile
+            python voices/fetch_pack.py .pack-manifest.json .voice-out/pack
+          else
+            mkdir -p .voice-out/pack
+          fi
+
       - name: Add clips to the app
         run: |
           pip install -q soundfile
-          python voices/make_voices.py merge .voice-out/rex .voice-out/nina
+          python voices/make_voices.py merge .voice-out/rex .voice-out/nina .voice-out/pack
 
       - name: Upload voice clips
         uses: actions/upload-artifact@v4

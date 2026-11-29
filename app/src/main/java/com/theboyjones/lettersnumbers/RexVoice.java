@@ -138,6 +138,82 @@ public class RexVoice {
         }, "rex-voice").start();
     }
 
+    /** Upload this phone's recordings to the project's voicepack folder so every build includes them. */
+    @JavascriptInterface
+    public void uploadPack(final String base, final String apikey, final String token, final String metaJson) {
+        if (busy) return;
+        busy = true;
+        new Thread(() -> {
+            try {
+                File[] wavs = dir(ctx).listFiles((d, n) -> n.endsWith(".wav"));
+                if (wavs == null || wavs.length == 0) { packReply(false, 0, "No recordings on this phone yet"); return; }
+                final java.util.concurrent.atomic.AtomicInteger done = new java.util.concurrent.atomic.AtomicInteger(), failed = new java.util.concurrent.atomic.AtomicInteger();
+                java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+                JSONArray ids = new JSONArray();
+                for (final File f : wavs) {
+                    ids.put(f.getName().substring(0, f.getName().length() - 4));
+                    pool.submit(() -> {
+                        if (!put(base, apikey, token, f.getName(), "audio/wav", readAll(f))) failed.incrementAndGet();
+                        int n = done.incrementAndGet();
+                        if (n % 25 == 0) try { JSONObject pr = new JSONObject(); pr.put("progress", n); pr.put("total", wavs.length); sendPack(pr); } catch (Exception ignored) { }
+                    });
+                }
+                pool.shutdown();
+                pool.awaitTermination(20, TimeUnit.MINUTES);
+                if (failed.get() > 0) { packReply(false, wavs.length - failed.get(), failed.get() + " recordings didn't upload. Try again."); return; }
+                JSONObject m = new JSONObject(metaJson);
+                m.put("pack", System.currentTimeMillis());
+                m.put("ids", ids);
+                if (!put(base, apikey, token, "manifest.json", "application/json", m.toString().getBytes("UTF-8"))) { packReply(false, wavs.length, "Couldn't finish the upload. Try again."); return; }
+                packReply(true, wavs.length, null);
+            } catch (Throwable e) {
+                packReply(false, 0, "Upload error: " + e.getMessage());
+            } finally {
+                busy = false;
+            }
+        }, "voice-upload").start();
+    }
+
+    private static byte[] readAll(File f) throws IOException {
+        byte[] b = new byte[(int) f.length()];
+        try (FileInputStream in = new FileInputStream(f)) { int off = 0, n; while (off < b.length && (n = in.read(b, off, b.length - off)) > 0) off += n; }
+        return b;
+    }
+
+    private static boolean put(String base, String apikey, String token, String name, String type, byte[] body) {
+        for (int attempt = 0; attempt < 3; attempt++) {
+            java.net.HttpURLConnection c = null;
+            try {
+                c = (java.net.HttpURLConnection) new java.net.URL(base + "/storage/v1/object/voicepack/" + name).openConnection();
+                c.setRequestMethod("POST");
+                c.setDoOutput(true);
+                c.setConnectTimeout(20000);
+                c.setReadTimeout(60000);
+                c.setRequestProperty("Authorization", "Bearer " + token);
+                c.setRequestProperty("apikey", apikey);
+                c.setRequestProperty("Content-Type", type);
+                c.setRequestProperty("x-upsert", "true");
+                c.setFixedLengthStreamingMode(body.length);
+                try (java.io.OutputStream o = c.getOutputStream()) { o.write(body); }
+                int code = c.getResponseCode();
+                if (code >= 200 && code < 300) return true;
+            } catch (Exception ignored) {
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }
+        return false;
+    }
+
+    private void sendPack(JSONObject o) {
+        final String js = "window.__packUpload&&window.__packUpload(" + o + ")";
+        web.post(() -> web.evaluateJavascript(js, null));
+    }
+
+    private void packReply(boolean ok, int count, String why) {
+        try { JSONObject o = new JSONObject(); o.put("ok", ok); o.put("count", count); if (why != null) o.put("why", why); sendPack(o); } catch (Exception ignored) { }
+    }
+
     /** Open Google's voice download screen (English UK voices), or its Play Store page if it isn't installed. */
     @JavascriptInterface
     public void installVoices() {

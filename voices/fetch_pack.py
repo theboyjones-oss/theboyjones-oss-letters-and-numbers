@@ -1,0 +1,30 @@
+"""Downloads the presenter recordings Gareth's phone uploaded (Supabase storage, bucket "voicepack"),
+cleans each one up like the other clips and writes OUTDIR/<id>.ogg plus OUTDIR/pack.json.
+  python voices/fetch_pack.py manifest.json OUTDIR"""
+import json, os, sys, tempfile, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_voices as mv
+
+BASE = 'https://rowwyhltcoaiwyyanxjm.supabase.co/storage/v1/object/public/voicepack/'
+man, out = sys.argv[1], sys.argv[2]
+m = json.load(open(man))
+os.makedirs(out, exist_ok=True)
+tmp = tempfile.mkdtemp()
+known = set(mv.script)
+ids = [i for i in m.get('ids', []) if i in known]
+
+def one(cid):
+    src = os.path.join(tmp, cid + '.wav')
+    for attempt in range(3):
+        try:
+            urllib.request.urlretrieve(BASE + cid + '.wav', src); break
+        except Exception:
+            if attempt == 2: return False
+    mv.to_ogg(src, os.path.join(out, cid + '.ogg'), 1.0)
+    return True
+
+with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+    ok = sum(ex.map(one, ids))
+json.dump({'pack': m.get('pack'), 'voices': m.get('voices'), 'count': ok}, open(os.path.join(out, 'pack.json'), 'w'))
+print('voice pack', m.get('pack'), ':', ok, 'of', len(ids), 'recordings added')
