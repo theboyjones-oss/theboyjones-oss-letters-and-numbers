@@ -9,7 +9,7 @@ Engines (the "engine" setting):
   pocket      Kyutai Pocket TTS (sherpa-onnx), cloning a real voice from kyutai/tts-voices ("reference")
   piper       Piper neural voices ("piper": model name)
 Every clip is trimmed, optionally pitch-shifted ("pitch"), loudness-levelled and saved as Opus."""
-import glob, json, os, shutil, subprocess, sys, tarfile, tempfile, urllib.request, wave
+import glob, json, math, os, shutil, subprocess, sys, tarfile, tempfile, urllib.request, wave
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,14 +31,21 @@ def to_ogg(src, dst, pitch=1.0):
     af += ['aresample=48000:resampler=soxr', 'highpass=f=70', 'equalizer=f=3000:t=q:w=1.4:g=1']
     pre = ','.join(af)
     # pass 1: measure loudness
-    m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', pre + ',loudnorm=I=-16:TP=-1.5:LRA=20:print_format=json', '-f', 'null', '-'],
+    # (very short clips such as single letters are padded for the measurement only)
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', pre + ',apad=pad_dur=1.5,loudnorm=I=-16:TP=-1.5:LRA=20:print_format=json', '-f', 'null', '-'],
                        capture_output=True, text=True).stderr
     try:
         j = json.loads(m[m.rindex('{'):m.rindex('}') + 1])
+        vals = [float(j[k]) for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')]
+        if not all(math.isfinite(v) for v in vals) or vals[0] < -98: raise ValueError('unmeasurable')
         ln = (f"loudnorm=I=-16:TP=-1.5:LRA=20:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}"
               f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
     except Exception:
-        ln = 'loudnorm=I=-16:TP=-1.5:LRA=20'
+        # fall back to a plain gain that brings the peak to -2 dB
+        v = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', pre + ',volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        try: peak = float(v.split('max_volume:')[1].split('dB')[0])
+        except Exception: peak = -2.0
+        ln = f'volume={-2.0 - peak:.2f}dB'
     full = pre + ',' + ln + ',aresample=48000,afade=t=in:d=0.012,apad=pad_dur=0.06'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-af', full, '-ac', '1', '-ar', '48000',
                     '-c:a', 'libopus', '-b:a', '64k', '-application', 'audio', dst], check=True)
