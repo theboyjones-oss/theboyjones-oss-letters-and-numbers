@@ -357,8 +357,10 @@ function speakTTS(id){const L=SCRIPT[id];return new Promise(res=>{const lim=setT
     const vs=ss.getVoices().filter(v=>/en[-_]GB/i.test(v.lang));const pref=L.who==='rex'?/\bmale\b|daniel|george|arthur|ryan|oliver|thomas/i:/female|libby|sonia|kate|serena|hazel|susan|martha|fiona|stephanie/i;
     const v=vs.find(v=>pref.test(v.name))||vs[L.who==='rex'?0:Math.min(1,vs.length-1)];if(v)u.voice=v;u.pitch=WHO[L.who].pitch;u.rate=WHO[L.who].rate;
     u.onend=u.onerror=relTTS;ss.cancel();ss.speak(u)}catch(e){relTTS()}})}
-async function say(groups){hush();if(!presOn())return;const g0=sayGen;
-  for(const g of groups){const id=pickId(g);if(!id)continue;if(g0!==sayGen)return;caption(id);capEl.classList.add('on');
+async function say(groups){hush();if(!presOn())return;const g0=sayGen;let prevWho=null;
+  for(const g of groups){const id=pickId(g);if(!id)continue;if(g0!==sayGen)return;
+    if(prevWho){await sleep(SCRIPT[id].who===prevWho?220:380);if(g0!==sayGen)return}prevWho=SCRIPT[id].who;
+    caption(id);capEl.classList.add('on');
     const ok=(HAVE.has(id)||REXHAVE.has(id))?await playClip(id):false;if(g0!==sayGen)return;if(!ok)await speakTTS(id);if(g0!==sayGen)return;capEl.classList.remove('on')}}
 capEl.onclick=hush;capEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hush()}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -638,7 +640,7 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
     pk.disabled=true;$('#oerr').className='note';$('#oerr').textContent=`Uploading ${REXHAVE.size} recordings of Rex…`;
     window.__packUpload=m=>{const e=$('#oerr');if(!e)return;if(m.progress!=null){e.textContent=`Uploading… ${m.progress} of ${m.total}`;return}
       e.textContent=m.ok?`Done: ${m.count} recordings uploaded. The next app build will include them for everyone.`:(m.why||'Upload failed.');if(!m.ok){e.className='err';pk.disabled=false}};
-    AndroidRex.uploadPack(SUPA_URL,SUPA_KEY,token,JSON.stringify({voices:PHONE_VOICES}))};
+    AndroidRex.uploadPack(SUPA_URL,SUPA_KEY,token,JSON.stringify({voices:PHONE_VOICES,texts:Object.fromEntries([...REXHAVE].filter(id=>SCRIPT[id]).map(id=>[id,SCRIPT[id].text]))}))};
   if(pk)pk.onclick=()=>{const has=w=>[...REXHAVE].some(id=>SCRIPT[id]&&SCRIPT[id].who===w);
     if(has('rex'))return window.__doUpload();
     if(REXINFO.state==='recording'&&!PACK){$('#oerr').className='note';$('#oerr').textContent='Rex is still being recorded. It will upload automatically when finished.';window.__uploadAfter=true;return}

@@ -1,23 +1,23 @@
 {
 "welcome.1": {
 "who": "rex",
-"text": "Good evening, and welcome to Letters and Numbers! I'm Rex, and keeping me in check with the sums, as ever, is the lovely Nina!"
+"text": "Good evening, and welcome to Letters and Numbers. I'm Rex, and keeping me in check with the sums, as always, it's the lovely Nina."
 },
 "welcome.2": {
 "who": "rex",
-"text": "Hello hello, and welcome to Letters and Numbers! I'm Rex Holloway, and joining me on the numbers tonight, it's Nina!"
+"text": "Hello, hello, and welcome along to Letters and Numbers. I'm Rex Holloway, and with me on the numbers tonight, it's Nina."
 },
 "welcome.3": {
 "who": "rex",
-"text": "Welcome, welcome, welcome! It's Letters and Numbers. I'm Rex, Nina's here, and the clock is itching to get going."
+"text": "Well, welcome, welcome, welcome! It's Letters and Numbers. I'm Rex, Nina's here, and the clock's itching to get going."
 },
 "nina_hello.1": {
 "who": "nina",
-"text": "Hello, Rex. Good evening, everyone."
+"text": "Hello, Rex. Evening, everyone."
 },
 "nina_hello.2": {
 "who": "nina",
-"text": "Evening, Rex. Shall we begin?"
+"text": "Evening, Rex. Shall we get started?"
 },
 "nina_hello.3": {
 "who": "nina",
@@ -25,39 +25,39 @@
 },
 "opp_easy.1": {
 "who": "rex",
-"text": "Tonight you're up against Rookie Rob! He's keen, I'll give him that!"
+"text": "Tonight, you're up against Rookie Rob. He's keen, I'll give him that."
 },
 "opp_easy.2": {
 "who": "rex",
-"text": "Your opponent tonight is Rookie Rob! Go easy on him. Or don't!"
+"text": "Your opponent tonight is Rookie Rob. Go easy on him... or don't."
 },
 "opp_medium.1": {
 "who": "rex",
-"text": "Tonight's challenger is Clever Clara! She's sharp, so stay on your toes!"
+"text": "Tonight's challenger is Clever Clara. She's sharp, so stay on your toes."
 },
 "opp_medium.2": {
 "who": "rex",
-"text": "You're facing Clever Clara tonight! She doesn't miss a thing!"
+"text": "You're facing Clever Clara tonight, and she doesn't miss a thing."
 },
 "opp_hard.1": {
 "who": "rex",
-"text": "Brace yourself! Tonight you're up against Professor Pip, and he's never lost sleep over a nine letter word!"
+"text": "Brace yourself. Tonight, it's Professor Pip, and he's never lost sleep over a nine-letter word."
 },
 "opp_hard.2": {
 "who": "rex",
-"text": "It's Professor Pip tonight! Good luck. You're going to need it!"
+"text": "It's Professor Pip tonight. Good luck... you're going to need it."
 },
 "opp_friend.1": {
 "who": "rex",
-"text": "Two players tonight, sharing one screen! No peeking, and may the best brain win!"
+"text": "Two players tonight, sharing one screen. No peeking, and may the best brain win."
 },
 "opp_friend.2": {
 "who": "rex",
-"text": "A head to head tonight! Play nicely, you two."
+"text": "Ooh, a head to head tonight. Play nicely, you two."
 },
 "practice_l": {
 "who": "rex",
-"text": "Letters practice it is! Let's warm up those brain cells!"
+"text": "Letters practice it is. Let's warm up those brain cells."
 },
 "practice_n": {
 "who": "nina",
@@ -65,75 +65,75 @@
 },
 "practice_c": {
 "who": "rex",
-"text": "Conundrum practice! Let's see how quick you are!"
+"text": "Conundrum practice. Let's see how quick you are."
 },
 "letters_start.1": {
 "who": "rex",
-"text": "Let's have a letters round! Vowel or consonant?"
+"text": "Right, let's have a letters round. Vowel, or consonant?"
 },
 "letters_start.2": {
 "who": "rex",
-"text": "Letters round! Over to you for the selection!"
+"text": "Letters round, then. Over to you for the selection."
 },
 "letters_start.3": {
 "who": "rex",
-"text": "Here we go, another letters round! Let's have your choices!"
+"text": "Here we go, another letters round. Let's have your choices."
 },
 "letters_start.4": {
 "who": "rex",
-"text": "Letters time! Pick your nine!"
+"text": "Okay, letters time. Pick your nine."
 },
 "clock_30.1": {
 "who": "rex",
-"text": "Thirty seconds on the clock, starting... now!"
+"text": "Thirty seconds on the clock... and off you go."
 },
 "clock_30.2": {
 "who": "rex",
-"text": "And your thirty seconds start... now!"
+"text": "Your thirty seconds start... now."
 },
 "clock_45.1": {
 "who": "rex",
-"text": "Forty five seconds on the clock, starting... now!"
+"text": "Forty-five seconds on the clock... and off you go."
 },
 "clock_45.2": {
 "who": "rex",
-"text": "And your forty five seconds start... now!"
+"text": "Your forty-five seconds start... now."
 },
 "clock_60.1": {
 "who": "rex",
-"text": "A full minute on the clock, starting... now!"
+"text": "A full minute on the clock... and off you go."
 },
 "clock_60.2": {
 "who": "rex",
-"text": "And your sixty seconds start... now!"
+"text": "Your sixty seconds start... now."
 },
 "grace.1": {
 "who": "rex",
-"text": "Time's up! Seven seconds to lock it in."
+"text": "And that's time! You've got seven seconds to lock it in."
 },
 "grace.2": {
 "who": "rex",
-"text": "That's the clock! Quick, lock in your answer."
+"text": "That's the clock. Quick, lock in your answer."
 },
 "l_none.1": {
 "who": "rex",
-"text": "No word at all? Never mind, plenty more rounds to come."
+"text": "No word at all? Ah, never mind. Plenty more rounds to come."
 },
 "l_none.2": {
 "who": "rex",
-"text": "Nothing this time. The letters weren't kind."
+"text": "Nothing this time. The letters just weren't kind."
 },
 "l_invalid.1": {
 "who": "rex",
-"text": "Oh dear! I'm afraid that one doesn't count."
+"text": "Oh dear. I'm afraid that one doesn't count."
 },
 "l_invalid.2": {
 "who": "rex",
-"text": "Sorry, the dictionary says no."
+"text": "Ooh, sorry. The dictionary says no."
 },
 "l_short.1": {
 "who": "rex",
-"text": "A short one, but points are points."
+"text": "A short one, but hey, points are points."
 },
 "l_short.2": {
 "who": "rex",
@@ -141,19 +141,19 @@
 },
 "l_mid.1": {
 "who": "rex",
-"text": "A respectable effort!"
+"text": "That's a respectable effort."
 },
 "l_mid.2": {
 "who": "rex",
-"text": "Solid! Very solid!"
+"text": "Solid. Very solid."
 },
 "l_mid.3": {
 "who": "rex",
-"text": "Ooh, nice word, that!"
+"text": "Ooh, nice word, that."
 },
 "l_good.1": {
 "who": "rex",
-"text": "Ooh, that's a good one!"
+"text": "Ooh, now that's a good one."
 },
 "l_good.2": {
 "who": "rex",
@@ -165,7 +165,7 @@
 },
 "l_nine.1": {
 "who": "rex",
-"text": "A nine letter word! Absolutely brilliant! Eighteen points!"
+"text": "A nine-letter word! Absolutely brilliant. Eighteen points!"
 },
 "l_nine.2": {
 "who": "rex",
@@ -173,19 +173,19 @@
 },
 "l_best.1": {
 "who": "rex",
-"text": "And that's the best word on the board! You can't do better than that!"
+"text": "And that's the best word on the board. You can't do better than that."
 },
 "l_best.2": {
 "who": "rex",
-"text": "Spot on! Nobody could have beaten that!"
+"text": "Spot on. Nobody could've beaten that."
 },
 "r_win.1": {
 "who": "rex",
-"text": "That round goes to you!"
+"text": "So that round goes to you."
 },
 "r_win.2": {
 "who": "rex",
-"text": "You take that one!"
+"text": "You take that one. Well done."
 },
 "r_win.3": {
 "who": "rex",
@@ -193,63 +193,63 @@
 },
 "r_lose.1": {
 "who": "rex",
-"text": "Ooh, not this time! That round goes to your opponent."
+"text": "Ah, not this time. That round goes to your opponent."
 },
 "r_lose.2": {
 "who": "rex",
-"text": "They pip you to it there!"
+"text": "Oh, they've pipped you to it there."
 },
 "r_lose.3": {
 "who": "rex",
-"text": "Your opponent takes that round!"
+"text": "Your opponent takes that round."
 },
 "r_draw.1": {
 "who": "rex",
-"text": "Honours even on that one!"
+"text": "Honours even on that one."
 },
 "r_draw.2": {
 "who": "rex",
-"text": "A tie! Points for both."
+"text": "It's a tie. Points for both of you."
 },
 "r_nobody": {
 "who": "rex",
-"text": "Nobody scores on that one!"
+"text": "And nobody scores on that one."
 },
 "r_p1.1": {
 "who": "rex",
-"text": "That round goes to player one!"
+"text": "That round goes to player one."
 },
 "r_p1.2": {
 "who": "rex",
-"text": "Player one takes it!"
+"text": "Player one takes it."
 },
 "r_p2.1": {
 "who": "rex",
-"text": "That round goes to player two!"
+"text": "That round goes to player two."
 },
 "r_p2.2": {
 "who": "rex",
-"text": "Player two takes it!"
+"text": "Player two takes it."
 },
 "handoff_n.1": {
 "who": "rex",
-"text": "Time for numbers! Nina, over to you!"
+"text": "Time for some numbers. Nina, over to you."
 },
 "handoff_n.2": {
 "who": "rex",
-"text": "Right, it's numbers time! Take it away, Nina!"
+"text": "Right, it's numbers time. Take it away, Nina."
 },
 "handoff_n.3": {
 "who": "rex",
-"text": "Let's do some sums. Nina?"
+"text": "Let's do some sums, shall we? Nina?"
 },
 "nina_takes.1": {
 "who": "nina",
-"text": "Thank you, Rex. Now then. How many big ones would you like?"
+"text": "Thanks, Rex. Now then, how many big ones would you like?"
 },
 "nina_takes.2": {
 "who": "nina",
-"text": "Lovely. Big ones, little ones. What's it to be?"
+"text": "Lovely. Big ones, little ones... what's it to be?"
 },
 "nina_takes.3": {
 "who": "nina",
@@ -257,7 +257,7 @@
 },
 "big_0": {
 "who": "nina",
-"text": "Six little ones. How brave."
+"text": "Six little ones. Ooh, brave."
 },
 "big_1": {
 "who": "nina",
@@ -273,15 +273,15 @@
 },
 "big_4": {
 "who": "nina",
-"text": "All four large ones. Feeling confident, are we?"
+"text": "All four large ones? Feeling confident, are we?"
 },
 "target_intro.1": {
 "who": "nina",
-"text": "And your target is."
+"text": "And your target is..."
 },
 "target_intro.2": {
 "who": "nina",
-"text": "Your target."
+"text": "Your target..."
 },
 "n_clock_30.1": {
 "who": "nina",
@@ -293,11 +293,11 @@
 },
 "n_clock_45.1": {
 "who": "nina",
-"text": "Forty five seconds. Take your time."
+"text": "Forty-five seconds. Take your time."
 },
 "n_clock_45.2": {
 "who": "nina",
-"text": "Your forty five seconds start now."
+"text": "Your forty-five seconds start now."
 },
 "n_clock_60.1": {
 "who": "nina",
@@ -309,7 +309,7 @@
 },
 "n_grace.1": {
 "who": "nina",
-"text": "Time's up. Seven seconds to lock it in."
+"text": "That's time. Seven seconds to lock it in."
 },
 "n_grace.2": {
 "who": "nina",
@@ -317,7 +317,7 @@
 },
 "n_exact.1": {
 "who": "nina",
-"text": "Spot on. Ten points."
+"text": "Spot on. That's ten points."
 },
 "n_exact.2": {
 "who": "nina",
@@ -329,15 +329,15 @@
 },
 "n_close5.1": {
 "who": "nina",
-"text": "So close. Seven points."
+"text": "Ooh, so close. Seven points."
 },
 "n_close5.2": {
 "who": "nina",
-"text": "Just a whisker away. Seven points."
+"text": "Just a whisker away. That's seven points."
 },
 "n_close10": {
 "who": "nina",
-"text": "Not bad at all. Within ten, five points."
+"text": "Not bad at all. Within ten, so five points."
 },
 "n_far.1": {
 "who": "nina",
@@ -373,55 +373,55 @@
 },
 "rex_thanks.1": {
 "who": "rex",
-"text": "Thank you, Nina!"
+"text": "Thanks, Nina."
 },
 "rex_thanks.2": {
 "who": "rex",
-"text": "Cheers Nina, marvellous as ever!"
+"text": "Cheers, Nina. Marvellous as ever."
 },
 "conundrum.1": {
 "who": "rex",
-"text": "And now, fingers on buzzers. It's the conundrum!"
+"text": "And now, fingers on buzzers. It's time for the conundrum."
 },
 "conundrum.2": {
 "who": "rex",
-"text": "It all comes down to this. It's the conundrum!"
+"text": "It all comes down to this. It's the conundrum."
 },
 "c_right.1": {
 "who": "rex",
-"text": "Correct! Ten points!"
+"text": "Yes! That's correct. Ten points."
 },
 "c_right.2": {
 "who": "rex",
-"text": "That's it! Well done!"
+"text": "That's it. Well done, you!"
 },
 "c_wrong.1": {
 "who": "rex",
-"text": "Ooh, wrong I'm afraid."
+"text": "Ooh, no. I'm afraid that's wrong."
 },
 "c_wrong.2": {
 "who": "rex",
-"text": "No, that's not it."
+"text": "No, that's not it, sorry."
 },
 "c_cpu.1": {
 "who": "rex",
-"text": "Your opponent buzzes in, and gets it!"
+"text": "Your opponent's buzzed in... and got it."
 },
 "c_cpu.2": {
 "who": "rex",
-"text": "Beaten to the buzzer!"
+"text": "Ah, beaten to the buzzer."
 },
 "c_nobody": {
 "who": "rex",
-"text": "Time's up, and nobody got it!"
+"text": "And time's up. Nobody got it."
 },
 "f_win.1": {
 "who": "rex",
-"text": "And that's the end of the game. You've won! Congratulations!"
+"text": "And that's the end of the game... and you've won! Congratulations."
 },
 "f_win.2": {
 "who": "rex",
-"text": "You're tonight's champion! Brilliant stuff."
+"text": "You're tonight's champion. Brilliant stuff."
 },
 "f_lose.1": {
 "who": "rex",
@@ -433,19 +433,19 @@
 },
 "f_draw": {
 "who": "rex",
-"text": "It's a draw! We can't separate you."
+"text": "It's a draw! We just can't separate you."
 },
 "f_friend": {
 "who": "rex",
-"text": "And that's the game! Well played, both of you."
+"text": "And that's the game. Well played, both of you."
 },
 "goodbye.1": {
 "who": "rex",
-"text": "From me, Rex, and from Nina, goodbye!"
+"text": "So, from me, Rex, and from Nina... goodbye!"
 },
 "goodbye.2": {
 "who": "rex",
-"text": "That's all for now! Goodbye!"
+"text": "That's all for now. Goodbye."
 },
 "nina_bye.1": {
 "who": "nina",
