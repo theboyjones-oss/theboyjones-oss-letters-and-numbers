@@ -1,0 +1,227 @@
+package com.theboyjones.lettersnumbers;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * Rex in BookTalk's "News reader" voice: the phone's own British voice, pitched and paced as
+ * BookTalk's Voice Tuner does it, with the same warmth (low-shelf) filter from BookTalk's sound studio.
+ * Every Rex line is recorded once on the phone into files/rexvoice/<id>.wav and then played like
+ * the other clips. If the phone doesn't have that voice, the game keeps Rex's built-in clips.
+ */
+public class RexVoice {
+    private final Context ctx;
+    private final WebView web;
+    private volatile boolean busy = false;
+
+    RexVoice(Context ctx, WebView web) {
+        this.ctx = ctx;
+        this.web = web;
+    }
+
+    static File dir(Context c) {
+        File d = new File(c.getFilesDir(), "rexvoice");
+        d.mkdirs();
+        return d;
+    }
+
+    private void send(JSONObject o) {
+        final String js = "window.__rexVoice&&window.__rexVoice(" + o + ")";
+        web.post(() -> web.evaluateJavascript(js, null));
+    }
+
+    /** lines: [{id,text}], settings: {voice, pitch, rate, warmth}. Replies through window.__rexVoice(...). */
+    @JavascriptInterface
+    public void prepare(final String linesJson, final String settingsJson) {
+        if (busy) return;
+        busy = true;
+        new Thread(() -> {
+            TextToSpeech tts = null;
+            try {
+                JSONArray lines = new JSONArray(linesJson);
+                JSONObject set = new JSONObject(settingsJson);
+                File out = dir(ctx);
+                String stamp = Integer.toHexString((linesJson + settingsJson).hashCode());
+                File done = new File(out, "ready-" + stamp);
+                if (done.exists()) { reply(true, lines, null); return; }
+
+                final CountDownLatch init = new CountDownLatch(1);
+                final int[] status = {TextToSpeech.ERROR};
+                tts = new TextToSpeech(ctx, s -> { status[0] = s; init.countDown(); });
+                if (!init.await(20, TimeUnit.SECONDS) || status[0] != TextToSpeech.SUCCESS) { reply(false, null, "no-tts"); return; }
+                Voice voice = null;
+                try {
+                    for (Voice v : tts.getVoices()) if (v.getName().equalsIgnoreCase(set.getString("voice"))) { voice = v; break; }
+                } catch (Exception ignored) { }
+                if (voice == null || (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) {
+                    reply(false, null, "voice-missing"); return;
+                }
+                tts.setVoice(voice);
+                final java.util.concurrent.ConcurrentHashMap<String, CountDownLatch> waits = new java.util.concurrent.ConcurrentHashMap<>();
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { }
+                    @Override public void onDone(String id) { CountDownLatch l = waits.get(id); if (l != null) l.countDown(); }
+                    @Override public void onError(String id) { CountDownLatch l = waits.get(id); if (l != null) l.countDown(); }
+                });
+                for (File f : out.listFiles()) f.delete();
+                double pitch = set.optDouble("pitch", 1), rate = set.optDouble("rate", 1), warmth = set.optDouble("warmth", 0) / 100.0;
+                File tmp = new File(ctx.getCacheDir(), "rex-tmp.wav");
+                for (int i = 0; i < lines.length(); i++) {
+                    JSONObject l = lines.getJSONObject(i);
+                    String id = l.getString("id"), text = l.getString("text");
+                    // BookTalk's expressive delivery: exclamations lift, questions rise, trailing lines slow
+                    String end = text.trim();
+                    double p = 1, r = 1;
+                    if (end.endsWith("!")) { p = 1.07; r = 1.08; }
+                    else if (end.endsWith("?")) p = 1.05;
+                    else if (end.endsWith("...") || end.endsWith("…")) { p = 0.95; r = 0.88; }
+                    tts.setPitch((float) Math.max(0.5, Math.min(2, pitch * p)));
+                    tts.setSpeechRate((float) Math.max(0.4, Math.min(2.5, rate * r)));
+                    String uid = "rex" + i;
+                    CountDownLatch w = new CountDownLatch(1);
+                    waits.put(uid, w);
+                    tmp.delete();
+                    if (tts.synthesizeToFile(text, new Bundle(), tmp, uid) != TextToSpeech.SUCCESS) continue;
+                    w.await(30, TimeUnit.SECONDS);
+                    waits.remove(uid);
+                    if (!tmp.exists() || tmp.length() < 100) continue;
+                    short[][] pcm = new short[1][];
+                    int sr = readWav(tmp, pcm);
+                    writeWav(new File(out, id + ".wav"), finish(pcm[0], sr, warmth), sr);
+                    if (i % 10 == 0) {
+                        JSONObject pr = new JSONObject();
+                        pr.put("progress", i);
+                        pr.put("total", lines.length());
+                        send(pr);
+                    }
+                }
+                tmp.delete();
+                new FileOutputStream(done).close();
+                reply(true, lines, null);
+            } catch (Throwable e) {
+                reply(false, null, "error: " + e);
+            } finally {
+                if (tts != null) try { tts.shutdown(); } catch (Throwable ignored) { }
+                busy = false;
+            }
+        }, "rex-voice").start();
+    }
+
+    /** Forget the recorded lines (so they are made again next time). */
+    @JavascriptInterface
+    public void reset() {
+        for (File f : dir(ctx).listFiles()) f.delete();
+    }
+
+    private void reply(boolean ok, JSONArray lines, String why) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("ok", ok);
+            if (why != null) o.put("why", why);
+            if (ok && lines != null) {
+                JSONArray have = new JSONArray();
+                File d = dir(ctx);
+                for (int i = 0; i < lines.length(); i++) {
+                    String id = lines.getJSONObject(i).getString("id");
+                    if (new File(d, id + ".wav").exists()) have.put(id);
+                }
+                o.put("ids", have);
+            }
+            send(o);
+        } catch (Exception ignored) { }
+    }
+
+    /** Trim silence, BookTalk's warmth shelf (220 Hz, 8 dB x warmth), short fades, peak to -1 dBFS. */
+    static short[] finish(short[] in, int sr, double warmth) {
+        int a = 0, b = in.length - 1, th = 300;
+        while (a < b && Math.abs(in[a]) < th) a++;
+        while (b > a && Math.abs(in[b]) < th) b--;
+        a = Math.max(0, a - sr / 100);
+        b = Math.min(in.length - 1, b + sr / 20);
+        int n = Math.max(0, b - a + 1);
+        float[] x = new float[n];
+        for (int i = 0; i < n; i++) x[i] = in[a + i] / 32768f;
+        if (Math.abs(warmth) >= 0.01) {
+            double db = 8 * warmth, A = Math.pow(10, db / 40), w = 2 * Math.PI * 220 / sr, c = Math.cos(w), s = Math.sin(w), al = s / 2 * Math.sqrt(2), r = 2 * Math.sqrt(A) * al;
+            double b0 = A * ((A + 1) - (A - 1) * c + r), b1 = 2 * A * ((A - 1) - (A + 1) * c), b2 = A * ((A + 1) - (A - 1) * c - r);
+            double a0 = (A + 1) + (A - 1) * c + r, a1 = -2 * ((A - 1) + (A + 1) * c), a2 = (A + 1) + (A - 1) * c - r;
+            b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+            double z1 = 0, z2 = 0;
+            for (int i = 0; i < n; i++) { double v = x[i], y = b0 * v + z1; z1 = b1 * v - a1 * y + z2; z2 = b2 * v - a2 * y; x[i] = (float) y; }
+        }
+        float peak = 1e-6f;
+        for (float v : x) peak = Math.max(peak, Math.abs(v));
+        float g = 0.89f / peak;
+        int fin = Math.min(n / 2, sr / 100), fout = Math.min(n / 2, sr / 25);
+        short[] out = new short[n];
+        for (int i = 0; i < n; i++) {
+            float e = 1f;
+            if (i < fin) e = i / (float) fin;
+            if (i > n - fout) e = Math.min(e, (n - i) / (float) fout);
+            out[i] = (short) Math.max(-32768, Math.min(32767, Math.round(x[i] * g * e * 32767)));
+        }
+        return out;
+    }
+
+    static int readWav(File f, short[][] out) throws IOException {
+        byte[] b = new byte[(int) f.length()];
+        try (FileInputStream in = new FileInputStream(f)) {
+            int off = 0, n;
+            while (off < b.length && (n = in.read(b, off, b.length - off)) > 0) off += n;
+        }
+        if (b.length < 12 || b[0] != 'R' || b[1] != 'I' || b[2] != 'F' || b[3] != 'F') throw new IOException("Not a WAV file");
+        int rate = 24000, channels = 1, bits = 16, p = 12, dataOff = -1, dataLen = 0;
+        while (p + 8 <= b.length) {
+            String id = new String(b, p, 4, "US-ASCII");
+            int len = le32(b, p + 4);
+            if (id.equals("fmt ")) { channels = le16(b, p + 10); rate = le32(b, p + 12); bits = le16(b, p + 22); }
+            else if (id.equals("data")) { dataOff = p + 8; dataLen = (len <= 0 || dataOff + len > b.length) ? b.length - dataOff : len; break; }
+            p += 8 + Math.max(0, len) + (len & 1);
+        }
+        if (dataOff < 0 || bits != 16) { out[0] = new short[0]; return rate; }
+        int frames = dataLen / 2 / Math.max(1, channels);
+        short[] s = new short[frames];
+        for (int i = 0; i < frames; i++) {
+            int sum = 0;
+            for (int c = 0; c < channels; c++) { int q = dataOff + (i * channels + c) * 2; sum += (short) ((b[q] & 0xff) | (b[q + 1] << 8)); }
+            s[i] = (short) (sum / channels);
+        }
+        out[0] = s;
+        return rate;
+    }
+
+    static void writeWav(File f, short[] s, int rate) throws IOException {
+        int dataLen = s.length * 2;
+        byte[] h = new byte[44 + dataLen];
+        put(h, 0, "RIFF"); le32(h, 4, 36 + dataLen); put(h, 8, "WAVE"); put(h, 12, "fmt ");
+        le32(h, 16, 16); le16(h, 20, 1); le16(h, 22, 1); le32(h, 24, rate); le32(h, 28, rate * 2); le16(h, 32, 2); le16(h, 34, 16);
+        put(h, 36, "data"); le32(h, 40, dataLen);
+        for (int i = 0; i < s.length; i++) { h[44 + 2 * i] = (byte) (s[i] & 0xff); h[45 + 2 * i] = (byte) ((s[i] >> 8) & 0xff); }
+        try (FileOutputStream o = new FileOutputStream(f)) { o.write(h); }
+    }
+
+    private static void put(byte[] b, int o, String s) { for (int i = 0; i < 4; i++) b[o + i] = (byte) s.charAt(i); }
+    private static void le16(byte[] b, int o, int v) { b[o] = (byte) v; b[o + 1] = (byte) (v >> 8); }
+    private static void le32(byte[] b, int o, int v) { for (int i = 0; i < 4; i++) b[o + i] = (byte) (v >> (8 * i)); }
+    private static int le16(byte[] b, int o) { return (b[o] & 0xff) | ((b[o + 1] & 0xff) << 8); }
+    private static int le32(byte[] b, int o) { return (b[o] & 0xff) | ((b[o + 1] & 0xff) << 8) | ((b[o + 2] & 0xff) << 16) | ((b[o + 3] & 0xff) << 24); }
+
+    @SuppressWarnings("unused")
+    private static String lower(String s) { return s.toLowerCase(Locale.ROOT); }
+}

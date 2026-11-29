@@ -41,6 +41,7 @@ public class MainActivity extends Activity {
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .addPathHandler("/rexvoice/", new WebViewAssetLoader.InternalStoragePathHandler(this, RexVoice.dir(this)))
                 .build();
 
         WebSettings s = web.getSettings();
@@ -54,6 +55,7 @@ public class MainActivity extends Activity {
         voice = new PresenterVoice(this, web);
         web.addJavascriptInterface(voice, "AndroidTTS");
         web.addJavascriptInterface(new AppBridge(this, web), "AndroidApp");
+        web.addJavascriptInterface(new RexVoice(this, web), "AndroidRex");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
