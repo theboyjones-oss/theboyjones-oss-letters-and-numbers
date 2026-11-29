@@ -73,6 +73,23 @@ public class AppBridge {
         });
     }
 
+    /** Status and navigation bar colours to match the game's skin. */
+    @JavascriptInterface
+    public void setBars(final String status, final String nav, final boolean lightIcons) {
+        activity.runOnUiThread(() -> {
+            try {
+                android.view.Window w = activity.getWindow();
+                w.setStatusBarColor(android.graphics.Color.parseColor(status));
+                w.setNavigationBarColor(android.graphics.Color.parseColor(nav));
+                android.view.View d = w.getDecorView();
+                int f = d.getSystemUiVisibility();
+                int light = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                d.setSystemUiVisibility(lightIcons ? (f | light) : (f & ~light));
+                web.setBackgroundColor(android.graphics.Color.parseColor(nav));
+            } catch (Throwable ignored) { }
+        });
+    }
+
     /** Error saved by the crash catcher in MainActivity, if the app crashed last time. Cleared once read. */
     @JavascriptInterface
     public String lastCrash() {

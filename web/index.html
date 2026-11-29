@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Letters & Numbers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Lexend:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bright teatime game show, cheeky and quick, never corporate
    IDEA: the studio set: a lit board of tiles beside a big round clock
@@ -121,10 +121,104 @@ body.t1 .stage,body.t1 .sb{gap:6px}body.t1 .stage{padding:10px 12px}body.t1 .cap
 body:not(.playing).t2 .seg{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}body:not(.playing).t2 .seg button{min-height:36px;font-size:14px}
 body:not(.playing).t3 .set{display:none}body:not(.playing).t3 .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 body.t2 .more{display:none}body.t2 .res{grid-template-columns:1fr 1fr}body.t2 .big{min-height:40px}body.t2 .op{min-height:40px}body.t2 .lab{margin-bottom:2px}body.t2 .best{padding:5px 10px}body.t2 .wrap,body.t2 .main{gap:6px}
+/* ---------- skins (Deep Sea is the default; Puzzle Page and Classic can be chosen in settings) ---------- */
+body.skin-sea button:focus-visible,body.skin-sea input:focus-visible{outline-color:#7ff3e0!important}
+body.skin-sea,body.skin-sea{background:radial-gradient(circle at 20% 85%,rgba(127,243,224,.18) 0 3px,transparent 4px),radial-gradient(circle at 80% 70%,rgba(127,243,224,.15) 0 5px,transparent 6px),radial-gradient(circle at 60% 92%,rgba(127,243,224,.2) 0 2px,transparent 3px),linear-gradient(#0e6b86 0,#073b55 45%,#021a2b 100%)!important;color:#e8fbff}
+body.skin-sea, body.skin-sea *{font-family:'Lexend',sans-serif}
+body.skin-sea h1,body.skin-sea h2,body.skin-sea .big,body.skin-sea .tile,body.skin-sea .ncard,body.skin-sea .target,body.skin-sea .clock b,body.skin-sea .chip b,body.skin-sea .cap .av,body.skin-sea .entry input{font-family:'Lexend',sans-serif!important;font-weight:700!important}
+body.skin-sea .chip{background:rgba(2,26,43,.5);border:1px solid rgba(127,243,224,.35)}
+body.skin-sea .chip b{color:#7ff3e0}
+body.skin-sea .icon,body.skin-sea .ghost{border-color:rgba(127,243,224,.5)!important;color:#bff8ef}
+body.skin-sea .set{background:linear-gradient(rgba(7,59,85,.75),rgba(2,26,43,.85))!important;border:1px solid rgba(127,243,224,.3);box-shadow:0 0 40px rgba(127,243,224,.12),0 20px 40px rgba(0,0,0,.4)!important}
+body.skin-sea .tile{background:linear-gradient(150deg,#d9fff8,#7ff3e0 60%,#46c9c0)!important;color:#03344a!important;border-radius:12px 12px 18px 18px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 6px 14px rgba(0,30,50,.5)!important}
+body.skin-sea .tile.empty{background:rgba(127,243,224,.08)!important;box-shadow:none!important;border:1px solid rgba(127,243,224,.2)}
+body.skin-sea #ring{stroke:#7ff3e0!important}
+body.skin-sea .clock svg circle:first-child{fill:#021a2b}
+body.skin-sea .clock svg circle:nth-child(2){stroke:rgba(127,243,224,.15)!important}
+body.skin-sea .stage{background:rgba(2,26,43,.55)!important;border:1px solid rgba(127,243,224,.2)}
+body.skin-sea .kicker{color:#7ff3e0!important}
+body.skin-sea .big{background:linear-gradient(#ffb36b,#ff7f50)!important;color:#2a0d00!important;box-shadow:0 4px 0 #b8492a!important}
+body.skin-sea .entry input{background:#e8fbff!important;color:#03344a!important}
+body.skin-sea .cap .av.rex{background:#7ff3e0!important}
+body.skin-sea{--bg:#073b55;--ink:#e8fbff;--mute:#a9d8e0;--acc:#ff9a5c;--accd:#b8492a;--sky:#7ff3e0;--tile:#e8fbff;--tink:#03344a;--good:#9dffcf;--bad:#ffb0a8}
+body.skin-sea .ncard{background:linear-gradient(150deg,#d9fff8,#7ff3e0 60%,#46c9c0)!important;color:#03344a!important;border-radius:12px 12px 18px 18px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 6px 14px rgba(0,30,50,.5)!important;font-family:'Lexend',sans-serif!important;font-weight:700!important}
+body.skin-sea .ncard.empty{background:rgba(127,243,224,.08)!important;box-shadow:none!important}
+body.skin-sea .ncard.on{outline-color:#ff9a5c!important}
+body.skin-sea .ncard.hit{background:linear-gradient(#ffb36b,#ff7f50)!important;color:#2a0d00!important}
+body.skin-sea .target{background:#021a2b!important;color:#ffb36b!important;box-shadow:inset 0 0 0 2px rgba(127,243,224,.3),0 0 24px rgba(255,179,107,.18)!important;font-family:'Lexend',sans-serif!important;font-weight:700!important}
+body.skin-sea .board.reveal .tile{background:linear-gradient(#ffb36b,#ff7f50)!important;color:#2a0d00!important}
+body.skin-sea .op{background:#7ff3e0!important;color:#03344a!important}
+body.skin-sea .op.on{background:#ff9a5c!important;color:#2a0d00!important}
+body.skin-sea .seg button{border-color:rgba(127,243,224,.35)!important}body.skin-sea .seg button{font-size:13.5px!important;padding:0 6px!important;letter-spacing:-.01em}
+body.skin-sea .seg button[aria-pressed=true]{background:#7ff3e0!important;color:#03344a!important;border-color:#7ff3e0!important}
+body.skin-sea .res .r{background:rgba(127,243,224,.08)!important}
+body.skin-sea .res .pts{color:#ffb36b!important}
+body.skin-sea .best{background:rgba(2,26,43,.5)!important}
+body.skin-sea .words span{background:#7ff3e0!important;color:#03344a!important}
+body.skin-sea .buzz{background:linear-gradient(#ffb36b,#ff7f50)!important;color:#2a0d00!important;box-shadow:0 6px 0 #b8492a!important}
+body.skin-sea .final{background:rgba(2,26,43,.5)!important}
+body.skin-sea .names input{background:#e8fbff!important;color:#03344a!important}
+body.skin-sea .cap .av.nina{background:#ff9a5c!important;color:#2a0d00!important}
+body.skin-sea .closest b{color:#ffb36b!important}
+body.skin-paper button:focus-visible,body.skin-paper input:focus-visible{outline-color:#121212!important}
+body.skin-paper,body.skin-paper{background:#f3efe6!important;color:#121212}
+body.skin-paper, body.skin-paper *{font-family:Georgia,'Times New Roman',serif}
+body.skin-paper h1,body.skin-paper h2,body.skin-paper .big,body.skin-paper .ncard,body.skin-paper .target,body.skin-paper .chip b{font-family:'Playfair Display',serif!important;font-weight:900!important}
+body.skin-paper .tile,body.skin-paper .clock b,body.skin-paper .cap .av{font-family:'Playfair Display',serif!important;font-weight:700!important}
+body.skin-paper .top{border-bottom:3px double #121212;padding-bottom:8px}
+body.skin-paper h1{font-size:30px!important}
+body.skin-paper .chip{background:transparent;border:1px solid #121212;border-radius:0!important}
+body.skin-paper .chip b{color:#121212}
+body.skin-paper .chip span{color:#121212;font-style:italic}
+body.skin-paper .icon,body.skin-paper .ghost{border:1px solid #121212!important;color:#121212;border-radius:0!important}
+body.skin-paper .set{background:#fff!important;border:2px solid #121212;border-radius:0!important;box-shadow:4px 4px 0 #121212!important}
+body.skin-paper .board{gap:0!important;border:2px solid #121212}
+body.skin-paper .tile{background:#fff!important;color:#121212!important;border:1px solid #121212;border-radius:0!important;box-shadow:none!important;font-size:clamp(20px,6.6cqi,48px)!important;position:relative}
+body.skin-paper .tile::before{content:attr(data-n);position:absolute;top:2px;left:4px;font:600 10px Georgia,serif}
+body.skin-paper .tile.empty{background:#121212!important}
+body.skin-paper #ring{stroke:#121212!important;stroke-linecap:butt!important;stroke-width:5px!important}
+body.skin-paper .clock svg circle:first-child{fill:#fff;stroke:#121212;stroke-width:1px}
+body.skin-paper .clock svg circle:nth-child(2){stroke:#ddd6c6!important;stroke-width:5px!important}
+body.skin-paper .clock b{color:#121212}
+body.skin-paper .stage{background:#fff!important;border:1px solid #121212;border-radius:0!important}
+body.skin-paper .kicker{color:#121212!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px!important;border-bottom:1px solid #121212;padding-bottom:4px}
+body.skin-paper .big{background:#121212!important;color:#f3efe6!important;border-radius:0!important;box-shadow:none!important}
+body.skin-paper .entry input{background:#fff!important;color:#121212!important;border:1px solid #121212!important;border-radius:0!important;font-family:'Playfair Display',serif!important;font-weight:700!important}
+body.skin-paper .cap{font-style:italic;border-color:#121212!important}
+body.skin-paper .cap .av{border-radius:0!important;background:#121212!important;color:#f3efe6!important}
+body.skin-paper{--bg:#f3efe6;--ink:#121212;--mute:#555;--acc:#121212;--accd:#000;--sky:#121212;--tile:#fff;--tink:#121212;--good:#1b6e2d;--bad:#b00020}
+body.skin-paper .icon svg{color:#121212}
+body.skin-paper .ncard{background:#fff!important;color:#121212!important;border:1px solid #121212;border-radius:0!important;box-shadow:none!important;font-family:'Playfair Display',serif!important;font-weight:900!important}
+body.skin-paper .ncard.empty{background:#121212!important}
+body.skin-paper .ncard.on{outline:3px solid #121212!important;outline-offset:2px}
+body.skin-paper .ncard.hit{background:#121212!important;color:#fff!important}
+body.skin-paper .board.nums{gap:6px!important;border:0!important}
+body.skin-paper .target{background:#fff!important;color:#121212!important;border:3px double #121212;border-radius:0!important;box-shadow:none!important}
+body.skin-paper .board.reveal .tile{background:#121212!important;color:#fff!important}
+body.skin-paper .op{background:#fff!important;color:#121212!important;border:1px solid #121212!important;border-radius:0!important}
+body.skin-paper .op.on{background:#121212!important;color:#fff!important}
+body.skin-paper .seg button{border:1px solid #121212!important;border-radius:0!important;color:#121212}
+body.skin-paper .seg button[aria-pressed=true]{background:#121212!important;color:#f3efe6!important}
+body.skin-paper .res .r{background:transparent!important;border:1px solid #121212;border-radius:0!important}
+body.skin-paper .res .pts{color:#121212!important}
+body.skin-paper .res .what strong{color:#121212!important}
+body.skin-paper .best{background:#f3efe6!important;border:1px solid #121212;border-radius:0!important}
+body.skin-paper .words span{background:#121212!important;color:#fff!important;border-radius:0!important}
+body.skin-paper .buzz{background:#121212!important;color:#f3efe6!important;border-radius:0!important;box-shadow:4px 4px 0 #8a8270!important}
+body.skin-paper .final{background:#fff!important;border:1px solid #121212;border-radius:0!important}
+body.skin-paper .names input{background:#fff!important;color:#121212!important;border:1px solid #121212!important;border-radius:0!important}
+body.skin-paper .cap .av.nina{background:#121212!important;color:#f3efe6!important}
+body.skin-paper .closest b{color:#121212!important}
+body.skin-paper .clock.hot b{color:#b00020!important}
+body.skin-paper .clock.grace #ring{stroke:#b00020!important}
+body.skin-paper .clock.grace b{color:#b00020!important}
+body.skin-paper .grace-msg{color:#b00020!important}
+body.skin-paper .ghost{color:#121212}
+html:has(body.skin-sea){background:#021a2b}html:has(body.skin-paper){background:#f3efe6}
 @media(prefers-reduced-motion:reduce){.cap.on .av,.tile.pop,.entry input.shake{animation:none}#ring{transition:none}}
 </style>
 </head>
-<body>
+<body class="skin-sea">
 <div class="wrap">
   <header class="top">
     <h1>Letters &amp; Numbers</h1>
@@ -240,7 +334,7 @@ const grace=(done,msgEl,g='grace')=>{say([g]);if(msgEl){msgEl.textContent='Time!
 const endNow=()=>{if(!onEnd)return;const f=onEnd;tLeft=0;drawClock();stopClock();f()};
 
 /* ---------- board ---------- */
-function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
+function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div data-n="${i+1}" class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
 function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${String(nums[i]).length>3?' sm':''}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
 
 /* ---------- presenters ---------- */
@@ -269,7 +363,7 @@ capEl.onclick=hush;capEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preven
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- game state ---------- */
-const S={mode:'quick',opp:'medium',time:30,pres:'on',tok:0,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
+const S={mode:'quick',opp:'medium',time:30,pres:'on',skin:'sea',tok:0,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
 let keyFn=null;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey)return;if(keyFn)keyFn(e)});
 const solo=()=>S.opp!=='friend';
@@ -287,13 +381,14 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   const q=$('#quit');q.hidden=true;delete q.dataset.armed;q.textContent='Menu';
   const b=store.get();
   const seg=(k,opts)=>opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('');
-  stage.innerHTML=`<div><span class="lab">Game</span><div class="seg">${seg('mode',[['quick','Quick · 7 rounds'],['full','Full · 15 rounds'],['L','Letters only'],['N','Numbers only'],['C','Conundrums']])}</div></div>
-  <div><span class="lab">Opponent</span><div class="seg">${seg('opp',[['easy','Rob · easy'],['medium','Clara · medium'],['hard','Pip · hard'],['friend','A friend']])}</div></div>
+  stage.innerHTML=`<div><span class="lab">Game</span><div class="seg">${seg('mode',[['quick','Quick · 7'],['full','Full · 15'],['L','Letters only'],['N','Numbers only'],['C','Conundrums']])}</div></div>
+  <div><span class="lab">Opponent</span><div class="seg">${seg('opp',[['easy','Rob · easy'],['medium','Clara · med'],['hard','Pip · hard'],['friend','A friend']])}</div></div>
   <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 seconds'],[45,'45 seconds'],[60,'60 seconds']])}</div></div>
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
+  <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['paper','Puzzle Page'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
   <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><span class="note">${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
-  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
+  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
   $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};
 }
 function start(){audio();
@@ -301,7 +396,7 @@ function start(){audio();
   S.names=solo()?['You',CPU[S.opp]]:[S.n1,S.n2];
   S.score=[0,0];S.log=[];S.round=0;
   S.seq=S.mode==='quick'?[...'LLNLLNC']:S.mode==='full'?[...'LLNLLNLLNLLNLNC']:null;
-  try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp,time:S.time,pres:S.pres}))}catch(e){}
+  saveSet();
   S.tok++;$('#quit').hidden=false;document.body.classList.add('playing');renderScores();
   if(!S.seq){say(['practice_'+S.mode.toLowerCase()]);return nextRound()}
   tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Tonight's game</p><h2>${esc(S.names[0])} v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
@@ -636,7 +731,13 @@ function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnlin
 
 const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing'))B.classList.add('t3')}}};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
-try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres'])if(p[k]!=null)S[k]=p[k]}catch(e){}
+function saveSet(){try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp==='online'?(ON.prevOpp||'medium'):S.opp,time:S.time,pres:S.pres,skin:S.skin}))}catch(e){}}
+const SKIN_BARS={sea:['#0e6b86','#021a2b',false],paper:['#f3efe6','#f3efe6',true],classic:['#16339f','#0f2780',false]};
+function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
+  let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=SKIN_BARS[k][0];
+  try{if(window.AndroidApp&&AndroidApp.setBars)AndroidApp.setBars(SKIN_BARS[k][0],SKIN_BARS[k][1],SKIN_BARS[k][2])}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres','skin'])if(p[k]!=null)S[k]=p[k]}catch(e){}
+applySkin();
 window.__appPause=()=>hush();
 window.__autoSignIn=()=>{console.log('[signin] autotest start, app bridge: '+!!window.AndroidApp+', supabase: '+!!window.supabase);onlineHome();setTimeout(()=>{const b=$('#gsi');console.log('[signin] button found: '+!!b);if(b)b.click();setTimeout(()=>console.log('[signin] screen now: '+document.querySelector('#stage').innerText.replace(/\n/g,' | ')),8000)},800)};
 window.appBack=()=>{if(document.body.classList.contains('playing')){setup();return true}return false};

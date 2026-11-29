@@ -8,3 +8,4 @@ local.properties
 app/src/main/assets/voice/
 .voice-out/
 __pycache__/
+web/_fonts/
