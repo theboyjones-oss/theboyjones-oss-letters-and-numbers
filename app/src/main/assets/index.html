@@ -193,7 +193,7 @@ function thump(t,v,f0){const B=bus();if(muted||!B)return;try{
   ng.gain.setValueAtTime(v*.5,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.06);ns.connect(nf).connect(ng).connect(B.dry);ns.start(t);ns.stop(t+.08)}catch(e){}}
 let nextBeat=0;
 function heart(p){const now=ac.currentTime;if(nextBeat>now+3)nextBeat=0;if(now<nextBeat-.05)return;
-  const bpm=60+88*Math.pow(p,1.5),gap=60/bpm,v=.32+.38*Math.pow(p,1.2),t=Math.max(now,nextBeat||now)+.02;
+  const bpm=60*(1+.15*p),gap=60/bpm,v=.34+.16*p,t=Math.max(now,nextBeat||now)+.02;
   thump(t,v,52);thump(t+Math.min(.17,gap*.3),v*.72,60);nextBeat=t+gap}
 /* tension music */
 const TEN={on:false,n:null,next:0,step:0,riser:null};
@@ -208,17 +208,12 @@ function tensionStart(){const B=bus();if(muted||!B||TEN.on)return;try{TEN.on=tru
   const drone=[note(38),note(38)*1.004,note(45)].map(f=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(dg);o.start(t);return o});
   TEN.n={mg,dl,dg,drone};TEN.next=t+.15;TEN.step=0;TEN.riser=null}catch(e){TEN.on=false}}
 function tensionTick(p){if(!TEN.on||!TEN.n)return;const t=ac.currentTime,N=TEN.n;try{
-  N.dl.frequency.setTargetAtTime(180+1500*p*p,t,.4);N.dg.gain.setTargetAtTime(.05+.05*p,t,.4);
-  const bpm=100+64*p,e8=30/bpm,pat=[50,50,53,50,57,50,55,53];
+  const q=Math.min(p,1)*.5;                                  /* hold the first-half character for the whole clock */
+  N.dl.frequency.setTargetAtTime(180+1500*q*q+120*p,t,.4);N.dg.gain.setTargetAtTime(.05+.05*q,t,.4);
+  const bpm=100+64*q,e8=30/bpm,pat=[50,50,53,50,57,50,55,53];
   while(TEN.next<t+.3){const s=TEN.step,tt=TEN.next;
-    voice(tt,note(pat[s%8]+(p>.8&&s%16>=8?12:0)),e8*.9,.05+.07*p,'triangle',900+1800*p,N.mg);
-    if(p>.5&&s%4===0)voice(tt,note(26),e8*1.6,.06+.06*p,'sawtooth',500,N.mg);
-    if(p>.65)hat(tt,(s%2?.015:.03)*(p+.2),N.mg);
+    voice(tt,note(pat[s%8]),e8*.9,.05+.07*q+.02*p,'triangle',900+1800*q,N.mg);
     TEN.step++;TEN.next+=e8}
-  if(p>.66&&!TEN.riser){const o=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain(),lp=ac.createBiquadFilter();
-    o.type='sawtooth';o.frequency.setValueAtTime(note(74),t);o.frequency.exponentialRampToValueAtTime(note(86),t+Math.max(2,tLeft+7));
-    lfo.frequency.value=7;lg.gain.value=.5;lfo.connect(lg).connect(g.gain);lp.type='lowpass';lp.frequency.value=2600;
-    g.gain.value=.0001;g.gain.setTargetAtTime(.025,t,1.5);o.connect(lp).connect(g).connect(N.mg);o.start(t);lfo.start(t);TEN.riser=[o,lfo]}
   }catch(e){}}
 function tensionStop(){if(!TEN.on)return;TEN.on=false;const N=TEN.n;TEN.n=null;if(!N||!ac)return;try{const t=ac.currentTime;
   N.mg.gain.cancelScheduledValues(t);N.mg.gain.setTargetAtTime(.0001,t,.06);N.drone.forEach(o=>o.stop(t+.5));if(TEN.riser)TEN.riser.forEach(o=>o.stop(t+.5));TEN.riser=null}catch(e){}}
