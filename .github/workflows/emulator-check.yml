@@ -33,9 +33,9 @@ jobs:
             adb install -r app/build/outputs/apk/release/app-release.apk
             adb logcat -G 16M || true
             adb logcat -c
-            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest rex
-            sleep 120
-            echo "===== VOICES ON EMULATOR ====="; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice 2>/dev/null | wc -l || true
+            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest voices
+            sleep 70
+            echo "===== VOICES ON EMULATOR ====="; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice 2>/dev/null; adb shell ls -l /data/data/com.theboyjones.lettersnumbers/files/phonevoice 2>/dev/null | head -8 || true
             adb logcat -d > logcat.txt || true
             echo "===== APP LOG =====" ; grep -E "\\[rex\\]|FATAL EXCEPTION|E AndroidRuntime" logcat.txt | tail -40 || true
             echo "===== SCREEN TEXT =====" ; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | grep -v 'text=""' | head -40 || true

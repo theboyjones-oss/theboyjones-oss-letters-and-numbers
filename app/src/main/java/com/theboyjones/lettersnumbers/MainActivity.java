@@ -66,6 +66,9 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 // Test hook for the emulator check on GitHub: start Google sign-in automatically
+                if ("voices".equals(getIntent().getStringExtra("autotest"))) {
+                    view.postDelayed(() -> view.evaluateJavascript("window.__testVoices&&window.__testVoices()", null), 3000);
+                }
                 if ("signin".equals(getIntent().getStringExtra("autotest"))) {
                     view.postDelayed(() -> view.evaluateJavascript("window.__autoSignIn&&window.__autoSignIn()", null), 4000);
                 }

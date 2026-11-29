@@ -732,6 +732,9 @@ function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;document.bo
 try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres','skin'])if(p[k]!=null)S[k]=p[k]}catch(e){}
 applySkin();
 window.__appPause=()=>hush();
+window.__testVoices=()=>{try{AndroidRex.reset();const lines=Object.entries(SCRIPT).filter(([id])=>/^(welcome\.1|nina_hello\.1|clock_30\.1|t_952|c_right\.1)$/.test(id)).map(([id,l])=>({id,who:l.who,text:l.text}));
+  const any={voice:'*',pitch:.6754,rate:1.119,warmth:70};window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m));if(m.ok){REXHAVE=new Set(m.ids);setTimeout(async()=>{audio();for(const id of m.ids){const ok=await playClip(id);console.log('[rex] played '+id+': '+ok)}},500)}};
+  AndroidRex.prepare(JSON.stringify(lines),JSON.stringify({rex:any,nina:{...any,pitch:1,rate:1,warmth:0}}))}catch(e){console.log('[rex] test error '+e)}};
 window.__autoSignIn=()=>{console.log('[signin] autotest start, app bridge: '+!!window.AndroidApp+', supabase: '+!!window.supabase);onlineHome();setTimeout(()=>{const b=$('#gsi');console.log('[signin] button found: '+!!b);if(b)b.click();setTimeout(()=>console.log('[signin] screen now: '+document.querySelector('#stage').innerText.replace(/\n/g,' | ')),8000)},800)};
 window.appBack=()=>{if(document.body.classList.contains('playing')){setup();return true}return false};
 setup();

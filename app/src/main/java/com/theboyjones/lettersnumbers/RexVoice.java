@@ -70,7 +70,13 @@ public class RexVoice {
                 while (who.hasNext()) {
                     String w = who.next(), name = set.getJSONObject(w).getString("voice");
                     Voice found = null;
-                    try { for (Voice v : tts.getVoices()) if (v.getName().equalsIgnoreCase(name)) { found = v; break; } } catch (Exception ignored) { }
+                    try {
+                        for (Voice v : tts.getVoices()) {
+                            boolean installed = v.getFeatures() == null || !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+                            // "*" (used by the emulator test) = any installed English voice on the phone
+                            if (v.getName().equalsIgnoreCase(name) || ("*".equals(name) && installed && !v.isNetworkConnectionRequired() && "en".equals(v.getLocale().getLanguage()))) { found = v; break; }
+                        }
+                    } catch (Exception ignored) { }
                     if (found != null && !(found.getFeatures() != null && found.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) voices.put(w, found);
                 }
                 if (voices.isEmpty()) { reply(false, null, "voice-missing"); return; }
