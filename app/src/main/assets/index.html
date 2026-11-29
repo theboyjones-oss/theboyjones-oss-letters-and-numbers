@@ -171,6 +171,16 @@ const store={get(){try{return JSON.parse(localStorage.getItem('ln-best')||'{}')}
 let ac=null,muted=false;
 const audio=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
 const beep=(f,d,v=.08,type='square')=>{if(muted||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+/* heartbeat under the clock: two soft low thumps ("lub-dub") that quicken and swell as time runs out */
+const thump=(t,v)=>{if(muted||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+  o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.11);
+  f.type='lowpass';f.frequency.value=420;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)}catch(e){}};
+let nextBeat=0;
+const heart=()=>{if(muted||!ac||!onEnd)return;const now=ac.currentTime;if(nextBeat>now+3)nextBeat=0;if(now<nextBeat-.05)return;
+  const p=Math.min(1,Math.max(0,1-tLeft/total)),fast=total<10?1:p;            /* the 7-second lock-in stays at full pace */
+  const bpm=58+92*Math.pow(fast,1.5),gap=60/bpm,v=.16+.34*Math.pow(fast,1.2),t=Math.max(now,nextBeat||now)+.02;
+  thump(t,v);thump(t+Math.min(.16,gap*.3),v*.7);nextBeat=t+gap};
 const buzz=()=>{beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
 const ding=()=>{beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
 $('#mute').onclick=()=>{muted=!muted;if(muted)hush();const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
@@ -180,10 +190,11 @@ const C=295.3;let timer=null,tLeft=30,total=30,last=0,onEnd=null,onTick=null,spi
 const drawClock=()=>{ring.style.strokeDashoffset=C*(1-tLeft/total);secsEl.textContent=Math.ceil(tLeft);clockEl.classList.toggle('hot',tLeft<=5&&tLeft>0)};
 const setClock=v=>{stopClock();clockEl.classList.remove('grace');total=tLeft=v;drawClock()};
 function tick(){const now=performance.now(),prev=tLeft;tLeft=Math.max(0,tLeft-(now-last)/1000);last=now;
-  if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0)beep(tLeft<=5?900:520,.04,tLeft<=5?.1:.04);
+  if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0&&tLeft<=5)beep(900,.04,.08);
+  heart();
   drawClock();if(onTick)onTick(total-tLeft);
   if(tLeft<=0){const f=onEnd;stopClock();buzz();if(f)f()}}
-function startClock(end,tk,len){stopClock();total=tLeft=len||S.time;clockEl.classList.toggle('grace',!!len&&len<10);onEnd=end;onTick=tk||null;last=performance.now();drawClock();timer=setInterval(tick,100)}
+function startClock(end,tk,len){stopClock();nextBeat=0;total=tLeft=len||S.time;clockEl.classList.toggle('grace',!!len&&len<10);onEnd=end;onTick=tk||null;last=performance.now();drawClock();timer=setInterval(tick,100)}
 function stopClock(){clearInterval(timer);timer=null;onEnd=null;onTick=null}
 const pauseClock=()=>{clearInterval(timer);timer=null};
 const resumeClock=()=>{last=performance.now();timer=setInterval(tick,100)};
