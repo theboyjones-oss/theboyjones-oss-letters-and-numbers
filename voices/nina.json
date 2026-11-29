@@ -1,7 +1,7 @@
 {
   "_help": "Nina: Pocket TTS (Kyutai) cloning a real English woman's voice from kyutai/tts-voices. Lower temperature = calmer and smoother; pitch below 1 = lower and huskier; speed below 1 = slower.",
   "engine": "pocket",
-  "reference": "vctk/p229_023_enhanced.wav",
+  "reference": "vctk/p236_023.wav",
   "temperature": 0.6,
   "steps": 5,
   "speed": 0.92,
