@@ -1,4 +1,4 @@
-name: Emulator check (Google sign-in)
+name: Emulator check
 
 on:
   workflow_dispatch:
@@ -22,25 +22,25 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Run the app and press Sign in with Google
+      - name: Run      - name: Launch the app on Android 15 and take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: 35
           target: google_apis
           arch: x86_64
           disable-animations: true
           script: |
             adb install -r app/build/outputs/apk/release/app-release.apk
-            adb logcat -G 16M || true
             adb logcat -c
-            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest voices
-            sleep 40
-            echo "===== INTERRUPTED AFTER 40s =====" ; adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice | grep -c wav || true
-            adb shell am force-stop com.theboyjones.lettersnumbers
-            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest voices-resume
-            for i in $(seq 1 40); do sleep 15; n=$(adb shell ls /data/data/com.theboyjones.lettersnumbers/files/phonevoice | grep -c wav); echo "recorded: $n"; adb logcat -d | grep -q '"ok":true' && break; done
-            sleep 10
-            echo "===== APP LOG =====" ; adb logcat -d | grep -E "\\[rex\\]|FATAL EXCEPTION|E AndroidRuntime" | tail -25 || true
+            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity
+            sleep 25
+            adb exec-out screencap -p > screen.png
+            adb shell input tap 540 1700 || true
+            sleep 3
+            adb exec-out screencap -p > screen2.png
+            adb logcat -d > logcat.txt
+            echo "===== CRASHES =====" ; grep -E "FATAL EXCEPTION|E AndroidRuntime" logcat.txt | head -20 || true
+            echo "===== WEBVIEW CONSOLE =====" ; grep -iE "chromium.*(console|Uncaught)" logcat.txt | tail -15 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,3 +48,4 @@ jobs:
           path: |
             logcat.txt
             screen.png
+            screen2.png
