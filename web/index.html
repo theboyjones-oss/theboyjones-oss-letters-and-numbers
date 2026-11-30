@@ -767,7 +767,7 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
   <p class="err" id="oerr">${esc(msg||'')}</p>
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
-  <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex&&!(PACK&&PACK.studio)?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
+  <div class="row push">${back}<button class="ghost" id="so">Sign out</button><button class="ghost" id="del">Delete account</button>${ON.me===OWNER&&window.AndroidRex&&!(PACK&&PACK.studio)?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
   const pk=$('#pack');
   window.__doUpload=async()=>{const pk=$('#pack');if(!pk)return;
     let token='';try{const{data}=await supa().auth.getSession();token=data.session.access_token}catch(e){}
@@ -781,6 +781,8 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
     if(REXINFO.state==='recording'&&!PACK){$('#oerr').className='note';$('#oerr').textContent='Rex is still being recorded. It will upload automatically when finished.';window.__uploadAfter=true;return}
     pk.disabled=true;window.__uploadAfter=true;$('#oerr').className='note';$('#oerr').textContent="Recording Rex's voice on this phone first. Leave the app open: it uploads automatically when finished.";prepVoices(true)};
   $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome()};
+  $('#del').onclick=async()=>{const d=$('#del');if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to delete everything';$('#oerr').textContent='This deletes your online account, ratings, friends and scores for good.';return}
+    d.disabled=true;try{await NET.rpc('delete_my_account');try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome('Your account has been deleted.')}catch(e){d.disabled=false;$('#oerr').textContent=errText(e)}};
   $('#frs').onclick=friendsScreen;$('#rks').onclick=rankingsScreen;$('#dbd').onclick=()=>dailyBoard(dayKey());
   watchChallenges(tk);postDaily();
   if(window.AndroidApp&&AndroidApp.setNotify&&!ON.notifySet){ON.notifySet=true;NET.rpc('my_notify_key').then(k=>AndroidApp.setNotify(ON.me,k,SUPA_URL,SUPA_KEY)).catch(()=>{ON.notifySet=false})}
