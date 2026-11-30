@@ -41,6 +41,16 @@ jobs:
             adb logcat -d > logcat.txt
             echo "===== CRASHES =====" ; grep -E "FATAL EXCEPTION|E AndroidRuntime" logcat.txt | head -20 || true
             echo "===== WEBVIEW CONSOLE =====" ; grep -iE "chromium.*(console|Uncaught)" logcat.txt | tail -15 || true
+      - name: Print small screenshots into the log
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 -c "
+          from PIL import Image;import base64,io,os
+          for f in ['screen.png','screen2.png']:
+              if os.path.exists(f):
+                  im=Image.open(f).convert('RGB');im.thumbnail((360,800));b=io.BytesIO();im.save(b,'JPEG',quality=70);print('IMG',f,base64.b64encode(b.getvalue()).decode())
+          "
       - uses: actions/upload-artifact@v4
         if: always()
         with:
