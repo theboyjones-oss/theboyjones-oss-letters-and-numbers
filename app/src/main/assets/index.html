@@ -19,11 +19,12 @@ body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradi
 button,input{font:inherit;color:inherit}
 .wrap{height:100%;max-width:1280px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(3vw,10px) max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .top{flex:none;display:flex;align-items:center;gap:8px;min-height:40px}
-h1{font:400 clamp(19px,2.6vw,30px)/1 "Archivo Black",sans-serif;margin:0;margin-right:auto;white-space:nowrap}
+h1{font:400 clamp(19px,2.6vw,30px)/1.25 "Archivo Black",sans-serif;margin:0;margin-right:auto;white-space:nowrap}
 .scores{display:flex;gap:6px;margin-right:auto}
-.chip{display:flex;align-items:baseline;gap:7px;background:var(--deep);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.chip{display:flex;align-items:baseline;gap:7px;flex:0 1 auto;background:var(--deep);border-radius:999px;padding:5px 12px;white-space:nowrap}
 .chip span{font-size:13px;color:var(--mute);max-width:11ch;overflow:hidden;text-overflow:ellipsis}
-.chip b{font:400 19px "Archivo Black";color:var(--acc)}
+.chip b{font:400 19px "Archivo Black";color:var(--acc);flex:none}
+.scores{min-width:0;flex:0 1 auto}
 .tools{display:flex;gap:6px;flex:none}
 .icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:transparent;cursor:pointer;padding:0}
 .icon svg{width:20px;height:20px}
@@ -83,7 +84,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-of
 .names label{display:grid;gap:3px;font-weight:600;font-size:13px}
 .names input{min-height:44px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:var(--tink);font-size:16px;width:100%}
 .entry{display:flex;gap:8px}.entry .big{flex:none}
-.entry input{flex:1 1 0;width:0;min-height:52px;border-radius:12px;border:0;padding:0 14px;background:#fff;color:var(--tink);font:400 22px "Archivo Black";text-transform:uppercase;letter-spacing:.08em}
+.entry input{flex:1 1 0;width:0;min-height:52px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:var(--tink);font:400 min(22px,5.6vw) "Archivo Black";text-transform:uppercase;letter-spacing:min(.08em,1vw)}
 .entry input.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
@@ -116,15 +117,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-of
 @media(min-aspect-ratio:5/4){.main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.clock{height:clamp(70px,24vh,200px)}.clock b{font-size:clamp(24px,8vh,64px)}}
 @media(max-width:520px){body.playing h1{display:none}}
 @media(max-height:430px){.top{min-height:34px}.wrap{gap:6px}.big{min-height:42px}.op{min-height:42px}.entry input{min-height:44px}}
-body.t1 .stage,body.t1 .sb{gap:6px}body.t1 .stage{padding:10px 12px}body.t1 .cap .ct{-webkit-line-clamp:1}body.t1 .kicker,body.t1 .stage .note:not(.keep){display:none}body.t1 .kicker+h2{margin-top:0}body.t1 h2{font-size:18px}body.t1 .res .r{padding:5px 10px}body.t1 .res .pts{font-size:20px}body.t1 .seg button{min-height:36px}
+body.t1 .stage,body.t1 .sb{gap:6px}body.t1 .stage{padding:10px 12px}body.t1 .cap{font-size:14px}body.t1 .kicker,body.t1 .stage .note:not(.keep){display:none}body.t1 .kicker+h2{margin-top:0}body.t1 h2{font-size:18px}body.t1 .res .r{padding:5px 10px}body.t1 .res .pts{font-size:20px}body.t1 .seg button{min-height:36px}
 body:not(.playing).t2 .seg{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}body:not(.playing).t2 .seg button{min-height:36px;font-size:14px}
-body:not(.playing).t3 .set{display:none}body:not(.playing).t3 .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body:not(.playing).t3 .set{display:none}
+body.playing.t3 .clock{height:clamp(44px,8vh,90px)}body.playing.t3 .set{padding:8px 10px;gap:5px}body.playing.t3 .best .steps{-webkit-line-clamp:2}body.playing.t3 .cap{font-size:13px}
+body.playing.t4 .set{padding:6px 8px}body.playing.t4 .target{font-size:clamp(28px,9cqi,60px);margin-bottom:0}body.playing.t4 .clock{height:40px}body.playing.t4 .clock b{font-size:18px}body.playing.t4 .stage{padding:8px 10px}
+body:not(.playing).t4 .ach button{padding:2px 7px;font-size:11.5px}body.t4 .li{min-height:38px}body:not(.playing).t3 .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 body.t2 .more{display:none}body.t2 .res{grid-template-columns:1fr 1fr}body.t2 .big{min-height:40px}body.t2 .op{min-height:40px}body.t2 .lab{margin-bottom:2px}body.t2 .best{padding:5px 10px}body.t2 .wrap,body.t2 .main{gap:6px}
 /* ---------- skins (Deep Sea is the default; Aurora Glass and Classic can be chosen in settings) ---------- */
 body.skin-sea button:focus-visible,body.skin-sea input:focus-visible{outline-color:#7ff3e0!important}
 body.skin-sea,body.skin-sea{background:radial-gradient(circle at 20% 85%,rgba(127,243,224,.18) 0 3px,transparent 4px),radial-gradient(circle at 80% 70%,rgba(127,243,224,.15) 0 5px,transparent 6px),radial-gradient(circle at 60% 92%,rgba(127,243,224,.2) 0 2px,transparent 3px),linear-gradient(#0e6b86 0,#073b55 45%,#021a2b 100%)!important;color:#e8fbff}
 body.skin-sea, body.skin-sea *{font-family:'Lexend',sans-serif}
 body.skin-sea h1,body.skin-sea h2,body.skin-sea .big,body.skin-sea .tile,body.skin-sea .ncard,body.skin-sea .target,body.skin-sea .clock b,body.skin-sea .chip b,body.skin-sea .cap .av,body.skin-sea .entry input{font-family:'Lexend',sans-serif!important;font-weight:700!important}
+.sb p,.sb h2{flex-shrink:0}
+@media(max-width:400px){.chip{padding:4px 9px;gap:5px}.chip span{font-size:12px}.chip b{font-size:17px}.scores{gap:4px}.top{gap:6px}#quit{padding:0 10px}}
 body.skin-sea .chip{background:rgba(2,26,43,.5);border:1px solid rgba(127,243,224,.35)}
 body.skin-sea .chip b{color:#7ff3e0}
 body.skin-sea .icon,body.skin-sea .ghost{border-color:rgba(127,243,224,.5)!important;color:#bff8ef}
@@ -213,17 +219,18 @@ body.skin-glass .words button{background:#fff!important;color:#22184a!important;
 .toast.on{transform:translate(-50%,0)}
 .lst{display:grid;gap:6px;min-height:0;overflow:auto;align-content:start}
 .li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:5px 10px;min-height:44px;font-size:15px}
-.li .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.li .s{margin-left:auto;font:400 17px "Archivo Black";color:var(--acc);white-space:nowrap}
-.li .m{color:var(--mute);font-size:13px;white-space:nowrap}
+.li .n{font-weight:700;overflow-wrap:anywhere;line-height:1.15;flex:0 1 auto}
+.li .s{margin-left:auto;font:400 17px "Archivo Black";color:var(--acc);white-space:nowrap;flex:none}
+.li .m{color:var(--mute);font-size:13px;white-space:nowrap;flex:none}
 .li.me{outline:2px solid var(--sky)}
 .li .ghost{min-height:36px;padding:0 10px}
 .banner{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;background:rgba(255,154,92,.16);border:1px solid var(--acc);border-radius:12px;padding:6px 10px;font-weight:600}
-.banner span{flex:1 1 auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14.5px;line-height:1.25}.banner .ghost{min-height:38px;padding:0 10px}
+.banner span{flex:1 1 auto;overflow-wrap:anywhere;-webkit-box-orient:vertical;font-size:14.5px;line-height:1.25}.banner .ghost{min-height:38px;padding:0 10px}
 .banner .big{min-height:40px}
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
 .stats div{background:rgba(255,255,255,.07);border-radius:10px;padding:5px 9px;font-size:12.5px;color:var(--mute);line-height:1.2}
-.stats b{display:block;font:400 19px "Archivo Black";color:var(--ink)}
+.stats b{display:block;font:400 19px "Archivo Black";color:var(--ink);white-space:nowrap;overflow:hidden}
+.res .who{white-space:nowrap;overflow:hidden}.final .h{white-space:nowrap;overflow:hidden}
 .ach{display:flex;flex-wrap:wrap;gap:5px}
 .ach button{border:1px dashed rgba(255,255,255,.3);background:transparent;border-radius:999px;padding:3px 9px;font-size:12.5px;cursor:pointer;opacity:.55}
 .ach button.got{opacity:1;border-style:solid;border-color:var(--acc);background:rgba(255,154,92,.18);font-weight:700}
@@ -405,7 +412,7 @@ const pickId=g=>{if(SCRIPT[g])return g;const ids=[];for(let i=1;SCRIPT[g+'.'+i];
 const relTTS=()=>{const f=ttsWait;ttsWait=null;if(f)f()};
 window.__ttsDone=relTTS;
 function hush(){sayGen++;capEl.classList.remove('on');if(curA){try{curA.pause()}catch(e){}curA=null}try{if(window.AndroidTTS)AndroidTTS.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}relTTS()}
-function caption(id){if(!id){capEl.innerHTML='';return}const L=SCRIPT[id];capEl.innerHTML=`<span class="av ${L.who}">${L.who==='rex'?'R':'N'}</span><span class="ct"><b>${WHO[L.who].name}</b>${esc(L.text)}</span>`}
+function caption(id){if(!id){capEl.innerHTML='';return}const L=SCRIPT[id];capEl.innerHTML=`<span class="av ${L.who}">${L.who==='rex'?'R':'N'}</span><span class="ct"><b>${WHO[L.who].name}</b>${esc(L.text)}</span>`;fit()}
 function playClip(id){const cap=2500+SCRIPT[id].text.length*120;return new Promise(res=>{let done=false,t=0;const fin=ok=>{if(done)return;done=true;clearTimeout(t);if(curA&&!ok)try{curA.pause()}catch(e){}res(ok)};
   try{const a=new Audio(REXHAVE.has(id)&&!(PACK&&HAVE.has(id))?'/phonevoice/'+id+'.wav':'voice/'+id+'.ogg');curA=a;a.onended=()=>fin(true);a.onerror=()=>fin(false);t=setTimeout(()=>{try{a.pause()}catch(e){}fin(true)},cap);a.play().catch(()=>fin(false))}catch(e){fin(false)}})}
 function speakTTS(id){const L=SCRIPT[id];return new Promise(res=>{const lim=setTimeout(relTTS,1200+L.text.length*90);ttsWait=()=>{clearTimeout(lim);res()};
@@ -428,7 +435,8 @@ let keyFn=null;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey)return;if(keyFn)keyFn(e)});
 const solo=()=>S.opp!=='friend';
 const np=()=>S.daily?1:2;   /* players shown: the daily challenge is just you */
-function renderScores(show=true){scoresEl.innerHTML=show?S.names.slice(0,np()).map((n,i)=>`<div class="chip"><span>${esc(n)}</span><b>${S.score[i]}</b></div>`).join(''):''}
+const short=n=>Object.values(CPU).includes(n)?n.split(' ').pop():n;
+function renderScores(show=true){setTimeout(fitText,0);scoresEl.innerHTML=show?S.names.slice(0,np()).map((n,i)=>`<div class="chip"><span>${esc(short(n))}</span><b>${S.score[i]}</b></div>`).join(''):''}
 const label=t=>(S.daily?'Daily · ':'')+(S.seq?`Round ${S.round+1} of ${S.seq.length}`:`Practice round ${S.round+1}`)+' · '+t;
 function award(type,pts){S.score[0]+=pts[0];S.score[1]+=pts[1];S.log.push({type,pts});renderScores()}
 function footer(){const lastR=S.seq&&S.round+1>=S.seq.length;return `<div class="row push"><button class="big" id="next">${lastR?'Final scores':'Next round'}</button>${S.seq?'':'<button class="ghost" id="menu">Back to menu</button>'}</div>`}
@@ -526,7 +534,7 @@ function lettersResult(L,ans,valid){const c=cnt(L);
    say(L)}
   const longest=valid.filter(w=>w.length===max).slice(0,6);const next=valid.filter(w=>w.length===max-1).slice(0,5);
   stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${pts[0]&&pts[1]?'Honours even':pts[0]?`${esc(S.names[0])} take${solo()?'':'s'} it`:pts[1]?`${esc(S.names[1])} takes it`:'Nobody scores'}</h2>
-  <div class="res">${res.slice(0,np()).map((r,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${r.w?`<strong>${esc(r.w.toUpperCase())}</strong> · `:''}<span class="${r.ok?'ok':'no'}">${r.why}${r.ok&&r.w.length===max?', the best possible':''}</span></span></div>`).join('')}</div>
+  <div class="res">${res.slice(0,np()).map((r,i)=>`<div class="r"><span class="who">${esc(short(S.names[i]))}</span><span class="pts">+${pts[i]}</span><span class="what">${r.w?`<strong>${esc(r.w.toUpperCase())}</strong> · `:''}<span class="${r.ok?'ok':'no'}">${r.why}${r.ok&&r.w.length===max?', the best possible':''}</span></span></div>`).join('')}</div>
   <div class="best"><p>Best possible, ${max} letters. Tap a word for its meaning:</p><div class="words">${longest.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>${next.length?`<div class="more"><p class="note">${max-1} letters:</p><div class="words">${next.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`:''}<p class="def" id="def"></p></div>
   ${footer()}`;bindFooter();bindDefs(res[0].ok?res[0].w:longest[0])}
 /* ---------- word meanings (Free Dictionary API, when online) ---------- */
@@ -574,7 +582,7 @@ function builder(ctrl,nums,target,btn,onBtn){let tl=nums.map((v,i)=>({v,e:String
   const draw=()=>{if(dead)return;
     board.className='board nums';board.innerHTML=`<div class="target">${target}</div>`+Array.from({length:6},(_,i)=>{const t=tl[i];return t?`<button type="button" class="ncard${String(t.v).length>3?' sm':''}${sel===t.id?' on':''}${t.v===target?' hit':''}" data-id="${t.id}">${t.v}</button>`:'<div class="ncard empty"></div>'}).join('');
     ctrl.innerHTML=`<div class="ops">${['+','−','×','÷'].map(o=>`<button type="button" class="op${op===o?' on':''}" data-o="${o}" aria-label="${{'+':'plus','−':'minus','×':'times','÷':'divide'}[o]}">${o}</button>`).join('')}<button type="button" class="ghost" id="undo" ${hist.length?'':'disabled'}>Undo</button><button type="button" class="ghost" id="reset" ${hist.length?'':'disabled'}>Reset</button></div>
-    ${err?`<p class="err">${esc(err)}</p>`:`<p class="steps">${steps.length?esc(steps.join('  ·  ')):'Tap a number on the board, a sign, then another number.'}</p>`}
+    ${err?`<p class="err">${esc(err)}</p>`:`<p class="steps">${steps.length?esc(steps.slice(-2).join('  ·  ')):'Tap a number on the board, a sign, then another number.'}</p>`}
     <div class="row"><p class="closest">Closest <b>${best?best.v:'–'}</b> ${best?(best.d===0?'<span class="ok">bang on!</span>':`${best.d} away`):''}</p><button class="big" id="act">${btn}</button></div>`;
     board.querySelectorAll('button.ncard').forEach(b=>b.onclick=()=>tap(+b.dataset.id));
     ctrl.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(sel==null){err='Pick a number on the board first.'}else{op=op===b.dataset.o?null:b.dataset.o;err=''}draw()});
@@ -615,7 +623,7 @@ function numbersResult(nums,target,ans,opt){const ds=ans.map(a=>a?a.d:Infinity),
    if(!solo())L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_p1':pts[1]?'r_p2':'r_nobody');
    say(L)}
   stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${pts[0]&&pts[1]?'Honours even':pts[0]?`${esc(S.names[0])} take${solo()?'':'s'} it`:pts[1]?`${esc(S.names[1])} takes it`:'Nobody close enough'}</h2>
-  <div class="res">${ans.slice(0,np()).map((a,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${a?`<strong>${a.v}</strong> · <span class="${a.d<=10?'ok':'no'}">${a.d===0?'bang on':a.d+' away'}</span> · ${esc(a.e)}`:'<span class="no">No answer</span>'}</span></div>`).join('')}</div>
+  <div class="res">${ans.slice(0,np()).map((a,i)=>`<div class="r"><span class="who">${esc(short(S.names[i]))}</span><span class="pts">+${pts[i]}</span><span class="what">${a?`<strong>${a.v}</strong> · <span class="${a.d<=10?'ok':'no'}">${a.d===0?'bang on':a.d+' away'}</span> · ${esc(a.e)}`:'<span class="no">No answer</span>'}</span></div>`).join('')}</div>
   <div class="best"><p>${opt.d===0?`Nina's way to ${target}:`:`${target} can't be reached exactly. Nina's closest is ${opt.v}:`}</p><p class="steps" style="-webkit-line-clamp:3;color:var(--ink)">${esc(stepsOf(opt.e).join('  ·  ')||opt.e)}</p></div>
   <p class="note">Exact scores 10, within 5 scores 7, within 10 scores 5. Closest player only.</p>${footer()}`;bindFooter()}
 
@@ -626,7 +634,7 @@ async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setCloc
   const reveal=(winner,how)=>{if(over)return;over=true;stopClock();keyFn=null;tiles([...word],'all','reveal');const pts=[0,0];if(winner!=null){pts[winner]=10;ding()}award('Conundrum',pts);say(winner==null?['c_nobody']:solo()?[winner===0?'c_right':'c_cpu']:['c_right',winner?'r_p2':'r_p1']);
     if(winner===0&&solo()){bump('cons');if(total-tLeft<5)bump('fastCon')}sfx(winner==null?'groan':winner===0||!solo()?'applause':'ooh',.6);
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${winner==null?'Nobody got it':`${esc(S.names[winner])} ${winner===0&&solo()?'get':'gets'} it`}</h2>
-    <div class="res">${S.names.slice(0,np()).map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
+    <div class="res">${S.names.slice(0,np()).map((n,i)=>`<div class="r"><span class="who">${esc(short(n))}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
     <div class="best"><p>The word was</p><div class="words"><button type="button" data-w="${esc(word)}">${esc(word)}</button></div><p class="def" id="def"></p></div>${footer()}`;bindFooter();bindDefs(word)};
   if(solo()){const cpuAt=S.daily?Infinity:{easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*S.time/30;const how=['',''];
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2>
@@ -663,7 +671,7 @@ function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#qui
   if(S.online&&ON.game){stopOnline();NET.rpc('finish',{p_game:ON.game.id,p_winner:win==null?null:win===0?ON.me:ON.oppId}).catch(()=>{})}
   const sum=t=>S.log.filter(r=>r.type===t).reduce((s,r)=>[s[0]+r.pts[0],s[1]+r.pts[1]],[0,0]);
   stage.innerHTML=`<h2>${champ?'Champion! ':''}${win==null?`A draw at ${a} each`:solo()?(win===0?`You win, ${a} to ${b}`:`${esc(S.names[1])} wins, ${b} to ${a}`):`${esc(S.names[win])} wins, ${Math.max(a,b)} to ${Math.min(a,b)}`}</h2>${streakNote?`<p class="note keep">${esc(streakNote)}</p>`:''}${S.online?'<div id="rm" class="banner" hidden></div><p class="note keep" id="rate"></p>':''}
-  <div class="final"><span></span><span class="h">${esc(S.names[0])}</span><span class="h">${esc(S.names[1])}</span>
+  <div class="final"><span></span><span class="h">${esc(short(S.names[0]))}</span><span class="h">${esc(short(S.names[1]))}</span>
   ${['Letters','Numbers','Conundrum'].map(t=>{const x=sum(t);return `<span>${t}</span><b>${x[0]}</b><b>${x[1]}</b>`}).join('')}
   <span class="t">Total</span><b class="t">${a}</b><b class="t">${b}</b></div>
   <div class="row push">${S.online?'<button class="big" id="rmb">Rematch</button><button class="ghost" id="addf" hidden>Add friend</button>':''}<button class="${S.online?'ghost':'big'}" id="again">${S.online?'Online menu':'Play again'}</button><button class="ghost" id="menu">${S.online?'Menu':'Change settings'}</button></div>`;
@@ -798,7 +806,7 @@ const statLine=p=>`Rating ${p.rating??1000} · Played ${p.played} · Won ${p.won
 /* challenges from friends (and rematches) shown on the online screen, checked every few seconds */
 function watchChallenges(tk){clearInterval(ON.homePoll);const show=async()=>{if(tk!==S.tok)return clearInterval(ON.homePoll);let rows=[];try{rows=await NET.rpc('my_challenges')}catch(e){return}
   const box=$('#chs');if(!box||tk!==S.tok)return;rows.sort((a,b)=>(b.opp_here-a.opp_here)||(b.incoming-a.incoming));const more=rows.length-1;rows=rows.slice(0,1);
-  box.innerHTML=rows.map(r=>`<div class="banner"><span>${r.incoming?`${esc(r.opp_name)} challenged you${r.opp_here?' and is waiting':''}`:`Your challenge to ${esc(r.opp_name)}${r.opp_here?': they\u2019re here!':''}`}${more>0?` (+${more} more in Friends)`:''}</span><button class="big" data-play="${r.game_id}" data-n="${esc(r.opp_name)}">Play</button><button class="ghost" data-no="${r.game_id}" aria-label="${r.incoming?'Decline':'Cancel'}">✕</button></div>`).join('');
+  box.innerHTML=rows.map(r=>`<div class="banner"><span>${r.incoming?`${esc(r.opp_name)} challenged you${r.opp_here?' and is here now':''}`:`Waiting for ${esc(r.opp_name)}${r.opp_here?', who is here now':''}`}${more>0?` (+${more} more)`:''}</span><button class="big" data-play="${r.game_id}" data-n="${esc(r.opp_name)}">Play</button><button class="ghost" data-no="${r.game_id}" aria-label="${r.incoming?'Decline':'Cancel'}">✕</button></div>`).join('');
   box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>lobby(b.dataset.play,b.dataset.n));
   box.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{NET.rpc('decline_challenge',{p_game:b.dataset.no}).catch(()=>{});b.closest('.banner').remove()})};
   show();ON.homePoll=setInterval(show,5000)}
@@ -935,7 +943,18 @@ function onlineFooter(r){const last=r+1>=ON.rounds.length;
 function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnline();return finale()}
   const b=$('#next');if(b){b.disabled=true;b.textContent='Next round coming…'}NET.rpc('advance',{p_game:ON.game.id,p_from:r}).catch(()=>{})}
 
-const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3','t4');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing')){B.classList.add('t3');if(over())B.classList.add('t4')}}}};
+/* single-line text that would spill out of its box gets a smaller font instead (never below 10px) */
+const FIT_SEL='.chip span,.chip b,.stats b,.li .s,.li .m,.res .who,.res .pts,.final .h,.final b,.closest b,.target,.words button,.ach button,.seg button,.big,.ghost,.buzz';
+function fitText(){for(const el of document.querySelectorAll(FIT_SEL)){if(!el.offsetParent)continue;el.style.removeProperty('font-size');el.style.removeProperty('white-space');if(el.scrollWidth<=el.clientWidth+1)continue;
+  let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>10){fs-=.5;el.style.setProperty('font-size',fs+'px','important')}
+    if(el.scrollWidth>el.clientWidth+1){el.style.removeProperty('font-size');el.style.setProperty('white-space','normal','important');el.style.overflowWrap='anywhere'}}  /* still too long: wrap onto two lines instead */
+  /* presenter captions: up to two lines, shrinking the text a little before allowing a third line */
+  const ct=document.querySelector('.cap .ct');if(ct){ct.style.fontSize='';ct.style.webkitLineClamp='';let fs=parseFloat(getComputedStyle(ct).fontSize);
+    while(ct.scrollHeight>ct.clientHeight+1&&fs>12){fs-=.5;ct.style.fontSize=fs+'px'}if(ct.scrollHeight>ct.clientHeight+1){ct.style.webkitLineClamp='3';
+      while(ct.scrollHeight>ct.clientHeight+1&&fs>11){fs-=.5;ct.style.fontSize=fs+'px'}}}}
+const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3','t4');fitText();const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()){B.classList.add('t3');fitText();if(over())B.classList.add('t4')}}}fitText();
+  /* a font used for the first time on this screen may still be loading: fit again once it's in */
+  try{if(document.fonts.status!=='loaded'&&!fit.wait){fit.wait=1;document.fonts.ready.then(()=>{fit.wait=0;fit()})}}catch(e){}};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
 /* fonts load a moment after the page: re-check the fit when they arrive */
 try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);
