@@ -305,14 +305,14 @@ const store={get(){try{return JSON.parse(localStorage.getItem('ln-best')||'{}')}
 
 /* ---------- sound ---------- */
 let ac=null,muted=false;
-const audio=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
+const audio=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'playback'})}catch(e){ac=new AC()}}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
 const beep=(f,d,v=.08,type='square')=>{if(muted||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
 /* ---------- clock soundtrack: heartbeat + tension music (all synthesised, D minor) ---------- */
 let BUS=null,NOISE=null,SHAPE=null;
 function bus(){if(BUS||!ac)return BUS;try{
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(ac.destination);
   const dry=ac.createGain();dry.gain.value=1;dry.connect(comp);
-  const verb=ac.createConvolver(),len=ac.sampleRate*1.8,ir=ac.createBuffer(2,len,ac.sampleRate);
+  const verb=ac.createConvolver(),len=Math.round(ac.sampleRate*1.2),ir=ac.createBuffer(2,len,ac.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
   verb.buffer=ir;const wet=ac.createGain();wet.gain.value=.22;verb.connect(wet).connect(comp);
   NOISE=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const n=NOISE.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
@@ -327,8 +327,8 @@ function thump(t,v,f0){const B=bus();if(muted||!B)return;try{
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setTargetAtTime(.0001,t+.03,.06);
   o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(B.dry);o.start(t);o2.start(t);o.stop(t+.5);o2.stop(t+.5)}catch(e){}}
 let nextBeat=0;
-function heart(p){const now=ac.currentTime;if(nextBeat>now+3)nextBeat=0;if(now<nextBeat-.05)return;
-  const bpm=60*(1+.15*p),gap=60/bpm,v=.5+.2*p,t=Math.max(now,nextBeat||now)+.02;
+function heart(p){const now=ac.currentTime;if(nextBeat>now+3)nextBeat=0;if(now<nextBeat-.4)return;
+  const bpm=60*(1+.15*p),gap=60/bpm,v=.5+.2*p,t=Math.max(now+.05,nextBeat||now+.05);
   thump(t,v,50);thump(t+.2,v*.7,56);nextBeat=t+gap}
 /* tension music: soft bell-like arpeggio over a breathing pad, steady tempo */
 const TEN={on:false,n:null,next:0,step:0};
@@ -345,7 +345,8 @@ function tensionStart(){const B=bus();if(muted||!B||TEN.on)return;try{TEN.on=tru
 function tensionTick(p){if(!TEN.on||!TEN.n)return;const t=ac.currentTime,N=TEN.n;try{
   N.pg.gain.setTargetAtTime(.045+.02*p,t,1);
   const e8=60/104/2,pat=[62,62,65,62,69,62,67,65];
-  while(TEN.next<t+.3){const s=TEN.step;bell(TEN.next,note(pat[s%8]),(s%2?.045:.06)+.02*p,N.mg);TEN.step++;TEN.next+=e8}
+  if(TEN.next<t+.03){const skip=Math.ceil((t+.03-TEN.next)/e8);TEN.next+=skip*e8;TEN.step+=skip}
+  while(TEN.next<t+.7){const s=TEN.step;bell(TEN.next,note(pat[s%8]),(s%2?.045:.06)+.02*p,N.mg);TEN.step++;TEN.next+=e8}
   }catch(e){}}
 function tensionStop(){if(!TEN.on)return;TEN.on=false;const N=TEN.n;TEN.n=null;if(!N||!ac)return;try{const t=ac.currentTime;
   N.mg.gain.cancelScheduledValues(t);N.mg.gain.setValueAtTime(N.mg.gain.value,t);N.mg.gain.linearRampToValueAtTime(.0001,t+.35);N.pad.forEach(o=>o.stop(t+.4))}catch(e){}}
@@ -997,7 +998,8 @@ const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','
   /* a font used for the first time on this screen may still be loading: fit again once it's in */
   try{if(document.fonts.status!=='loaded'&&!fit.wait){fit.wait=1;document.fonts.ready.then(()=>{fit.wait=0;fit()})}}catch(e){}
   clearTimeout(fit.later);fit.later=setTimeout(fitText,400)};
-new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
+const fitSoon=()=>{if(fitSoon.r)return;fitSoon.r=requestAnimationFrame(()=>{fitSoon.r=0;fit()})};
+new MutationObserver(fitSoon).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fitSoon);fro.observe(document.body);
 /* fonts load a moment after the page: re-check the fit when they arrive */
 try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);
 function saveSet(){try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp==='online'?(ON.prevOpp||'medium'):S.opp,time:S.time,pres:S.pres,skin:S.skin}))}catch(e){}}
