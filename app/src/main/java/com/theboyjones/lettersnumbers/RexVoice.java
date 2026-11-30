@@ -101,8 +101,9 @@ public class RexVoice {
                     String id = l.getString("id"), text = l.getString("text"), w = l.optString("who");
                     Voice v = voices.get(w);
                     if (v == null) continue;
-                    File target = new File(out, id + ".wav");
-                    if (target.exists() && target.length() > 100) { made++; continue; }
+                    File target = new File(out, id + ".wav"), said = new File(out, id + ".txt");
+                    if (target.exists() && target.length() > 100 && text.equals(readText(said))) { made++; continue; }
+                    target.delete();
                     JSONObject cfg = set.getJSONObject(w);
                     double pitch = cfg.optDouble("pitch", 1), rate = cfg.optDouble("rate", 1), warmth = cfg.optDouble("warmth", 0) / 100.0;
                     tts.setVoice(v);
@@ -127,6 +128,7 @@ public class RexVoice {
                     File part = new File(out, id + ".part");
                     writeWav(part, finish(pcm[0], sr, warmth), sr);
                     part.renameTo(target);
+                    writeText(said, text);
                     made++;
                     if (made % 10 == 0) {
                         JSONObject pr = new JSONObject();
@@ -173,8 +175,15 @@ public class RexVoice {
                 pool.awaitTermination(20, TimeUnit.MINUTES);
                 if (failed.get() > 0) { packReply(false, wavs.length - failed.get(), failed.get() + " recordings didn't upload. Try again."); return; }
                 JSONObject m = new JSONObject(metaJson);
+                JSONObject texts = new JSONObject();
+                for (int k = 0; k < ids.length(); k++) {
+                    String said = readText(new File(dir(ctx), ids.getString(k) + ".txt"));
+                    if (said != null) texts.put(ids.getString(k), said);
+                }
                 m.put("pack", System.currentTimeMillis());
                 m.put("ids", ids);
+                m.put("texts", texts);
+                m.put("textsVerified", true);
                 if (!put(base, apikey, token, "manifest.json", "application/json", m.toString().getBytes("UTF-8"))) { packReply(false, wavs.length, "Couldn't finish the upload. Try again."); return; }
                 packReply(true, wavs.length, null);
             } catch (Throwable e) {
@@ -183,6 +192,14 @@ public class RexVoice {
                 busy = false;
             }
         }, "voice-upload").start();
+    }
+
+    private static String readText(File f) {
+        try { return f.exists() ? new String(readAll(f), "UTF-8") : null; } catch (Exception e) { return null; }
+    }
+
+    private static void writeText(File f, String t) {
+        try (FileOutputStream o = new FileOutputStream(f)) { o.write(t.getBytes("UTF-8")); } catch (Exception ignored) { }
     }
 
     private static byte[] readAll(File f) throws IOException {

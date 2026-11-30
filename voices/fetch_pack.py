@@ -14,7 +14,9 @@ tmp = tempfile.mkdtemp()
 known = set(mv.script)
 ONLY = {'rex'}   # presenters taken from the phone recordings; Nina uses her generated Pocket TTS voice
 # only recordings whose wording still matches the script (packs from before text tracking use the saved snapshot)
-texts = m.get('texts') or json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack_legacy_texts.json')))
+# trust the wording list only when the phone wrote it from what each recording actually says (textsVerified);
+# older uploads use the snapshot of the script they were recorded from
+texts = m.get('texts') if m.get('textsVerified') else json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack_legacy_texts.json')))
 ids = [i for i in m.get('ids', []) if i in known and mv.script[i]['who'] in ONLY and texts.get(i) == mv.script[i]['text']]
 print(len(ids), 'recordings still match the script')
 
