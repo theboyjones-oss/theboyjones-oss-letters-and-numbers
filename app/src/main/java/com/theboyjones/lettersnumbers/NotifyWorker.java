@@ -79,7 +79,7 @@ public class NotifyWorker extends Worker {
                 String name = r.optString("from_name", "A friend");
                 show(ctx, id.hashCode(), "waiting".equals(r.getString("kind"))
                         ? name + " is waiting to play you" : name + " challenged you",
-                        "waiting".equals(r.getString("kind")) ? "Open Letters & Numbers to start the game." : "Open Letters & Numbers to accept.");
+                        "waiting".equals(r.getString("kind")) ? "Open Tiles & Targets to start the game." : "Open Tiles & Targets to accept.");
             }
             p.edit().putString("seen", now.toString()).apply();
         } catch (Exception ignored) { }

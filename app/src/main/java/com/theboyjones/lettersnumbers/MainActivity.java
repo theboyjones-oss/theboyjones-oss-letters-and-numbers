@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
             try {
                 java.io.StringWriter sw = new java.io.StringWriter();
                 error.printStackTrace(new java.io.PrintWriter(sw));
-                String info = "Letters & Numbers " + BuildConfig.VERSION_NAME + " on " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL
+                String info = "Tiles & Targets " + BuildConfig.VERSION_NAME + " on " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL
                         + ", Android " + android.os.Build.VERSION.RELEASE + "\n" + sw;
                 getSharedPreferences("crash", 0).edit().putString("last", info.length() > 6000 ? info.substring(0, 6000) : info).commit();
             } catch (Throwable ignored) { }

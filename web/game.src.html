@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Letters & Numbers</title>
+<title>Tiles & Targets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Lexend:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +123,7 @@ body:not(.playing).t2 .seg{grid-template-columns:repeat(auto-fill,minmax(98px,1f
 body:not(.playing).t3 .set{display:none}
 body.playing.t3 .clock{height:clamp(44px,8vh,90px)}body.playing.t3 .set{padding:8px 10px;gap:5px}body.playing.t3 .best .steps{-webkit-line-clamp:2}body.playing.t3 .cap{font-size:13px}
 body.playing.t4 .set{padding:6px 8px}body.playing.t4 .target{font-size:clamp(28px,9cqi,60px);margin-bottom:0}body.playing.t4 .clock{height:40px}body.playing.t4 .clock b{font-size:18px}body.playing.t4 .stage{padding:8px 10px}
-body:not(.playing).t4 .ach button{padding:2px 7px;font-size:11.5px}body.t4 .li{min-height:38px}body:not(.playing).t3 .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body:not(.playing).t4 .ach button{padding:2px 7px;font-size:11.5px}body:not(.playing).t4 .row.push .ghost{padding:0 9px;font-size:14px;min-height:40px}body.t4 .li{min-height:38px}body:not(.playing).t3 .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 body.t2 .more{display:none}body.t2 .res{grid-template-columns:1fr 1fr}body.t2 .big{min-height:40px}body.t2 .op{min-height:40px}body.t2 .lab{margin-bottom:2px}body.t2 .best{padding:5px 10px}body.t2 .wrap,body.t2 .main{gap:6px}
 /* ---------- skins (Deep Sea is the default; Aurora Glass and Classic can be chosen in settings) ---------- */
 body.skin-sea button:focus-visible,body.skin-sea input:focus-visible{outline-color:#7ff3e0!important}
@@ -241,7 +241,7 @@ body.skin-glass .words button{background:#fff!important;color:#22184a!important;
 <body class="skin-sea">
 <div class="wrap">
   <header class="top">
-    <h1>Letters &amp; Numbers</h1>
+    <h1>Tiles &amp; Targets</h1>
     <div class="scores" id="scores"></div>
     <div class="tools">
       <button class="icon" id="mute" type="button" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path id="slash" d="M16 9l6 6M22 9l-6 6" display="none"/></svg></button>
@@ -685,8 +685,16 @@ function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#qui
   say([solo()?(win==null?'f_draw':win===0?(champ?'f_champ':ME()?'me_win_'+ME():'f_win'):'f_lose'):(win==null?'f_draw':'f_friend'),...(win===0&&!champ&&ST.streak>1&&!S.online&&solo()?['f_streak']:[]),'goodbye','nina_bye']);
   sfx(champ?'cheer':win===0||!solo()?'applause':'clap',.7);setTimeout(()=>{if(!document.body.classList.contains('playing'))sfx('theme_close',.5)},1800);
   if(win===0)ding();$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup;
+  if(solo()){const row=$('#menu').parentElement,b2=document.createElement('button');b2.className='ghost';b2.id='shr';b2.textContent='Share';row.insertBefore(b2,$('#menu'));
+    const opp=S.names[1],res=win==null?`drew with ${opp}, ${a} all`:win===0?`beat ${opp} ${a} to ${b}`:`lost to ${opp} ${b} to ${a}`;
+    b2.onclick=()=>shareText(`I just ${res} on Tiles & Targets!${champ?' Eight wins in a row: champion!':win===0&&ST.streak>1?` That's ${ST.streak} wins in a row.`:''}\n${roundLine(S.log.map(r=>[r.type[0],r.pts[0]]))}\n${APK_LINK}`)}
   if(S.online)onlineAfter()}
 
+/* ---------- sharing scores ---------- */
+function shareText(t){try{if(window.AndroidApp&&AndroidApp.share)return AndroidApp.share(t);if(navigator.share)return navigator.share({text:t}).catch(()=>{})}catch(e){}
+  try{navigator.clipboard.writeText(t).then(()=>toast('Copied, ready to paste'),()=>toast("Couldn't share from here"))}catch(e){toast("Couldn't share from here")}}
+const EMO={L:'🔤',N:'🔢',C:'🧩'};
+const roundLine=log=>log.map(([t,p])=>`${EMO[t]}${p}`).join(' ');
 /* ---------- daily challenge: the same puzzles for everyone each day ---------- */
 function dailyRounds(day){RNG=seeded('ln-daily-'+day);try{return makeRounds()}finally{RNG=Math.random}}
 function daily(){if(!DICT)return;const day=dayKey();if(ST.dailyDone===day)return dailyBoard(day,'played');
@@ -698,22 +706,24 @@ function daily(){if(!DICT)return;const day=dayKey();if(ST.dailyDone===day)return
   <p class="note">${S.seq.length} rounds, 30 second clock, one go only. You score for your own answers, then see how you rank.</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
   const go=()=>{hush();stopTheme();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
   titles(['daily_welcome',...meLine('me_hi')])}
+function shareDaily(){const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  shareText(`Tiles & Targets daily challenge, ${d}\n${roundLine(ST.dailyLog||[])}\nI scored ${ST.dailyScore}. Can you beat it?\n${APK_LINK}`)}
 async function postDaily(){const P=ST.dailyPending;if(!P||!NET.available()||!ON.me)return false;
   try{await NET.dailyScore(P.day,P.score,P.detail);ST.dailyPending=null;saveST();return true}catch(e){if(/duplicate|23505/.test(String(e&&(e.code||e.message))))  {ST.dailyPending=null;saveST();return true}return false}}
 function dailyFinale(){const a=S.score[0],day=dayKey();ST.dailyScore=a;ST.dailyBest=Math.max(ST.dailyBest,a);
-  ST.dailyPending={day,score:a,detail:S.log.map(r=>r.pts[0])};saveST();
+  ST.dailyPending={day,score:a,detail:S.log.map(r=>r.pts[0])};ST.dailyLog=S.log.map(r=>[r.type[0],r.pts[0]]);saveST();
   const sum=t=>S.log.filter(r=>r.type===t).reduce((s,r)=>s+r.pts[0],0);
   stage.innerHTML=`<p class="kicker">Daily challenge</p><h2>You scored ${a} today</h2>
   <div class="final" style="grid-template-columns:auto 1fr">${['Letters','Numbers','Conundrum'].map(t=>`<span>${t}</span><b>${sum(t)}</b>`).join('')}<span class="t">Total</span><b class="t">${a}</b></div>
   <p class="note keep" id="dmsg">${ST.dailyBest===a&&ST.daily>1?'Your best daily score yet! ':''}Checking the leaderboard…</p>
-  <div class="row push"><button class="big" id="brd">Leaderboard</button><button class="ghost" id="menu">Menu</button></div>`;
-  $('#brd').onclick=()=>dailyBoard(day);$('#menu').onclick=setup;say(['daily_end','goodbye']);sfx('applause',.6);
+  <div class="row push"><button class="big" id="shr">Share my score</button><button class="ghost" id="brd">Leaderboard</button><button class="ghost" id="menu">Menu</button></div>`;
+  $('#shr').onclick=shareDaily;$('#brd').onclick=()=>dailyBoard(day);$('#menu').onclick=setup;say(['daily_end','goodbye']);sfx('applause',.6);
   postDaily().then(ok=>{const m=$('#dmsg');if(!m)return;m.textContent=ok?'Your score is on the leaderboard.':NET.available()?(ON.me?"Couldn't reach the leaderboard. Your score will be sent next time you go online.":'Sign in under Play online to put your score on the leaderboard.'):'The leaderboard is in the Android app.'})}
 async function dailyBoard(day,why){const tk=++S.tok;hush();stopClock();keyFn=null;renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
   if(S.daily){S.daily=false;S.preset=null;Object.assign(S,S.prev||{});if(S.opp==='daily')S.opp='medium'}tiles([...'top','',...'ten','','']);
   stage.innerHTML=`<p class="kicker">Daily challenge · leaderboard</p><h2>${why==='played'?`You scored ${ST.dailyScore} today`:"Today's top scores"}</h2>
-  <div class="lst" id="bl"><p class="note">Loading…</p></div><p class="note keep">${why==='played'?'New puzzles tomorrow. ':''}Everyone plays the same puzzles each day.</p><div class="row push"><button class="ghost" id="menu">Menu</button></div>`;
-  $('#menu').onclick=setup;const bl=$('#bl');
+  <div class="lst" id="bl"><p class="note">Loading…</p></div><p class="note keep">${why==='played'?'New puzzles tomorrow. ':''}Everyone plays the same puzzles each day.</p><div class="row push">${ST.dailyDone===day&&ST.dailyLog?'<button class="big" id="shr">Share my score</button>':''}<button class="ghost" id="menu">Menu</button></div>`;
+  $('#menu').onclick=setup;const sh=$('#shr');if(sh)sh.onclick=shareDaily;const bl=$('#bl');
   if(!NET.available()){bl.innerHTML='<p class="note">The leaderboard is in the Android app.</p>';return}
   if(!ON.me){bl.innerHTML='<p class="note">Sign in under Play online to see the leaderboard and add your score.</p>';return}
   await postDaily();
@@ -728,10 +738,9 @@ function statsScreen(){S.tok++;hush();keyFn=null;tiles([...'yourstats']);const b
   <div class="stats">${tile(`${ST.wins}/${ST.games}`,'games won')+tile(ST.streak,`win streak (best ${ST.bestStreak})`)+tile(ST.champs,'champion titles')+tile(b.game||0,'best game')
     +tile(ST.nines,'nine-letter words')+tile(ST.exacts,'exact numbers')+tile(ST.cons,'conundrums solved')+tile(b.word?esc(b.word.toUpperCase()).slice(0,9):'–','longest word')
     +tile(ST.daily,`daily challenges (best ${ST.dailyBest})`)+tile(`${ST.onlineWins}/${ST.online}`,'online wins')}</div>
-  <div class="banner" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)"><span>Rex calls you: <b>${ST.me?esc(ST.me):'no name'}</b></span><button class="ghost" id="nm">Change</button></div>
   <span class="lab" style="margin:0">Achievements · ${Object.keys(ST.ach).length} of ${ACH.length}</span>
   <div class="ach">${ACH.map(([id,t,d])=>`<button type="button" class="${ST.ach[id]?'got':''}" data-d="${esc(d)}">${ST.ach[id]?'✓ ':''}${esc(t)}</button>`).join('')}</div>
-  <div class="row push"><button class="ghost" id="back">Back</button><button class="ghost" id="hap" aria-pressed="${ST.haptics}">Vibration: ${ST.haptics?'on':'off'}</button></div>`;
+  <div class="row push"><button class="ghost" id="back">Back</button><button class="ghost" id="nm">Name: ${ST.me?esc(ST.me):'none'}</button><button class="ghost" id="hap" aria-pressed="${ST.haptics}">Vibration ${ST.haptics?'on':'off'}</button></div>`;
   stage.querySelectorAll('.ach button').forEach(x=>x.onclick=()=>toast(x.textContent.replace('✓ ','')+': '+x.dataset.d));
   $('#nm').onclick=()=>nameScreen();$('#back').onclick=setup;$('#hap').onclick=()=>{ST.haptics=!ST.haptics;saveST();hap(40);draw()}};draw()}
 
@@ -744,8 +753,10 @@ function nameScreen(back=statsScreen){S.tok++;hush();keyFn=null;tiles([...'yourn
   <p class="note keep" id="nms">${esc(status(ST.me||''))}</p>
   <div class="ach" id="tts">${NAME_TITLES.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}<button type="button" data-t="">No name</button></div>
   ${online?`<span class="lab" style="margin:0">Online name (what other players see)</span><form class="entry" id="of"><input id="oni" maxlength="24" autocomplete="off" spellcheck="false" style="text-transform:none" value="${esc(ON.name||'')}" aria-label="Online name"><button class="big">Save</button></form>`:''}
-  <p class="note keep">Rex uses your name at the welcome, for brilliant answers and when you win. Your name stays on this phone.</p>
-  <div class="row push"><button class="ghost" id="back">Back</button></div>`;
+  <p class="note keep" id="nmn">Rex uses your name at the welcome, for brilliant answers and when you win. Your name stays on this phone.</p>
+  <div class="row push"><button class="ghost" id="back">Back</button>${online?'<button class="ghost" id="del">Delete online account</button>':''}</div>`;
+  if(online)$('#del').onclick=async()=>{const d=$('#del'),m=$('#nmn');if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to delete';m.textContent='This deletes your online account, rating, friends and scores for good. Your games on this phone are kept.';return}
+    d.disabled=true;try{await NET.rpc('delete_my_account');try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome('Your account has been deleted.')}catch(e){d.disabled=false;m.textContent=errText(e)}};
   const inp=$('#nmi');inp.oninput=()=>{$('#nms').textContent=status(inp.value)};
   const mark=()=>stage.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('got',b.dataset.t===(ST.me||'')));mark();
   if(online&&!ON.name)NET.profiles([ON.me]).then(p=>{if(p[0]&&tk===S.tok){ON.name=p[0].name;const o=$('#oni');if(o&&!o.value)o.value=ON.name}}).catch(()=>{});
@@ -759,7 +770,7 @@ function nameScreen(back=statsScreen){S.tok++;hush();keyFn=null;tiles([...'yourn
 /* ---------- online play (Android app; Supabase) ---------- */
 const SUPA_URL='https://rowwyhltcoaiwyyanxjm.supabase.co',SUPA_KEY='sb_publishable_fJM4V9FP95Ee_fQRICwZtg_FHt6XDBR';
 const GOOGLE_CLIENT_ID='91359591942-uqtd4f4vlsq0uk3ht8tm60lurgjjt4is.apps.googleusercontent.com';   /* Web client ID from Google Cloud (ends .apps.googleusercontent.com) */
-const APK_LINK='https://github.com/theboyjones-oss/theboyjones-oss-letters-and-numbers/releases/latest/download/LettersAndNumbers.apk';
+const APK_LINK='https://github.com/theboyjones-oss/theboyjones-oss-letters-and-numbers/releases/latest/download/TilesAndTargets.apk';
 const ON={me:null,name:'',stats:null,game:null,oppId:null,rounds:[],skew:0,poll:null,shown:-1,ans:{},auto:null,prevOpp:null,busy:false};
 let sbc=null;const supa=()=>{if(!sbc&&window.supabase)sbc=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});return sbc};
 const NET=window.NET_OVERRIDE||{
@@ -804,11 +815,11 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   <p class="note" id="ostats">${ON.stats?statLine(ON.stats):'Loading your stats…'}</p>
   <div id="chs" style="display:contents"></div>
   <div class="row"><button class="big" id="rnd">Random opponent</button><button class="big" id="inv">Invite code</button></div>
-  <div class="row"><button class="ghost" id="frs">Friends</button><button class="ghost" id="rks">Rankings</button><button class="ghost" id="dbd">Daily leaderboard</button><button class="ghost" id="onm">My name</button></div>
+  <div class="row"><button class="ghost" id="frs">Friends</button><button class="ghost" id="rks">Rankings</button><button class="ghost" id="dbd">Daily leaderboard</button><button class="ghost" id="onm">Name &amp; account</button></div>
   <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
   <p class="err" id="oerr">${esc(msg||'')}</p>
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
-  <div class="row push">${back}<button class="ghost" id="so">Sign out</button><button class="ghost" id="del">Delete account</button>${ON.me===OWNER&&window.AndroidRex&&!(PACK&&PACK.studio)?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
+  <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex&&!(PACK&&PACK.studio)?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
   const pk=$('#pack');
   window.__doUpload=async()=>{const pk=$('#pack');if(!pk)return;
     let token='';try{const{data}=await supa().auth.getSession();token=data.session.access_token}catch(e){}
@@ -822,8 +833,6 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
     if(REXINFO.state==='recording'&&!PACK){$('#oerr').className='note';$('#oerr').textContent='Rex is still being recorded. It will upload automatically when finished.';window.__uploadAfter=true;return}
     pk.disabled=true;window.__uploadAfter=true;$('#oerr').className='note';$('#oerr').textContent="Recording Rex's voice on this phone first. Leave the app open: it uploads automatically when finished.";prepVoices(true)};
   $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome()};
-  $('#del').onclick=async()=>{const d=$('#del');if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to delete everything';$('#oerr').textContent='This deletes your online account, ratings, friends and scores for good.';return}
-    d.disabled=true;try{await NET.rpc('delete_my_account');try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome('Your account has been deleted.')}catch(e){d.disabled=false;$('#oerr').textContent=errText(e)}};
   $('#onm').onclick=()=>nameScreen(()=>onlineHome());$('#frs').onclick=friendsScreen;$('#rks').onclick=rankingsScreen;$('#dbd').onclick=()=>dailyBoard(dayKey());
   watchChallenges(tk);postDaily();
   if(window.AndroidApp&&AndroidApp.setNotify&&!ON.notifySet){ON.notifySet=true;NET.rpc('my_notify_key').then(k=>AndroidApp.setNotify(ON.me,k,SUPA_URL,SUPA_KEY)).catch(()=>{ON.notifySet=false})}
@@ -889,7 +898,7 @@ async function makeInvite(){const tk=S.tok;let r;
   try{r=await NET.rpc('create_invite',{p_clock:S.time,p_rounds:makeRounds()})}catch(e){return onlineHome(errText(e))}
   if(tk!==S.tok)return;const row=Array.isArray(r)?r[0]:r,code=row.invite_code,id=row.game_id;
   tiles([...code.toLowerCase(),'','',''],'all','reveal');
-  const text=`Play me at Letters & Numbers! Open the app, choose Play online and enter code ${code}. Get the app: ${APK_LINK}`;
+  const text=`Play me at Tiles & Targets! Open the app, choose Play online and enter code ${code}. Get the app: ${APK_LINK}`;
   stage.innerHTML=`<p class="kicker">Invite a friend · ${S.time} second clock</p><h2>Your code is ${esc(code)}</h2><p class="note">Send it to a friend. The game starts as soon as they join.</p>
   <div class="row push"><button class="big" id="sh">Share invite</button><button class="ghost" id="cx">Cancel</button></div>`;
   $('#sh').onclick=()=>NET.share(text);$('#cx').onclick=()=>{NET.rpc('cancel_match').catch(()=>{});onlineHome()};
@@ -983,7 +992,8 @@ function fitText(){for(const el of document.querySelectorAll(FIT_SEL)){if(!el.of
       while(ct.scrollHeight>ct.clientHeight+1&&fs>11){fs-=.5;ct.style.fontSize=fs+'px'}}}}
 const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3','t4');fitText();const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()){B.classList.add('t3');fitText();if(over())B.classList.add('t4')}}}fitText();
   /* a font used for the first time on this screen may still be loading: fit again once it's in */
-  try{if(document.fonts.status!=='loaded'&&!fit.wait){fit.wait=1;document.fonts.ready.then(()=>{fit.wait=0;fit()})}}catch(e){}};
+  try{if(document.fonts.status!=='loaded'&&!fit.wait){fit.wait=1;document.fonts.ready.then(()=>{fit.wait=0;fit()})}}catch(e){}
+  clearTimeout(fit.later);fit.later=setTimeout(fitText,400)};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
 /* fonts load a moment after the page: re-check the fit when they arrive */
 try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);

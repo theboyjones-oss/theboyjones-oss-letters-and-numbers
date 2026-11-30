@@ -114,20 +114,22 @@ jobs:
 
       - name: Rename APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk LettersAndNumbers.apk
-          cp app/build/outputs/bundle/release/app-release.aab LettersAndNumbers-GooglePlay.aab
+          cp app/build/outputs/apk/release/app-release.apk TilesAndTargets.apk
+          cp TilesAndTargets.apk LettersAndNumbers.apk   # old download link keeps working
+          cp app/build/outputs/bundle/release/app-release.aab TilesAndTargets-GooglePlay.aab
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LettersAndNumbers
-          path: LettersAndNumbers.apk
+          name: TilesAndTargets
+          path: TilesAndTargets.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Letters & Numbers 1.0.${{ github.run_number }}
+          name: Tiles & Targets 1.0.${{ github.run_number }}
           files: |
+            TilesAndTargets.apk
+            TilesAndTargets-GooglePlay.aab
             LettersAndNumbers.apk
-            LettersAndNumbers-GooglePlay.aab
           make_latest: true

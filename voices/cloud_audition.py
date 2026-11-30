@@ -6,7 +6,7 @@ OUT = 'auditions'
 os.makedirs(OUT, exist_ok=True)
 INFO = []
 
-REX = ["Well, welcome, welcome, welcome! It's Letters and Numbers. I'm Rex, Nina's here, and the clock's itching to get going.",
+REX = ["Well, welcome, welcome, welcome! It's Tiles and Targets. I'm Rex, Nina's here, and the clock's itching to get going.",
        "Ooh, now that's a good one. Nine letters! Absolutely magnificent.",
        "Right then, it's time for the numbers. Nina, over to you."]
 NINA = ["Thank you, Rex. Now then. How many big ones would you like?",

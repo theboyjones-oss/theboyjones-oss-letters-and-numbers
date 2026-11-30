@@ -1,23 +1,23 @@
 {
 "welcome.1": {
 "who": "rex",
-"text": "Good evening, and welcome to Letters and Numbers. I'm Rex, and keeping me in check with the sums, as always, it's the lovely Nina."
+"text": "Good evening, and welcome to Tiles and Targets. I'm Rex, and keeping me in check with the sums, as always, it's the lovely Nina."
 },
 "welcome.2": {
 "who": "rex",
-"text": "Hello, hello, and welcome along to Letters and Numbers. I'm Rex Holloway, and with me on the numbers tonight, it's Nina."
+"text": "Hello, hello, and welcome along to Tiles and Targets. I'm Rex Holloway, and with me on the numbers tonight, it's Nina."
 },
 "welcome.3": {
 "who": "rex",
-"text": "Well, welcome, welcome, welcome! It's Letters and Numbers. I'm Rex, Nina's here, and the clock's itching to get going."
+"text": "Well, welcome, welcome, welcome! It's Tiles and Targets. I'm Rex, Nina's here, and the clock's itching to get going."
 },
 "welcome.4": {
 "who": "rex",
-"text": "Evening, all! Welcome to Letters and Numbers. I'm Rex, Nina's on the numbers as ever, and we've got a cracker lined up."
+"text": "Evening, all! Welcome to Tiles and Targets. I'm Rex, Nina's on the numbers as ever, and we've got a cracker lined up."
 },
 "welcome.5": {
 "who": "rex",
-"text": "Good evening! It's Letters and Numbers, I'm Rex, and the lovely Nina's right here with me. Let's get going!"
+"text": "Good evening! It's Tiles and Targets, I'm Rex, and the lovely Nina's right here with me. Let's get going!"
 },
 "nina_hello.1": {
 "who": "nina",
@@ -693,7 +693,7 @@
 },
 "online_hello": {
 "who": "rex",
-"text": "Welcome to an online game of Letters and Numbers. Two players, one clock. Let's play!"
+"text": "Welcome to an online game of Tiles and Targets. Two players, one clock. Let's play!"
 },
 "l_a": {
 "who": "rex",

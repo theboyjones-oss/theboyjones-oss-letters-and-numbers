@@ -5,7 +5,7 @@ import json, os
 
 R, N = 'rex', 'nina'
 LINES = {
- 'welcome': (R, ["Good evening, and welcome to Letters and Numbers. I'm Rex, and keeping me in check with the sums, as always, it's the lovely Nina.", "Hello, hello, and welcome along to Letters and Numbers. I'm Rex Holloway, and with me on the numbers tonight, it's Nina.", "Well, welcome, welcome, welcome! It's Letters and Numbers. I'm Rex, Nina's here, and the clock's itching to get going.", "Evening, all! Welcome to Letters and Numbers. I'm Rex, Nina's on the numbers as ever, and we've got a cracker lined up.", "Good evening! It's Letters and Numbers, I'm Rex, and the lovely Nina's right here with me. Let's get going!"]),
+ 'welcome': (R, ["Good evening, and welcome to Tiles and Targets. I'm Rex, and keeping me in check with the sums, as always, it's the lovely Nina.", "Hello, hello, and welcome along to Tiles and Targets. I'm Rex Holloway, and with me on the numbers tonight, it's Nina.", "Well, welcome, welcome, welcome! It's Tiles and Targets. I'm Rex, Nina's here, and the clock's itching to get going.", "Evening, all! Welcome to Tiles and Targets. I'm Rex, Nina's on the numbers as ever, and we've got a cracker lined up.", "Good evening! It's Tiles and Targets, I'm Rex, and the lovely Nina's right here with me. Let's get going!"]),
  'nina_hello': (N, ['Hello, Rex. Evening, everyone.', 'Evening, Rex. Shall we get started?', 'Hello there. Lovely to see you all.', 'Hi, Rex. Ready when you are.', 'Evening, all. Pencils sharpened?']),
  'opp_easy': (R, ["Tonight, you're up against Rookie Rob. He's keen, I'll give him that.", "Your opponent tonight is Rookie Rob. Go easy on him... or don't."]),
  'opp_medium': (R, ["Tonight's challenger is Clever Clara. She's sharp, so stay on your toes.", "You're facing Clever Clara tonight, and she doesn't miss a thing."]),
@@ -69,7 +69,7 @@ LINES = {
  'f_streak': (R, ['And that keeps your winning streak going!', 'Another win for the streak. Keep it up!']),
  'f_champ': (R, ["Eight wins in a row! You're a full champion! Absolutely magnificent!", "That's eight straight wins. A true champion! Take a bow!"]),
  'rematch': (R, ['A rematch! Oh, I love a rematch.', 'They want a rematch! Here we go again.']),
- 'online_hello': (R, ["Welcome to an online game of Letters and Numbers. Two players, one clock. Let's play!"]),
+ 'online_hello': (R, ["Welcome to an online game of Tiles and Targets. Two players, one clock. Let's play!"]),
 }
 LETTERS = dict(a='Ay.', b='Bee.', c='See.', d='Dee.', e='Ee.', f='Eff.', g='Gee.', h='Aitch.', i='Eye.', j='Jay.', k='Kay.', l='El.', m='Em.',
                n='En.', o='Oh.', p='Pee.', q='Queue.', r='Ar.', s='Ess.', t='Tee.', u='You.', v='Vee.', w='Double you.', x='Ex.', y='Why.', z='Zed.')
