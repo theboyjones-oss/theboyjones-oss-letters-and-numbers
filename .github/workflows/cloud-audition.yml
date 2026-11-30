@@ -1,0 +1,26 @@
+name: Cloud voice auditions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record auditions
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python voices/cloud_audition.py
+      - name: Post them as a test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete cloud-auditions -y --cleanup-tag || true
+          gh release create cloud-auditions auditions/* --prerelease --latest=false --title "Rex and Nina cloud voice auditions" --notes "Same lines in each voice. See info.txt for details."
