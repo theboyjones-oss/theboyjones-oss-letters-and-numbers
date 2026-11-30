@@ -933,6 +933,8 @@ function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnlin
 
 const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing'))B.classList.add('t3')}}};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
+/* fonts load a moment after the page: re-check the fit when they arrive */
+try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);
 function saveSet(){try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp==='online'?(ON.prevOpp||'medium'):S.opp,time:S.time,pres:S.pres,skin:S.skin}))}catch(e){}}
 const SKIN_BARS={sea:['#0e6b86','#021a2b',false],glass:['#2a1f5c','#140f2e',false],classic:['#16339f','#0f2780',false]};
 function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
