@@ -695,6 +695,14 @@
 "who": "rex",
 "text": "Welcome to an online game of Tiles and Targets. Two players, one clock. Let's play!"
 },
+"l_offboard.1": {
+"who": "rex",
+"text": "Ah, that needs letters that aren't on the board, I'm afraid."
+},
+"l_offboard.2": {
+"who": "rex",
+"text": "Oh, careful! That uses a letter we haven't got."
+},
 "l_a": {
 "who": "rex",
 "text": "Ay."

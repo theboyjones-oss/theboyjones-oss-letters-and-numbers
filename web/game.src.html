@@ -540,7 +540,7 @@ function lettersResult(L,ans,valid){const c=cnt(L);
   if(solo()&&res[0].ok&&res[0].w.length===9)bump('nines');
   if(res.some((r,i)=>i<np()&&r.ok&&r.w.length===9))sfx('cheer',.7);else if(solo()&&res[0].ok&&res[0].w.length>=7)sfx('applause',.6);else if(solo()&&res[0].w&&!res[0].ok)sfx('groan',.6);
   {const L=[],r0=res[0];
-   if(solo()){const n=r0.ok?r0.w.length:0;if(n===9)L.push(...meLine('me_wow'));L.push(!r0.w?'l_none':!r0.ok?'l_invalid':n===9?'l_nine':n>=7?'l_good':n>=5?'l_mid':'l_short');if(n&&n===max&&n<9)L.push('l_best');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_win':pts[1]?'r_lose':'r_nobody')}
+   if(solo()){const n=r0.ok?r0.w.length:0;if(n===9)L.push(...meLine('me_wow'));L.push(!r0.w?'l_none':!r0.ok?(fits(r0.w,c)?'l_invalid':'l_offboard'):n===9?'l_nine':n>=7?'l_good':n>=5?'l_mid':'l_short');if(n&&n===max&&n<9)L.push('l_best');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_win':pts[1]?'r_lose':'r_nobody')}
    else{if(top===9)L.push('l_nine');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_p1':pts[1]?'r_p2':'r_nobody')}
    say(L)}
   const longest=valid.filter(w=>w.length===max).slice(0,6);const next=valid.filter(w=>w.length===max-1).slice(0,5);
@@ -550,10 +550,20 @@ function lettersResult(L,ans,valid){const c=cnt(L);
   ${footer()}`;bindFooter();bindDefs(res[0].ok?res[0].w:longest[0])}
 /* ---------- word meanings (Free Dictionary API, when online) ---------- */
 const DEFS={};
-async function define(w){if(DEFS[w]!==undefined)return DEFS[w];try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
-  if(r.status===404)return DEFS[w]=null;if(!r.ok)return undefined;const j=await r.json();const m=j[0].meanings[0];return DEFS[w]={pos:m.partOfSpeech,def:m.definitions[0].definition}}catch(e){return undefined}}
+async function define1(w){try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
+  if(r.status===404)return null;if(!r.ok)return undefined;const j=await r.json();const m=j[0].meanings[0];return{pos:m.partOfSpeech,def:m.definitions[0].definition}}catch(e){return undefined}}
+/* the meanings service only knows base words, so for DRIVERS, RUNNING, TRIED... look up DRIVER, RUN, TRY */
+function baseForms(w){const c=[],add=x=>{if(x&&x.length>1&&x!==w&&!c.includes(x)&&(!DICT||DICT.has(x)))c.push(x)},dbl=x=>x.length>2&&x.at(-1)===x.at(-2)?x.slice(0,-1):'';
+  if(w.endsWith('ies'))add(w.slice(0,-3)+'y');if(w.endsWith('es'))add(w.slice(0,-2));if(w.endsWith('s'))add(w.slice(0,-1));
+  if(w.endsWith('ied'))add(w.slice(0,-3)+'y');if(w.endsWith('ed')){const b=w.slice(0,-2);add(b);add(b+'e');add(dbl(b))}
+  if(w.endsWith('ing')){const b=w.slice(0,-3);add(b);add(b+'e');add(dbl(b))}
+  for(const sfx of ['est','er']){if(w.endsWith(sfx)){const b=w.slice(0,-sfx.length);if(b.endsWith('i'))add(b.slice(0,-1)+'y');add(b);add(b+'e');add(dbl(b))}}
+  if(w.endsWith('ily'))add(w.slice(0,-3)+'y');if(w.endsWith('ly'))add(w.slice(0,-2));if(w.endsWith('ness'))add(w.slice(0,-4));return c.slice(0,4)}
+async function define(w){if(DEFS[w]!==undefined)return DEFS[w];let d=await define1(w);if(d===undefined)return undefined;
+  if(d===null)for(const b of baseForms(w)){const e=await define1(b);if(e===undefined)return undefined;if(e){d={...e,from:b};break}}
+  return DEFS[w]=d}
 function showDef(w){const el=$('#def');if(!el||!w)return;el.innerHTML=`<b>${esc(w)}</b> …`;define(w).then(d=>{const e2=$('#def');if(!e2||!e2.innerHTML.startsWith(`<b>${esc(w)}</b>`))return;
-  e2.innerHTML=d?`<b>${esc(w)}</b> <i>${esc(d.pos)}</i>: ${esc(d.def)}`:d===null?`<b>${esc(w)}</b>: no definition found.`:`<b>${esc(w)}</b>: meanings need an internet connection.`})}
+  e2.innerHTML=d?`<b>${esc(w)}</b>${d.from?` (from <b>${esc(d.from)}</b>)`:''} <i>${esc(d.pos)}</i>: ${esc(d.def)}`:d===null?`<b>${esc(w)}</b> is a valid word, but the meanings service has no definition for it.`:`<b>${esc(w)}</b>: meanings need an internet connection.`})}
 function bindDefs(first){stage.querySelectorAll('.words button[data-w]').forEach(b=>b.onclick=()=>showDef(b.dataset.w));if(first)showDef(first)}
 
 /* ---------- numbers ---------- */

@@ -70,6 +70,7 @@ LINES = {
  'f_champ': (R, ["Eight wins in a row! You're a full champion! Absolutely magnificent!", "That's eight straight wins. A true champion! Take a bow!"]),
  'rematch': (R, ['A rematch! Oh, I love a rematch.', 'They want a rematch! Here we go again.']),
  'online_hello': (R, ["Welcome to an online game of Tiles and Targets. Two players, one clock. Let's play!"]),
+ 'l_offboard': (R, ["Ah, that needs letters that aren't on the board, I'm afraid.", "Oh, careful! That uses a letter we haven't got."]),
 }
 LETTERS = dict(a='Ay.', b='Bee.', c='See.', d='Dee.', e='Ee.', f='Eff.', g='Gee.', h='Aitch.', i='Eye.', j='Jay.', k='Kay.', l='El.', m='Em.',
                n='En.', o='Oh.', p='Pee.', q='Queue.', r='Ar.', s='Ess.', t='Tee.', u='You.', v='Vee.', w='Double you.', x='Ex.', y='Why.', z='Zed.')
