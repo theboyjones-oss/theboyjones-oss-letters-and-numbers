@@ -1,0 +1,10 @@
+{
+  "_help": "Studio audience and theme music, made once with ElevenLabs by voices/eleven_sfx.py. Change a prompt to remake that sound.",
+  "applause": {"type": "sfx", "seconds": 4, "prompt": "Warm enthusiastic TV studio audience applause, medium sized British audience, clapping and a few cheers, then fading out"},
+  "cheer": {"type": "sfx", "seconds": 5, "prompt": "Big TV game show studio audience erupting in loud cheers, whoops and applause for a champion"},
+  "ooh": {"type": "sfx", "seconds": 2, "prompt": "Small TV studio audience going 'ooooh' together, impressed and surprised, short"},
+  "groan": {"type": "sfx", "seconds": 2, "prompt": "TV studio audience groaning together in sympathy, 'awww', short and good natured"},
+  "clap": {"type": "sfx", "seconds": 3, "prompt": "Polite light TV studio audience applause, short, fading out"},
+  "theme_open": {"type": "music", "seconds": 14, "prompt": "Bright, upbeat British teatime TV quiz show opening theme tune. Brass stabs, bouncy bass, snappy drums, playful glockenspiel melody, 1980s and 90s game show style, catchy and confident, ends on a big flourish. Instrumental, no vocals."},
+  "theme_close": {"type": "music", "seconds": 8, "prompt": "Short closing sting for a British teatime TV quiz show: the same bright brass and glockenspiel style, warm and cheerful, a quick melodic tag ending on a triumphant final chord. Instrumental, no vocals."}
+}

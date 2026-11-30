@@ -20,6 +20,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           python voices/eleven_voices.py
+          python voices/eleven_sfx.py
           if [ -n "$(git status --porcelain voices/eleven)" ]; then
             git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
             git add voices/eleven && git commit -qm "ElevenLabs recordings [skip ci]"
@@ -86,7 +87,9 @@ jobs:
       - name: Add clips to the app
         run: |
           pip install -q soundfile
-          python voices/make_voices.py merge .voice-out/rex .voice-out/nina .voice-out/pack
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python voices/eleven_sfx.py convert .voice-out/sfx
+          python voices/make_voices.py merge .voice-out/rex .voice-out/nina .voice-out/pack .voice-out/sfx
 
       - name: Upload voice clips
         uses: actions/upload-artifact@v4

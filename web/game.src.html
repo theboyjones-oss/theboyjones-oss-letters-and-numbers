@@ -200,6 +200,30 @@ body.skin-glass .cap .av.nina{background:#ffd3e0!important;color:#22184a!importa
 body.skin-glass .closest b{color:#ffd3e0!important}
 body.skin-glass .ghost{color:#fff}
 html:has(body.skin-sea){background:#021a2b}html:has(body.skin-glass){background:#140f2e}
+/* ---------- daily, stats, friends, rankings, toasts ---------- */
+.words button{border:0;background:#fff;color:var(--tink);border-radius:6px;padding:1px 7px;font:400 13px "Archivo Black";letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+body.skin-sea .words button{background:#7ff3e0!important;color:#03344a!important;font-family:'Lexend',sans-serif!important;font-weight:700!important}
+body.skin-glass .words button{background:#fff!important;color:#22184a!important;border-radius:8px!important}
+.def{margin:2px 0 0;font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.def b{color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.toast{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-140%);transition:transform .35s;background:#fff;color:#03344a;padding:10px 16px;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9;max-width:92vw;text-align:center;pointer-events:none}
+.toast.on{transform:translate(-50%,0)}
+.lst{display:grid;gap:6px;min-height:0;overflow:auto;align-content:start}
+.li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:5px 10px;min-height:44px;font-size:15px}
+.li .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .s{margin-left:auto;font:400 17px "Archivo Black";color:var(--acc);white-space:nowrap}
+.li .m{color:var(--mute);font-size:13px;white-space:nowrap}
+.li.me{outline:2px solid var(--sky)}
+.li .ghost{min-height:36px;padding:0 10px}
+.banner{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;background:rgba(255,154,92,.16);border:1px solid var(--acc);border-radius:12px;padding:6px 10px;font-weight:600}
+.banner span{flex:1 1 auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14.5px;line-height:1.25}.banner .ghost{min-height:38px;padding:0 10px}
+.banner .big{min-height:40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.stats div{background:rgba(255,255,255,.07);border-radius:10px;padding:5px 9px;font-size:12.5px;color:var(--mute);line-height:1.2}
+.stats b{display:block;font:400 19px "Archivo Black";color:var(--ink)}
+.ach{display:flex;flex-wrap:wrap;gap:5px}
+.ach button{border:1px dashed rgba(255,255,255,.3);background:transparent;border-radius:999px;padding:3px 9px;font-size:12.5px;cursor:pointer;opacity:.55}
+.ach button.got{opacity:1;border-style:solid;border-color:var(--acc);background:rgba(255,154,92,.18);font-weight:700}
 @media(prefers-reduced-motion:reduce){.cap.on .av,.tile.pop,.entry input.shake{animation:none}#ring{transition:none}}
 </style>
 </head>
@@ -233,7 +257,7 @@ html:has(body.skin-sea){background:#021a2b}html:has(body.skin-glass){background:
 const $=s=>document.querySelector(s);
 const board=$('#board'),stage=$('#stage'),secsEl=$('#secs'),ring=$('#ring'),clockEl=$('#clock'),scoresEl=$('#scores');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rand=n=>Math.floor(Math.random()*n);
+let RNG=Math.random;const rand=n=>Math.floor(RNG()*n);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const cnt=s=>{const c=new Array(26).fill(0);for(const ch of s)c[ch.charCodeAt(0)-97]++;return c};
 const fits=(w,c)=>{const k=c.slice();for(const ch of w){const i=ch.charCodeAt(0)-97;if(i<0||i>25||--k[i]<0)return false}return true};
@@ -244,6 +268,27 @@ const pile=w=>{const p=[];for(const k in w)for(let i=0;i<w[k];i++)p.push(k);retu
 const CPU={easy:'Rookie Rob',medium:'Clever Clara',hard:'Professor Pip'};
 
 let WORDS=[],DICT=null;
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const seeded=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;
+  return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+/* ---------- stats, achievements, haptics ---------- */
+const ST0={games:0,wins:0,streak:0,bestStreak:0,champs:0,beatPip:0,century:0,nines:0,exacts:0,cons:0,fastCon:0,daily:0,dailyBest:0,dailyDone:'',dailyScore:0,dailyPending:null,online:0,onlineWins:0,haptics:true,ach:{}};
+const ST=(()=>{try{return Object.assign({},ST0,JSON.parse(localStorage.getItem('ln-stats')||'{}'))}catch(e){return Object.assign({},ST0)}})();
+const saveST=()=>{try{localStorage.setItem('ln-stats',JSON.stringify(ST))}catch(e){}};
+const ACH=[['first','First win','Win a game',s=>s.wins>=1],['streak3','Hat-trick','Win 3 games in a row',s=>s.bestStreak>=3],['champ','Champion','Win 8 games in a row',s=>s.champs>=1],
+  ['pip','Pip pipped','Beat Professor Pip',s=>s.beatPip>=1],['century','Century','Score 100 or more in a full game',s=>s.century>=1],
+  ['nine','Full house','Find a nine-letter word',s=>s.nines>=1],['nine5','Wordsmith','Find five nine-letter words',s=>s.nines>=5],
+  ['exact','Bang on','Hit a numbers target exactly',s=>s.exacts>=1],['exact10','Human calculator','Hit ten numbers targets exactly',s=>s.exacts>=10],
+  ['con','Unscrambled','Solve a conundrum',s=>s.cons>=1],['quick','Lightning','Solve a conundrum in under 5 seconds',s=>s.fastCon>=1],
+  ['daily','Daily dose','Play the daily challenge',s=>s.daily>=1],['daily7','Regular','Play the daily challenge 7 times',s=>s.daily>=7],['online','Online winner','Win an online game',s=>s.onlineWins>=1]];
+const TQ=[];let tBusy=false;
+function toast(t){TQ.push(t);if(tBusy)return;const next=()=>{const m=TQ.shift();if(!m){tBusy=false;return}tBusy=true;let el=document.getElementById('toast');
+  if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.textContent=m;requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>{el.classList.remove('on');setTimeout(next,400)},2800)};next()}
+function bump(k,n=1){ST[k]=(ST[k]||0)+n;saveST();checkAch()}
+function checkAch(){let got=0;for(const[id,t,,test]of ACH)if(!ST.ach[id]&&test(ST)){ST.ach[id]=Date.now();got++;toast('Achievement unlocked: '+t)}if(got){saveST();setTimeout(()=>sfx('clap',.6),300)}}
+const hap=p=>{if(!ST.haptics)return;try{if(window.AndroidApp&&AndroidApp.vibrate)AndroidApp.vibrate(String(p));else if(navigator.vibrate)navigator.vibrate(String(p).split(',').map(Number))}catch(e){}};
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button:not(:disabled)'))hap(10)},true);
 const store={get(){try{return JSON.parse(localStorage.getItem('ln-best')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('ln-best',JSON.stringify(v))}catch(e){}}};
 
 /* ---------- sound ---------- */
@@ -292,14 +337,22 @@ function tensionTick(p){if(!TEN.on||!TEN.n)return;const t=ac.currentTime,N=TEN.n
   }catch(e){}}
 function tensionStop(){if(!TEN.on)return;TEN.on=false;const N=TEN.n;TEN.n=null;if(!N||!ac)return;try{const t=ac.currentTime;
   N.mg.gain.cancelScheduledValues(t);N.mg.gain.setValueAtTime(N.mg.gain.value,t);N.mg.gain.linearRampToValueAtTime(.0001,t+.35);N.pad.forEach(o=>o.stop(t+.4))}catch(e){}}
-function woodTick(){if(muted||!ac)return;const B=bus();if(!B)return;try{const t=ac.currentTime,o=ac.createOscillator(),bp=ac.createBiquadFilter(),g=ac.createGain();
+function woodTick(){hap(12);if(muted||!ac)return;const B=bus();if(!B)return;try{const t=ac.currentTime,o=ac.createOscillator(),bp=ac.createBiquadFilter(),g=ac.createGain();
   o.type='sine';o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(900,t+.03);bp.type='bandpass';bp.frequency.value=1200;bp.Q.value=3;
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.003);g.gain.setTargetAtTime(.0001,t+.005,.02);o.connect(bp).connect(g).connect(B.dry);o.start(t);o.stop(t+.15)}catch(e){}}
 function soundtrack(){if(muted||!ac||!onEnd){tensionStop();return}
   if(total<10){tensionStop();heart(1);return}                     /* 7-second lock-in: heartbeat only */
   const p=Math.min(1,Math.max(0,1-tLeft/total));if(!TEN.on)tensionStart();heart(p);tensionTick(p)}
-const buzz=()=>{beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
-const ding=()=>{beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
+const buzz=()=>{hap(220);beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
+const ding=()=>{hap('30,60,30');beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
+/* studio audience and theme music (ElevenLabs recordings in voice/sfx_*.ogg); they follow the Presenters setting */
+let THEME=null;
+function sfx(n,v=.8){if(muted||S.pres!=='on'||!HAVE.has('sfx_'+n))return null;try{const a=new Audio('voice/sfx_'+n+'.ogg');a.volume=v;a.play().catch(()=>{});return a}catch(e){return null}}
+function fadeTo(a,v,ms){if(!a)return;const v0=a.volume,t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{a.volume=Math.max(0,Math.min(1,v0+(v-v0)*k))}catch(e){}if(k<1)requestAnimationFrame(f);else if(v===0)try{a.pause()}catch(e){}};f()}
+function stopTheme(){if(THEME){fadeTo(THEME,0,500);THEME=null}}
+/* opening titles: the theme plays, then dips under the presenters */
+function titles(lines){stopTheme();THEME=sfx('theme_open',.85);const g=sayGen;
+  if(!THEME){say(lines);return}const a=THEME;setTimeout(()=>{if(THEME!==a)return;fadeTo(a,.22,600);if(sayGen===g)say(lines)},2400)}
 $('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
 
 /* ---------- clock ---------- */
@@ -370,17 +423,19 @@ const S={mode:'quick',opp:'medium',time:30,pres:'on',skin:'sea',tok:0,n1:'Player
 let keyFn=null;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey)return;if(keyFn)keyFn(e)});
 const solo=()=>S.opp!=='friend';
-function renderScores(show=true){scoresEl.innerHTML=show?S.names.map((n,i)=>`<div class="chip"><span>${esc(n)}</span><b>${S.score[i]}</b></div>`).join(''):''}
-const label=t=>(S.seq?`Round ${S.round+1} of ${S.seq.length}`:`Practice round ${S.round+1}`)+' · '+t;
+const np=()=>S.daily?1:2;   /* players shown: the daily challenge is just you */
+function renderScores(show=true){scoresEl.innerHTML=show?S.names.slice(0,np()).map((n,i)=>`<div class="chip"><span>${esc(n)}</span><b>${S.score[i]}</b></div>`).join(''):''}
+const label=t=>(S.daily?'Daily · ':'')+(S.seq?`Round ${S.round+1} of ${S.seq.length}`:`Practice round ${S.round+1}`)+' · '+t;
 function award(type,pts){S.score[0]+=pts[0];S.score[1]+=pts[1];S.log.push({type,pts});renderScores()}
 function footer(){const lastR=S.seq&&S.round+1>=S.seq.length;return `<div class="row push"><button class="big" id="next">${lastR?'Final scores':'Next round'}</button>${S.seq?'':'<button class="ghost" id="menu">Back to menu</button>'}</div>`}
 function bindFooter(){$('#next').onclick=()=>{if(S.online)return onlineNext(S.round);S.round++;nextRound()};const m=$('#menu');if(m)m.onclick=setup;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();$('#next').click()}}}
 
 let quitArm=null;
-$('#quit').onclick=()=>{const q=$('#quit');if(q.dataset.armed){clearTimeout(quitArm);delete q.dataset.armed;if(S.online&&ON.game){NET.rpc('leave_game',{p_game:ON.game.id}).catch(()=>{})}setup();return}q.dataset.armed=1;q.textContent='Sure?';quitArm=setTimeout(()=>{delete q.dataset.armed;q.textContent='Menu'},3000)};
+$('#quit').onclick=()=>{const q=$('#quit');if(q.dataset.armed){clearTimeout(quitArm);delete q.dataset.armed;if(S.online&&ON.game){NET.rpc('leave_game',{p_game:ON.game.id}).catch(()=>{})}if(S.daily){ST.dailyScore=S.score[0];saveST()}setup();return}q.dataset.armed=1;q.textContent='Sure?';quitArm=setTimeout(()=>{delete q.dataset.armed;q.textContent='Menu'},3000)};
 
 /* ---------- setup ---------- */
-function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.opp=ON.prevOpp&&ON.prevOpp!=='online'?ON.prevOpp:'medium'}S.tok++;hush();caption(null);stopClock();clearInterval(spin);keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');
+function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.opp=ON.prevOpp&&ON.prevOpp!=='online'?ON.prevOpp:'medium'}
+  if(S.daily){S.daily=false;S.preset=null;Object.assign(S,S.prev||{});if(S.opp==='daily')S.opp='medium'}stopTheme();clearInterval(ON.homePoll);S.tok++;hush();caption(null);stopClock();clearInterval(spin);keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');
   const q=$('#quit');q.hidden=true;delete q.dataset.armed;q.textContent='Menu';
   const b=store.get();
   const seg=(k,opts)=>opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('');
@@ -390,9 +445,9 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
   <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['glass','Aurora Glass'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
-  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex's voice</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
+  <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="daily" ${DICT?'':'disabled'}>Daily${ST.dailyDone===dayKey()?' ✓':''}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="stats">Stats</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex's voice</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${ST.streak?`Winning streak ${ST.streak}. `:''}${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
   stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
-  $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};$('#getvoices').onclick=()=>{window.__voicesAsked=true;try{AndroidRex.installVoices()}catch(e){}};
+  $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};$('#daily').onclick=()=>{audio();daily()};$('#stats').onclick=statsScreen;$('#getvoices').onclick=()=>{window.__voicesAsked=true;try{AndroidRex.installVoices()}catch(e){}};
 }
 function start(){audio();
   if(!solo()){S.n1=$('#n1').value.trim()||'Player 1';S.n2=$('#n2').value.trim()||'Player 2';if(S.n1===S.n2)S.n2+=' (2)'}
@@ -403,9 +458,12 @@ function start(){audio();
   S.tok++;$('#quit').hidden=false;document.body.classList.add('playing');renderScores();
   if(!S.seq){say(['practice_'+S.mode.toLowerCase()]);return nextRound()}
   tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Tonight's game</p><h2>${esc(S.names[0])} v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
-  const go=()=>{hush();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
-  say(['welcome','nina_hello','opp_'+S.opp])}
-function nextRound(){keyFn=null;if(S.seq&&S.round>=S.seq.length)return finale();const t=S.seq?S.seq[S.round]:S.mode;({L:lettersRound,N:numbersRound,C:conundrumRound})[t]()}
+  const go=()=>{hush();stopTheme();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  titles(['welcome','nina_hello','opp_'+S.opp])}
+function nextRound(){keyFn=null;stopTheme();if(S.seq&&S.round>=S.seq.length)return finale();const t=S.seq?S.seq[S.round]:S.mode;
+  if(S.preset){const P=S.preset[S.round];if(t==='L'){tiles([...P.letters]);const tk=S.tok;return setTimeout(()=>{if(tk===S.tok)lettersGo(P.letters)},700)}
+    if(t==='N'){numsBoard('',[]);setClock(S.time);return deal(P.nums.filter(n=>n>=25).length,P)}return conundrumRound(P)}
+  ({L:lettersRound,N:numbersRound,C:conundrumRound})[t]()}
 
 function handover(i,cb){keyFn=null;stage.innerHTML=`<h2>Pass to ${esc(S.names[i])}</h2><p class="note">No peeking, ${esc(S.names[1-i])}.</p><div class="row push"><button class="big" id="ok">I'm ${esc(S.names[i])}, ready</button></div>`;$('#ok').onclick=cb}
 
@@ -446,7 +504,7 @@ async function lettersGo(L){keyFn=null;const tk=S.tok;stage.innerHTML=`<p class=
     stage.querySelectorAll('form.entry').forEach(f=>f.onsubmit=e=>{e.preventDefault();lock(+f.dataset.i)});
     startClock(()=>{if(!done)grace(()=>{for(const i of [0,1])if(ans[i]==null)ans[i]=$('#w'+i).value;finish()},$('#hint'))});
   }}
-function cpuWord(valid){if(!valid.length)return'';const max=valid[0].length;const drop={easy:[2,3,3,4],medium:[0,1,1,2],hard:[0,0,0,1]}[S.opp];
+function cpuWord(valid){if(!valid.length||S.daily)return'';const max=valid[0].length;const drop={easy:[2,3,3,4],medium:[0,1,1,2],hard:[0,0,0,1]}[S.opp];
   let n=Math.max(2,max-drop[rand(4)]),pool=valid.filter(w=>w.length===n);while(!pool.length&&n>2){n--;pool=valid.filter(w=>w.length===n)}return pool.length?pool[rand(pool.length)]:''}
 function lettersResult(L,ans,valid){const c=cnt(L);
   const res=ans.map(raw=>{const w=String(raw||'').toLowerCase().replace(/[^a-z]/g,'');
@@ -456,15 +514,24 @@ function lettersResult(L,ans,valid){const c=cnt(L);
   const pts=res.map(r=>r.ok&&r.w.length===top?(top===9?18:top):0);award('Letters',pts);
   if(solo()&&res[0].ok){const b=store.get();if(!b.word||res[0].w.length>b.word.length){b.word=res[0].w;store.set(b)}}
   if(pts[0]&&res[0].w.length===max)ding();
+  if(solo()&&res[0].ok&&res[0].w.length===9)bump('nines');
+  if(res.some((r,i)=>i<np()&&r.ok&&r.w.length===9))sfx('cheer',.7);else if(solo()&&res[0].ok&&res[0].w.length>=7)sfx('applause',.6);else if(solo()&&res[0].w&&!res[0].ok)sfx('groan',.6);
   {const L=[],r0=res[0];
    if(solo()){const n=r0.ok?r0.w.length:0;L.push(!r0.w?'l_none':!r0.ok?'l_invalid':n===9?'l_nine':n>=7?'l_good':n>=5?'l_mid':'l_short');if(n&&n===max&&n<9)L.push('l_best');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_win':pts[1]?'r_lose':'r_nobody')}
    else{if(top===9)L.push('l_nine');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_p1':pts[1]?'r_p2':'r_nobody')}
    say(L)}
   const longest=valid.filter(w=>w.length===max).slice(0,6);const next=valid.filter(w=>w.length===max-1).slice(0,5);
   stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>${pts[0]&&pts[1]?'Honours even':pts[0]?`${esc(S.names[0])} take${solo()?'':'s'} it`:pts[1]?`${esc(S.names[1])} takes it`:'Nobody scores'}</h2>
-  <div class="res">${res.map((r,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${r.w?`<strong>${esc(r.w.toUpperCase())}</strong> · `:''}<span class="${r.ok?'ok':'no'}">${r.why}${r.ok&&r.w.length===max?', the best possible':''}</span></span></div>`).join('')}</div>
-  <div class="best"><p>Best possible, ${max} letters:</p><div class="words">${longest.map(w=>`<span>${esc(w)}</span>`).join('')}</div>${next.length?`<div class="more"><p class="note">${max-1} letters:</p><div class="words">${next.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`:''}</div>
-  ${footer()}`;bindFooter()}
+  <div class="res">${res.slice(0,np()).map((r,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${r.w?`<strong>${esc(r.w.toUpperCase())}</strong> · `:''}<span class="${r.ok?'ok':'no'}">${r.why}${r.ok&&r.w.length===max?', the best possible':''}</span></span></div>`).join('')}</div>
+  <div class="best"><p>Best possible, ${max} letters. Tap a word for its meaning:</p><div class="words">${longest.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>${next.length?`<div class="more"><p class="note">${max-1} letters:</p><div class="words">${next.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`:''}<p class="def" id="def"></p></div>
+  ${footer()}`;bindFooter();bindDefs(res[0].ok?res[0].w:longest[0])}
+/* ---------- word meanings (Free Dictionary API, when online) ---------- */
+const DEFS={};
+async function define(w){if(DEFS[w]!==undefined)return DEFS[w];try{const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
+  if(r.status===404)return DEFS[w]=null;if(!r.ok)return undefined;const j=await r.json();const m=j[0].meanings[0];return DEFS[w]={pos:m.partOfSpeech,def:m.definitions[0].definition}}catch(e){return undefined}}
+function showDef(w){const el=$('#def');if(!el||!w)return;el.innerHTML=`<b>${esc(w)}</b> …`;define(w).then(d=>{const e2=$('#def');if(!e2||!e2.innerHTML.startsWith(`<b>${esc(w)}</b>`))return;
+  e2.innerHTML=d?`<b>${esc(w)}</b> <i>${esc(d.pos)}</i>: ${esc(d.def)}`:d===null?`<b>${esc(w)}</b>: no definition found.`:`<b>${esc(w)}</b>: meanings need an internet connection.`})}
+function bindDefs(first){stage.querySelectorAll('.words button[data-w]').forEach(b=>b.onclick=()=>showDef(b.dataset.w));if(first)showDef(first)}
 
 /* ---------- numbers ---------- */
 function solve(nums){const n=nums.length,F=1<<n,V=new Array(F),pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
@@ -478,6 +545,11 @@ function solve(nums){const n=nums.length,F=1<<n,V=new Array(F),pc=m=>{let c=0;wh
         if(b>1&&a%b===0)add(a/b,`(${ea} ÷ ${eb})`);if(a>1&&b%a===0&&a!==b)add(b/a,`(${eb} ÷ ${ea})`)}}
     V[m]=M}
   const all=new Map();for(const m of masks)for(const[v,e]of V[m])if(!all.has(v))all.set(v,e.replace(/^\((.*)\)$/,'$1'));return all}
+/* a solution such as "(75 × 4) + 2" as Nina's working: ["75 × 4 = 300", "300 + 2 = 302"] */
+function stepsOf(e){const t=String(e).match(/\d+|[+−×÷()]/g)||[];let i=0;const out=[];
+  const term=()=>{const x=t[i++];if(x==='('){const v=expr();i++;return v}return +x};
+  const expr=()=>{let a=term();while(i<t.length&&t[i]!==')'){const op=t[i++],b=term(),v=op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b;out.push(`${a} ${op} ${b} = ${v}`);a=v}return a};
+  try{expr()}catch(x){return[]}return out}
 const nearest=(all,aim)=>{let best=null;for(const[v,e]of all){const d=Math.abs(v-aim);if(!best||d<best.d)best={v,e,d}}return best};
 const numPts=d=>d===0?10:d<=5?7:d<=10?5:0;
 
@@ -487,11 +559,11 @@ function numbersRound(){say(S.seq?['handoff_n','nina_takes']:S.round?['nina_take
   <p class="note">Big ones are 25, 50, 75 and 100. The rest are 1 to 10.</p>`;
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>deal(+b.dataset.n));
   keyFn=e=>{if(/^[0-4]$/.test(e.key))deal(+e.key)}}
-function deal(nBig){keyFn=null;const big=shuffle([25,50,75,100]).slice(0,nBig),small=shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nBig);
-  const nums=big.concat(small),target=101+rand(899);
+function deal(nBig,P){keyFn=null;const big=shuffle([25,50,75,100]).slice(0,nBig),small=shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nBig);
+  const nums=P?P.nums:big.concat(small),target=P?P.target:101+rand(899);
   stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>Here comes the target…</h2>`;
   const tk=S.tok;clearInterval(spin);spin=setInterval(()=>{numsBoard(101+rand(899),nums);beep(400+rand(400),.03,.04)},70);
-  (async()=>{await Promise.all([say(['big_'+nBig,'target_intro']),sleep(1100)]);clearInterval(spin);if(tk!==S.tok)return;numsBoard(target,nums);
+  (async()=>{await Promise.all([say(P?['handoff_n','big_'+nBig,'target_intro']:['big_'+nBig,'target_intro']),sleep(1100)]);clearInterval(spin);if(tk!==S.tok)return;numsBoard(target,nums);
     stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>The target is ${target}</h2>`;await say(['t_'+target,'n_clock_'+S.time]);if(tk!==S.tok)return;numbersGo(nums,target)})()}
 function builder(ctrl,nums,target,btn,onBtn){let tl=nums.map((v,i)=>({v,e:String(v),id:i})),nid=nums.length,hist=[],steps=[],sel=null,op=null,best=null,err='',dead=false;
   const note=t=>{const d=Math.abs(t.v-target);if(!best||d<best.d)best={v:t.v,e:t.e,d}};
@@ -527,10 +599,11 @@ function numbersGo(nums,target){const all=solve(nums),opt=nearest(all,target);
       const B=builder($('#bld'),nums,target,'Declare',()=>cb(B.get()))};
     startClock(()=>build(0,a=>handover(1,()=>build(1,b=>numbersResult(nums,target,[a,b],opt)))));
   }}
-function cpuNums(all,opt,target){const p={easy:.3,medium:.65,hard:1}[S.opp];if(Math.random()<p)return opt;
+function cpuNums(all,opt,target){if(S.daily)return null;const p={easy:.3,medium:.65,hard:1}[S.opp];if(Math.random()<p)return opt;
   const off=opt.d+(S.opp==='easy'?3+rand(10):1+rand(6));const r=nearest(all,target+(Math.random()<.5?-off:off));return r?{v:r.v,e:r.e,d:Math.abs(r.v-target)}:null}
 function numbersResult(nums,target,ans,opt){const ds=ans.map(a=>a?a.d:Infinity),bestD=Math.min(...ds);
   const pts=ds.map(d=>d===bestD?numPts(d):0);award('Numbers',pts);if(pts[0]===10)ding();
+  if(solo()&&ans[0]&&ans[0].d===0){bump('exacts');sfx('applause',.6)}else if(solo()&&!pts[0])sfx('groan',.5);
   {const L=[],a0=ans[0],nxt=S.seq?S.seq[S.round+1]:'N';
    if(solo())L.push(!a0?'n_none':a0.d===0?'n_exact':a0.d<=5?'n_close5':a0.d<=10?'n_close10':'n_far');
    if(opt.d>0)L.push('n_solve_no');else if(!(a0&&a0.d===0))L.push('n_solve_yes');
@@ -538,25 +611,26 @@ function numbersResult(nums,target,ans,opt){const ds=ans.map(a=>a?a.d:Infinity),
    if(!solo())L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_p1':pts[1]?'r_p2':'r_nobody');
    say(L)}
   stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${pts[0]&&pts[1]?'Honours even':pts[0]?`${esc(S.names[0])} take${solo()?'':'s'} it`:pts[1]?`${esc(S.names[1])} takes it`:'Nobody close enough'}</h2>
-  <div class="res">${ans.map((a,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${a?`<strong>${a.v}</strong> · <span class="${a.d<=10?'ok':'no'}">${a.d===0?'bang on':a.d+' away'}</span> · ${esc(a.e)}`:'<span class="no">No answer</span>'}</span></div>`).join('')}</div>
-  <div class="best"><p>${opt.d===0?`It could be done: ${esc(opt.e)} = ${target}`:`${target} can't be reached. Closest is ${opt.v}: ${esc(opt.e)}`}</p></div>
+  <div class="res">${ans.slice(0,np()).map((a,i)=>`<div class="r"><span class="who">${esc(S.names[i])}</span><span class="pts">+${pts[i]}</span><span class="what">${a?`<strong>${a.v}</strong> · <span class="${a.d<=10?'ok':'no'}">${a.d===0?'bang on':a.d+' away'}</span> · ${esc(a.e)}`:'<span class="no">No answer</span>'}</span></div>`).join('')}</div>
+  <div class="best"><p>${opt.d===0?`Nina's way to ${target}:`:`${target} can't be reached exactly. Nina's closest is ${opt.v}:`}</p><p class="steps" style="-webkit-line-clamp:3;color:var(--ink)">${esc(stepsOf(opt.e).join('  ·  ')||opt.e)}</p></div>
   <p class="note">Exact scores 10, within 5 scores 7, within 10 scores 5. Closest player only.</p>${footer()}`;bindFooter()}
 
 /* ---------- conundrum ---------- */
-async function conundrumRound(){const tk=S.tok;tiles(Array(9).fill(''));setClock(S.time);stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Fingers on buzzers…</h2>`;await say(S.seq?['conundrum']:S.round?[]:[]);if(tk!==S.tok)return;const word=CON[rand(CON.length)];let sc;do sc=shuffle([...word]).join('');while(sc===word||DICT.has(sc));
+async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setClock(S.time);stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Fingers on buzzers…</h2>`;await say(S.seq?['conundrum']:S.round?[]:[]);if(tk!==S.tok)return;const word=P?P.word:CON[rand(CON.length)];let sc=P&&P.sc;if(!sc)do sc=shuffle([...word]).join('');while(sc===word||DICT.has(sc));
   const c=cnt(word);tiles([...sc]);setClock(S.time);let over=false,out=[false,false];
   const correct=g=>{g=String(g||'').toLowerCase().replace(/[^a-z]/g,'');return g.length===9&&fits(g,c)&&(g===word||DICT.has(g))};
   const reveal=(winner,how)=>{if(over)return;over=true;stopClock();keyFn=null;tiles([...word],'all','reveal');const pts=[0,0];if(winner!=null){pts[winner]=10;ding()}award('Conundrum',pts);say(winner==null?['c_nobody']:solo()?[winner===0?'c_right':'c_cpu']:['c_right',winner?'r_p2':'r_p1']);
+    if(winner===0&&solo()){bump('cons');if(total-tLeft<5)bump('fastCon')}sfx(winner==null?'groan':winner===0||!solo()?'applause':'ooh',.6);
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${winner==null?'Nobody got it':`${esc(S.names[winner])} ${winner===0&&solo()?'get':'gets'} it`}</h2>
-    <div class="res">${S.names.map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
-    <div class="best"><p>The word was</p><div class="words"><span>${esc(word)}</span></div></div>${footer()}`;bindFooter()};
-  if(solo()){const cpuAt={easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*S.time/30;const how=['',''];
+    <div class="res">${S.names.slice(0,np()).map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
+    <div class="best"><p>The word was</p><div class="words"><button type="button" data-w="${esc(word)}">${esc(word)}</button></div><p class="def" id="def"></p></div>${footer()}`;bindFooter();bindDefs(word)};
+  if(solo()){const cpuAt=S.daily?Infinity:{easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*S.time/30;const how=['',''];
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2>
     <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Nine-letter word" aria-label="Your answer"><button class="big">Buzz</button></form>
-    <p class="err" id="hint"></p><p class="note">${esc(S.names[1])} is thinking too. One wrong answer and you're out.</p>`;
+    <p class="err" id="hint"></p><p class="note">${S.daily?"One guess only, so make it count.":esc(S.names[1])+" is thinking too. One wrong answer and you're out."}</p>`;
     const w=$('#w');w.focus();
     $('#f').onsubmit=e=>{e.preventDefault();if(out[0]||over)return;if(correct(w.value)){how[0]=`Buzzed at ${Math.floor(total-tLeft)}s with ${w.value.toUpperCase()}`;reveal(0,how)}
-      else{out[0]=true;say(['c_wrong']);how[0]=`Wrong guess: ${w.value.toUpperCase()||'(blank)'}`;w.disabled=true;beep(150,.4,.1,'sawtooth');$('#hint').textContent=`Wrong. The clock keeps running for ${S.names[1]}.`}};
+      else{out[0]=true;say(['c_wrong']);sfx('groan',.5);how[0]=`Wrong guess: ${w.value.toUpperCase()||'(blank)'}`;w.disabled=true;beep(150,.4,.1,'sawtooth');if(S.daily){how[1]='';return reveal(null,how)}$('#hint').textContent=`Wrong. The clock keeps running for ${S.names[1]}.`}};
     startClock(()=>{how[0]=how[0]||'No answer';how[1]='No answer';reveal(null,how)},el=>{if(!over&&el>=cpuAt){how[1]=`Buzzed at ${Math.floor(el)}s`;how[0]=how[0]||'Beaten to the buzzer';reveal(1,how)}});
   }else{const how=['',''];
     const panel=()=>{stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Buzz when you've got it</h2>
@@ -573,17 +647,73 @@ async function conundrumRound(){const tk=S.tok;tiles(Array(9).fill(''));setClock
 
 /* ---------- finale ---------- */
 function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#quit').hidden=true;
+  if(S.daily)return dailyFinale();
   const[a,b]=S.score;const win=a===b?null:a>b?0:1;
+  /* winning streak and champion (games against the computer) */
+  let champ=false,streakNote='';
+  if(solo()&&!S.online&&CPU[S.opp]){ST.games++;if(win===0){ST.wins++;ST.streak++;ST.bestStreak=Math.max(ST.bestStreak,ST.streak);if(ST.streak%8===0){ST.champs++;champ=true}if(S.opp==='hard')ST.beatPip++;if(S.mode==='full'&&a>=100)ST.century++}
+    else if(win===1)ST.streak=0;saveST();checkAch();
+    streakNote=champ?`Eight wins in a row. You're a champion!`:win===0&&ST.streak>1?`Winning streak: ${ST.streak}. ${8-ST.streak%8} more for champion.`:win===1&&ST.bestStreak?`Streak over. Your best is ${ST.bestStreak}.`:''}
+  if(S.online){ST.online++;if(win===0)ST.onlineWins++;saveST();checkAch()}
   if(solo()&&!S.online){const st=store.get();if(!st.game||a>st.game){st.game=a;store.set(st)}}
   if(S.online&&ON.game){stopOnline();NET.rpc('finish',{p_game:ON.game.id,p_winner:win==null?null:win===0?ON.me:ON.oppId}).catch(()=>{})}
   const sum=t=>S.log.filter(r=>r.type===t).reduce((s,r)=>[s[0]+r.pts[0],s[1]+r.pts[1]],[0,0]);
-  stage.innerHTML=`<h2>${win==null?`A draw at ${a} each`:solo()?(win===0?`You win, ${a} to ${b}`:`${esc(S.names[1])} wins, ${b} to ${a}`):`${esc(S.names[win])} wins, ${Math.max(a,b)} to ${Math.min(a,b)}`}</h2>
+  stage.innerHTML=`<h2>${champ?'Champion! ':''}${win==null?`A draw at ${a} each`:solo()?(win===0?`You win, ${a} to ${b}`:`${esc(S.names[1])} wins, ${b} to ${a}`):`${esc(S.names[win])} wins, ${Math.max(a,b)} to ${Math.min(a,b)}`}</h2>${streakNote?`<p class="note keep">${esc(streakNote)}</p>`:''}${S.online?'<div id="rm" class="banner" hidden></div><p class="note keep" id="rate"></p>':''}
   <div class="final"><span></span><span class="h">${esc(S.names[0])}</span><span class="h">${esc(S.names[1])}</span>
   ${['Letters','Numbers','Conundrum'].map(t=>{const x=sum(t);return `<span>${t}</span><b>${x[0]}</b><b>${x[1]}</b>`}).join('')}
   <span class="t">Total</span><b class="t">${a}</b><b class="t">${b}</b></div>
-  <div class="row push"><button class="big" id="again">${S.online?'Play online again':'Play again'}</button><button class="ghost" id="menu">Change settings</button></div>`;
-  say([solo()?(win==null?'f_draw':win===0?'f_win':'f_lose'):(win==null?'f_draw':'f_friend'),'goodbye','nina_bye']);
-  if(win===0)ding();$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup}
+  <div class="row push">${S.online?'<button class="big" id="rmb">Rematch</button><button class="ghost" id="addf" hidden>Add friend</button>':''}<button class="${S.online?'ghost':'big'}" id="again">${S.online?'Online menu':'Play again'}</button><button class="ghost" id="menu">${S.online?'Menu':'Change settings'}</button></div>`;
+  say([solo()?(win==null?'f_draw':win===0?(champ?'f_champ':'f_win'):'f_lose'):(win==null?'f_draw':'f_friend'),...(win===0&&!champ&&ST.streak>1&&!S.online&&solo()?['f_streak']:[]),'goodbye','nina_bye']);
+  sfx(champ?'cheer':win===0||!solo()?'applause':'clap',.7);setTimeout(()=>{if(!document.body.classList.contains('playing'))sfx('theme_close',.5)},1800);
+  if(win===0)ding();$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup;
+  if(S.online)onlineAfter()}
+
+/* ---------- daily challenge: the same puzzles for everyone each day ---------- */
+function dailyRounds(day){RNG=seeded('ln-daily-'+day);try{return makeRounds()}finally{RNG=Math.random}}
+function daily(){if(!DICT)return;const day=dayKey();if(ST.dailyDone===day)return dailyBoard(day,'played');
+  S.prev={opp:S.opp,time:S.time,mode:S.mode};S.daily=true;S.opp='daily';S.time=30;S.names=['You',''];S.score=[0,0];S.log=[];S.round=0;
+  S.preset=dailyRounds(day);S.seq=S.preset.map(r=>r.t);S.tok++;
+  ST.dailyDone=day;ST.dailyScore=0;ST.daily++;saveST();checkAch();   /* one go per day: leaving early keeps the score so far */
+  $('#quit').hidden=false;document.body.classList.add('playing');renderScores();tiles([...'dailydose']);
+  stage.innerHTML=`<p class="kicker">Daily challenge · ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h2>Same puzzles for everyone today</h2>
+  <p class="note">${S.seq.length} rounds, 30 second clock, one go only. You score for your own answers, then see how you rank.</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
+  const go=()=>{hush();stopTheme();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  titles(['daily_welcome'])}
+async function postDaily(){const P=ST.dailyPending;if(!P||!NET.available()||!ON.me)return false;
+  try{await NET.dailyScore(P.day,P.score,P.detail);ST.dailyPending=null;saveST();return true}catch(e){if(/duplicate|23505/.test(String(e&&(e.code||e.message))))  {ST.dailyPending=null;saveST();return true}return false}}
+function dailyFinale(){const a=S.score[0],day=dayKey();ST.dailyScore=a;ST.dailyBest=Math.max(ST.dailyBest,a);
+  ST.dailyPending={day,score:a,detail:S.log.map(r=>r.pts[0])};saveST();
+  const sum=t=>S.log.filter(r=>r.type===t).reduce((s,r)=>s+r.pts[0],0);
+  stage.innerHTML=`<p class="kicker">Daily challenge</p><h2>You scored ${a} today</h2>
+  <div class="final" style="grid-template-columns:auto 1fr">${['Letters','Numbers','Conundrum'].map(t=>`<span>${t}</span><b>${sum(t)}</b>`).join('')}<span class="t">Total</span><b class="t">${a}</b></div>
+  <p class="note keep" id="dmsg">${ST.dailyBest===a&&ST.daily>1?'Your best daily score yet! ':''}Checking the leaderboard…</p>
+  <div class="row push"><button class="big" id="brd">Leaderboard</button><button class="ghost" id="menu">Menu</button></div>`;
+  $('#brd').onclick=()=>dailyBoard(day);$('#menu').onclick=setup;say(['daily_end','goodbye']);sfx('applause',.6);
+  postDaily().then(ok=>{const m=$('#dmsg');if(!m)return;m.textContent=ok?'Your score is on the leaderboard.':NET.available()?(ON.me?"Couldn't reach the leaderboard. Your score will be sent next time you go online.":'Sign in under Play online to put your score on the leaderboard.'):'The leaderboard is in the Android app.'})}
+async function dailyBoard(day,why){const tk=++S.tok;hush();stopClock();keyFn=null;renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
+  if(S.daily){S.daily=false;S.preset=null;Object.assign(S,S.prev||{});if(S.opp==='daily')S.opp='medium'}tiles([...'top','',...'ten','','']);
+  stage.innerHTML=`<p class="kicker">Daily challenge · leaderboard</p><h2>${why==='played'?`You scored ${ST.dailyScore} today`:"Today's top scores"}</h2>
+  <div class="lst" id="bl"><p class="note">Loading…</p></div><p class="note keep">${why==='played'?'New puzzles tomorrow. ':''}Everyone plays the same puzzles each day.</p><div class="row push"><button class="ghost" id="menu">Menu</button></div>`;
+  $('#menu').onclick=setup;const bl=$('#bl');
+  if(!NET.available()){bl.innerHTML='<p class="note">The leaderboard is in the Android app.</p>';return}
+  if(!ON.me){bl.innerHTML='<p class="note">Sign in under Play online to see the leaderboard and add your score.</p>';return}
+  await postDaily();
+  try{const rows=await NET.rpc('daily_board',{p_day:day});if(tk!==S.tok)return;
+    bl.innerHTML=rows.length?rows.map(r=>`<div class="li${r.id===ON.me?' me':''}"><span class="m">#${r.pos}</span><span class="n">${esc(r.name)}</span><span class="s">${r.score}</span></div>`).join('')+`<p class="note">${rows[0].players} player${rows[0].players==1?'':'s'} today</p>`:'<p class="note">Nobody has posted a score yet today.</p>'}
+  catch(e){if(tk===S.tok)bl.innerHTML=`<p class="err">${esc(errText(e))}</p>`}}
+
+/* ---------- stats and achievements ---------- */
+function statsScreen(){S.tok++;hush();keyFn=null;tiles([...'yourstats']);const b=store.get();
+  const tile=(n,t)=>`<div><b>${n}</b>${t}</div>`;
+  const draw=()=>{stage.innerHTML=`<p class="kicker">Your stats</p>
+  <div class="stats">${tile(`${ST.wins}/${ST.games}`,'games won')+tile(ST.streak,`win streak (best ${ST.bestStreak})`)+tile(ST.champs,'champion titles')+tile(b.game||0,'best game')
+    +tile(ST.nines,'nine-letter words')+tile(ST.exacts,'exact numbers')+tile(ST.cons,'conundrums solved')+tile(b.word?esc(b.word.toUpperCase()).slice(0,9):'–','longest word')
+    +tile(ST.daily,`daily challenges (best ${ST.dailyBest})`)+tile(`${ST.onlineWins}/${ST.online}`,'online wins')}</div>
+  <span class="lab" style="margin:0">Achievements · ${Object.keys(ST.ach).length} of ${ACH.length}</span>
+  <div class="ach">${ACH.map(([id,t,d])=>`<button type="button" class="${ST.ach[id]?'got':''}" data-d="${esc(d)}">${ST.ach[id]?'✓ ':''}${esc(t)}</button>`).join('')}</div>
+  <div class="row push"><button class="ghost" id="back">Back</button><button class="ghost" id="hap" aria-pressed="${ST.haptics}">Vibration: ${ST.haptics?'on':'off'}</button></div>`;
+  stage.querySelectorAll('.ach button').forEach(x=>x.onclick=()=>toast(x.textContent.replace('✓ ','')+': '+x.dataset.d));
+  $('#back').onclick=setup;$('#hap').onclick=()=>{ST.haptics=!ST.haptics;saveST();hap(40);draw()}};draw()}
 
 /* ---------- online play (Android app; Supabase) ---------- */
 const SUPA_URL='https://rowwyhltcoaiwyyanxjm.supabase.co',SUPA_KEY='sb_publishable_fJM4V9FP95Ee_fQRICwZtg_FHt6XDBR';
@@ -601,7 +731,10 @@ const NET=window.NET_OVERRIDE||{
     const{data,error}=await supa().auth.signInWithIdToken({provider:'google',token,nonce:raw});if(error)throw error;return data.user.id},
   async signOut(){await supa().auth.signOut()},
   async rpc(fn,args){const{data,error}=await supa().rpc(fn,args||{});if(error)throw new Error(error.message);return data},
-  async profiles(ids){const{data,error}=await supa().from('profiles').select('id,name,played,won').in('id',ids);if(error)throw error;return data},
+  async profiles(ids){const{data,error}=await supa().from('profiles').select('id,name,played,won,rating').in('id',ids);if(error)throw error;return data},
+  async addFriend(me,id){const{error}=await supa().from('friends').insert({owner:me,friend:id});if(error&&error.code!=='23505')throw error},
+  async removeFriend(me,id){const{error}=await supa().from('friends').delete().eq('owner',me).eq('friend',id);if(error)throw error},
+  async dailyScore(day,score,detail){const{error}=await supa().from('daily_scores').insert({day,player:ON.me,score,detail});if(error){const e=new Error(error.message);e.code=error.code;throw e}},
   async rename(id,name){const{error}=await supa().from('profiles').update({name}).eq('id',id);if(error)throw error},
   async game(id){const{data,error}=await supa().from('games').select('id,code,status,host,guest,clock,rounds,round,round_start,left_by').eq('id',id).single();if(error)throw error;return data},
   async answers(id,round){const{data,error}=await supa().from('answers').select('player,answer,created_at').eq('game_id',id).eq('round',round);if(error)throw error;return data},
@@ -610,7 +743,7 @@ const NET=window.NET_OVERRIDE||{
 };
 const sNow=()=>Date.now()+ON.skew;
 const errText=e=>String(e&&e.message||e||'Something went wrong').replace(/^Error:\s*/,'');
-function stopOnline(){clearInterval(ON.poll);ON.poll=null;clearTimeout(ON.auto);ON.busy=false}
+function stopOnline(){clearInterval(ON.poll);ON.poll=null;clearTimeout(ON.auto);clearInterval(ON.homePoll);ON.busy=false}
 
 /* the same rounds for both players: drawn once, stored with the game */
 function makeRounds(){const vow=pile(VW),con=pile(CW),words=shuffle(CON).slice(0,1);
@@ -627,8 +760,10 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
     $('#back').onclick=setup;$('#gsi').onclick=async()=>{audio();const b=$('#gsi');b.disabled=true;b.textContent='Signing in…';
       try{ON.me=await NET.signIn();ON.name='';onlineHome()}catch(e){if(tk===S.tok)onlineHome(errText(e))}};return}
   stage.innerHTML=`<p class="kicker">Play online · ${S.time} second clock</p><h2>Hi${ON.name?', '+esc(ON.name):''}!</h2>
-  <p class="note" id="ostats">${ON.stats?`Played ${ON.stats.played} · Won ${ON.stats.won}`:'Loading your stats…'}</p>
-  <div class="row"><button class="big" id="rnd">Random opponent</button><button class="big" id="inv">Invite a friend</button></div>
+  <p class="note" id="ostats">${ON.stats?statLine(ON.stats):'Loading your stats…'}</p>
+  <div id="chs" style="display:contents"></div>
+  <div class="row"><button class="big" id="rnd">Random opponent</button><button class="big" id="inv">Invite code</button></div>
+  <div class="row"><button class="ghost" id="frs">Friends</button><button class="ghost" id="rks">Rankings</button><button class="ghost" id="dbd">Daily leaderboard</button></div>
   <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
   <p class="err" id="oerr">${esc(msg||'')}</p>
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
@@ -645,11 +780,59 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
     if(has('rex'))return window.__doUpload();
     if(REXINFO.state==='recording'&&!PACK){$('#oerr').className='note';$('#oerr').textContent='Rex is still being recorded. It will upload automatically when finished.';window.__uploadAfter=true;return}
     pk.disabled=true;window.__uploadAfter=true;$('#oerr').className='note';$('#oerr').textContent="Recording Rex's voice on this phone first. Leave the app open: it uploads automatically when finished.";prepVoices(true)};
-  $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}ON.me=null;ON.stats=null;onlineHome()};
+  $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome()};
+  $('#frs').onclick=friendsScreen;$('#rks').onclick=rankingsScreen;$('#dbd').onclick=()=>dailyBoard(dayKey());
+  watchChallenges(tk);postDaily();
+  if(window.AndroidApp&&AndroidApp.setNotify&&!ON.notifySet){ON.notifySet=true;NET.rpc('my_notify_key').then(k=>AndroidApp.setNotify(ON.me,k,SUPA_URL,SUPA_KEY)).catch(()=>{ON.notifySet=false})}
   $('#rnd').onclick=()=>{audio();findRandom()};$('#inv').onclick=()=>{audio();makeInvite()};
   $('#jf').onsubmit=async e=>{e.preventDefault();audio();const c=$('#code').value.trim().toUpperCase();if(c.length<6){$('#oerr').textContent='Codes are six characters.';return}
     try{const id=await NET.rpc('join_invite',{p_code:c});startOnline(id)}catch(err){$('#oerr').textContent=errText(err)}};
-  NET.profiles([ON.me]).then(p=>{if(tk!==S.tok||!p[0])return;ON.name=p[0].name;ON.stats=p[0];$('h2').textContent=`Hi, ${p[0].name}!`;$('#ostats').textContent=`Played ${p[0].played} · Won ${p[0].won}`}).catch(()=>{})}
+  NET.profiles([ON.me]).then(p=>{if(tk!==S.tok||!p[0])return;ON.name=p[0].name;ON.stats=p[0];$('h2').textContent=`Hi, ${p[0].name}!`;$('#ostats').textContent=statLine(p[0])}).catch(()=>{})}
+const statLine=p=>`Rating ${p.rating??1000} · Played ${p.played} · Won ${p.won}`;
+/* challenges from friends (and rematches) shown on the online screen, checked every few seconds */
+function watchChallenges(tk){clearInterval(ON.homePoll);const show=async()=>{if(tk!==S.tok)return clearInterval(ON.homePoll);let rows=[];try{rows=await NET.rpc('my_challenges')}catch(e){return}
+  const box=$('#chs');if(!box||tk!==S.tok)return;rows.sort((a,b)=>(b.opp_here-a.opp_here)||(b.incoming-a.incoming));const more=rows.length-1;rows=rows.slice(0,1);
+  box.innerHTML=rows.map(r=>`<div class="banner"><span>${r.incoming?`${esc(r.opp_name)} challenged you${r.opp_here?' and is waiting':''}`:`Your challenge to ${esc(r.opp_name)}${r.opp_here?': they\u2019re here!':''}`}${more>0?` (+${more} more in Friends)`:''}</span><button class="big" data-play="${r.game_id}" data-n="${esc(r.opp_name)}">Play</button><button class="ghost" data-no="${r.game_id}" aria-label="${r.incoming?'Decline':'Cancel'}">✕</button></div>`).join('');
+  box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>lobby(b.dataset.play,b.dataset.n));
+  box.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{NET.rpc('decline_challenge',{p_game:b.dataset.no}).catch(()=>{});b.closest('.banner').remove()})};
+  show();ON.homePoll=setInterval(show,5000)}
+window.__openOnline=()=>{if(!document.body.classList.contains('playing'))onlineHome()};
+async function challengeOpp(id,name,rematch){let g;try{g=await NET.rpc('challenge',{p_opp:id,p_clock:S.time,p_rounds:makeRounds()})}catch(e){return onlineHome(errText(e))}lobby(g,name,rematch)}
+/* both players wait here; the game starts by itself once both are in */
+async function lobby(id,name,rematch){const tk=++S.tok;stopOnline();hush();tiles([...'readyset',' ']);renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
+  stage.innerHTML=`<p class="kicker">${rematch?'Rematch':'Challenge'} · ${S.time} second clock</p><h2>Waiting for ${esc(name)}…</h2><p class="note" id="lw">The game starts as soon as you're both here. ${esc(name)} gets a notification if they have the app.</p><div class="row push"><button class="ghost" id="lx">Leave</button><button class="ghost" id="lc">Cancel challenge</button></div>`;
+  if(rematch)say(['rematch']);
+  $('#lx').onclick=()=>onlineHome('Your challenge stays open for a day.');$('#lc').onclick=()=>{NET.rpc('decline_challenge',{p_game:id}).catch(()=>{});onlineHome()};
+  const t0=Date.now();while(tk===S.tok){let st='';try{st=await NET.rpc('challenge_ping',{p_game:id})}catch(e){}
+    if(tk!==S.tok)return;if(st==='playing')return startOnline(id);if(st==='abandoned'||st==='gone'||st==='done')return onlineHome(`${name} isn't up for it right now.`);
+    const s=Math.round((Date.now()-t0)/1000),w=$('#lw');if(w&&s>20)w.textContent=`Waiting ${s} seconds. ${name} gets a notification if they have the app; the challenge stays open for a day.`;
+    if(s>600)return onlineHome('Your challenge stays open for a day.');await sleep(2000)}}
+async function friendsScreen(){const tk=++S.tok;stopOnline();tiles([...'friends','','']);
+  stage.innerHTML=`<p class="kicker">Play online</p><h2>Friends</h2><div class="lst" id="fl"><p class="note">Loading…</p></div><p class="note keep">Add friends at the end of an online game or from the rankings.</p><div class="row push"><button class="ghost" id="ob">Back</button></div>`;
+  $('#ob').onclick=()=>onlineHome();
+  try{const[rows,chs]=await Promise.all([NET.rpc('my_friends'),NET.rpc('my_challenges').catch(()=>[])]);if(tk!==S.tok)return;const fl=$('#fl');
+    fl.innerHTML=chs.map(r=>`<div class="banner"><span>${r.incoming?`${esc(r.opp_name)} challenged you`:`Your challenge to ${esc(r.opp_name)}`}</span><button class="big" data-play="${r.game_id}" data-n="${esc(r.opp_name)}">Play</button><button class="ghost" data-no="${r.game_id}" aria-label="Decline">✕</button></div>`).join('')+(rows.length?rows.map(r=>`<div class="li"><span class="n">${esc(r.name)}</span><span class="m">${r.rating}</span><button class="big" style="margin-left:auto;min-height:38px" data-c="${r.id}" data-n="${esc(r.name)}">Challenge</button><button class="ghost" data-x="${r.id}" aria-label="Remove ${esc(r.name)}">✕</button></div>`).join(''):'<p class="note">No friends yet.</p>');
+    fl.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>lobby(b.dataset.play,b.dataset.n));
+    fl.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{NET.rpc('decline_challenge',{p_game:b.dataset.no}).catch(()=>{});b.closest('.banner').remove()});
+    fl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>challengeOpp(b.dataset.c,b.dataset.n));
+    fl.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Remove?';return}NET.removeFriend(ON.me,b.dataset.x).catch(()=>{});b.closest('.li').remove()})}
+  catch(e){if(tk===S.tok)$('#fl').innerHTML=`<p class="err">${esc(errText(e))}</p>`}}
+async function rankingsScreen(){const tk=++S.tok;stopOnline();tiles([...'rankings','']);
+  stage.innerHTML=`<p class="kicker">Play online</p><h2>Rankings</h2><div class="lst" id="rl"><p class="note">Loading…</p></div><p class="note keep">Ratings start at 1000 and move after every online game.</p><div class="row push"><button class="ghost" id="ob">Back</button></div>`;
+  $('#ob').onclick=()=>onlineHome();
+  try{const[rows,fr]=await Promise.all([NET.rpc('rankings'),NET.rpc('my_friends').catch(()=>[])]);if(tk!==S.tok)return;const have=new Set(fr.map(f=>f.id)),rl=$('#rl');
+    rl.innerHTML=rows.length?rows.map(r=>`<div class="li${r.id===ON.me?' me':''}"><span class="m">#${r.pos}</span><span class="n">${esc(r.name)}</span><span class="m">${r.won}/${r.played} won</span><span class="s">${r.rating}</span>${r.id!==ON.me&&!have.has(r.id)?`<button class="ghost" data-a="${r.id}">Add</button>`:''}</div>`).join(''):'<p class="note">Nobody has finished an online game yet.</p>';
+    rl.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{NET.addFriend(ON.me,b.dataset.a).then(()=>{b.remove();toast('Added to your friends')}).catch(e=>toast(errText(e)))})}
+  catch(e){if(tk===S.tok)$('#rl').innerHTML=`<p class="err">${esc(errText(e))}</p>`}}
+/* end of an online game: rating change, rematch, add friend */
+function onlineAfter(){const opp=ON.oppId,name=S.names[1],tk=S.tok;if(!opp)return;
+  $('#rmb').onclick=()=>challengeOpp(opp,name,true);
+  NET.rpc('my_friends').then(fr=>{const b=$('#addf');if(!b||tk!==S.tok||fr.some(f=>f.id===opp))return;b.hidden=false;b.onclick=()=>NET.addFriend(ON.me,opp).then(()=>{b.hidden=true;toast(`${name} added to your friends`)}).catch(e=>toast(errText(e)))}).catch(()=>{});
+  setTimeout(()=>NET.profiles([ON.me]).then(p=>{const el=$('#rate');if(!el||!p[0]||tk!==S.tok)return;const d=p[0].rating-(ON.rating0??p[0].rating);el.textContent=`Your rating: ${p[0].rating}${d?` (${d>0?'+':''}${d})`:''}`}).catch(()=>{}),2500);
+  const poll=setInterval(async()=>{if(tk!==S.tok)return clearInterval(poll);let rows=[];try{rows=await NET.rpc('my_challenges')}catch(e){return}
+    const r=rows.find(x=>x.incoming&&x.opp===opp);const box=$('#rm');if(!r||!box)return;clearInterval(poll);box.hidden=false;
+    box.innerHTML=`<span>${esc(name)} wants a rematch!</span><button class="big" id="acc">Accept</button>`;sfx('ooh',.6);$('#acc').onclick=()=>lobby(r.game_id,name,true);
+    const b=$('#rmb');if(b){b.textContent='Accept rematch';b.onclick=()=>lobby(r.game_id,name,true)}},3000)}
 
 async function findRandom(){const tk=S.tok,rounds=makeRounds(),t0=Date.now();
   stage.innerHTML=`<p class="kicker">Random opponent · ${S.time} second clock</p><h2>Looking for an opponent…</h2><p class="note" id="wait">Searching. Anyone else looking for a ${S.time} second game will be matched with you.</p><div class="row push"><button class="ghost" id="cx">Cancel</button></div>`;
@@ -672,13 +855,13 @@ async function makeInvite(){const tk=S.tok;let r;
 async function startOnline(id){const tk=++S.tok;stopOnline();hush();
   try{const t0=Date.now(),st=await NET.rpc('server_time'),t1=Date.now();ON.skew=Date.parse(st)-(t0+t1)/2;
     ON.game=await NET.game(id);ON.oppId=ON.game.host===ON.me?ON.game.guest:ON.game.host;
-    const ps=await NET.profiles([ON.me,ON.oppId]);const opp=ps.find(p=>p.id===ON.oppId),mine=ps.find(p=>p.id===ON.me);if(mine)ON.name=mine.name;
+    const ps=await NET.profiles([ON.me,ON.oppId]);const opp=ps.find(p=>p.id===ON.oppId),mine=ps.find(p=>p.id===ON.me);if(mine){ON.name=mine.name;ON.rating0=mine.rating}
     if(tk!==S.tok)return;
     if(!S.online)ON.prevOpp=S.opp;S.online=true;S.opp='online';S.names=['You',opp?opp.name:'Opponent'];S.time=ON.game.clock;
     ON.rounds=ON.game.rounds;S.seq=ON.rounds.map(r=>r.t);S.score=[0,0];S.log=[];ON.shown=-1;ON.ans={};
     $('#quit').hidden=false;document.body.classList.add('playing');renderScores();
     tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Online game</p><h2>You v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock. Get ready!</p>`;
-    say(['welcome','nina_hello']);ON.poll=setInterval(onlineTick,1000);onlineTick()}catch(e){if(tk===S.tok)onlineHome(errText(e))}}
+    say(['online_hello','nina_hello']);ON.poll=setInterval(onlineTick,1000);onlineTick()}catch(e){if(tk===S.tok)onlineHome(errText(e))}}
 
 async function onlineTick(){if(ON.busy||!ON.game)return;ON.busy=true;
   try{const g=await NET.game(ON.game.id);ON.game=g;
@@ -727,11 +910,12 @@ async function onlineRound(r,start){const tk=++S.tok,R=ON.rounds[r],T=S.time;S.r
     const finish=m=>{if(done||tk!==S.tok)return;done=true;stopClock();
       const rows=Object.values(m).filter(x=>ok(x.answer.g)).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));
       const win=rows.length?(rows[0].player===ON.me?0:1):null,pts=[0,0];if(win!=null){pts[win]=10;ding()}award('Conundrum',pts);
+      if(win===0){bump('cons');const mt=m[ON.me];if(mt&&Date.parse(mt.created_at)-start<5000)bump('fastCon')}sfx(win==null?'groan':win===0?'applause':'ooh',.6);
       const how=[ON.me,ON.oppId].map(p=>{const x=m[p];if(!x)return'No answer';const t=Math.max(0,Math.floor((Date.parse(x.created_at)-start)/1000));return ok(x.answer.g)?`Buzzed at ${t}s with ${String(x.answer.g).toUpperCase()}`:`Wrong guess: ${String(x.answer.g||'').toUpperCase()||'(blank)'}`});
-      tiles([...word],'all','reveal');say(win==null?['c_nobody']:[win===0?'c_right':'c_cpu']);
+      tiles([...word],'all','reveal');say(win==null?['c_nobody']:[win===0?'c_right':'c_cpu']);setTimeout(()=>bindDefs(word),0);
       stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${win==null?'Nobody got it':win===0?'You get it':esc(S.names[1])+' gets it'}</h2>
       <div class="res">${S.names.map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i])}</span></div>`).join('')}</div>
-      <div class="best"><p>The word was</p><div class="words"><span>${esc(word)}</span></div></div>${footer()}`;bindFooter();onlineFooter(r)};
+      <div class="best"><p>The word was</p><div class="words"><button type="button" data-w="${esc(word)}">${esc(word)}</button></div><p class="def" id="def"></p></div>${footer()}`;bindFooter();onlineFooter(r)};
     $('#f').onsubmit=async e=>{e.preventDefault();if(mine||done)return;mine=w.value;w.disabled=true;$('#bz').disabled=true;
       if(!ok(mine)){say(['c_wrong']);beep(150,.4,.1,'sawtooth')}$('#hint').textContent=ok(mine)?'Buzzed in! Checking who was first…':`Wrong, I'm afraid. ${S.names[1]} can still answer.`;
       await submit(r,{g:mine.toLowerCase().replace(/[^a-z]/g,'')})};
@@ -763,7 +947,7 @@ window.appBack=()=>{if(document.body.classList.contains('playing')){setup();retu
 setup();
 try{const crash=window.AndroidApp&&AndroidApp.lastCrash&&AndroidApp.lastCrash();if(crash)setTimeout(()=>{stage.innerHTML=`<p class="kicker">Sorry about that</p><h2>The app crashed last time</h2><p class="note">Please send this report to whoever builds the app, then carry on playing.</p><p class="steps" style="-webkit-line-clamp:4">${esc(crash.split('\n').slice(0,3).join(' '))}</p><div class="row push"><button class="big" id="cr">Share crash report</button><button class="ghost" id="crx">Close</button></div>`;$('#cr').onclick=()=>AndroidApp.share(crash);$('#crx').onclick=setup},300)}catch(e){}
 if(NET.available())NET.session().then(id=>{ON.me=id}).catch(()=>{});
-fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{WORDS=a;DICT=new Set(a);const g=$('#go');if(g){g.disabled=false;g.textContent='Start'}})
+fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{WORDS=a;DICT=new Set(a);const g=$('#go');if(g){g.disabled=false;g.textContent='Start'}const d=$('#daily');if(d)d.disabled=false})
   .catch(()=>{const g=$('#go');if(g)g.textContent="Couldn't load the dictionary"});
 }
 </script>
