@@ -46,16 +46,26 @@ def eleven(key):
             s = json.loads(http('https://api.elevenlabs.io/v1/user/subscription', headers=H))
             return f"{s.get('character_count')} of {s.get('character_limit')} credits used (tier {s.get('tier')})"
         except Exception as e:
-            return f'credit check failed: {e}'
+            return f'credit check failed: {e} {getattr(e, "read", lambda: b"")()[:300]}'
     log('ElevenLabs:', used())
-    models = json.loads(http('https://api.elevenlabs.io/v1/models', headers=H))
-    ids = [m['model_id'] for m in models if m.get('can_do_text_to_speech')]
+    try:
+        models = json.loads(http('https://api.elevenlabs.io/v1/models', headers=H))
+        ids = [m['model_id'] for m in models if m.get('can_do_text_to_speech')]
+    except urllib.error.HTTPError as e:
+        log('model list refused:', e.code, e.read()[:300]); ids = ['eleven_multilingual_v2']
     log('TTS models available:', ', '.join(ids))
     pick = [i for i in ids if 'v4' in i] + [i for i in ids if i == 'eleven_v3'] + [i for i in ids if i == 'eleven_multilingual_v2']
     model = pick[0] if pick else ids[0]
     log('using model', model)
 
-    voices = json.loads(http('https://api.elevenlabs.io/v1/voices', headers=H))['voices']
+    try:
+        voices = json.loads(http('https://api.elevenlabs.io/v1/voices', headers=H))['voices']
+    except urllib.error.HTTPError as e:
+        log('voice list refused:', e.code, e.read()[:300])
+        # well-known British premade voices
+        voices = [{'voice_id': i, 'name': n, 'labels': {'accent': 'british', 'gender': g}} for i, n, g in [
+            ('JBFqnCBsd6RMkjVDRZzb', 'George', 'male'), ('onwK4e9ZLuTAKqWW03F9', 'Daniel', 'male'),
+            ('pFZP5JQG7iQjIQuC4Bku', 'Lily', 'female'), ('Xb7hH8MSUJpSbSDYk0k2', 'Alice', 'female')]]
     cand = {'rex': [], 'nina': []}
     for v in voices:
         lab = {k: str(x).lower() for k, x in (v.get('labels') or {}).items()}
@@ -135,6 +145,8 @@ if os.environ.get('ELEVENLABS_API_KEY'):
     did = True
     try:
         eleven(os.environ['ELEVENLABS_API_KEY'].strip())
+    except urllib.error.HTTPError as e:
+        log('ElevenLabs error:', e.code, e.read()[:400])
     except Exception as e:
         log('ElevenLabs error:', repr(e))
 if os.environ.get('GEMINI_API_KEY'):
