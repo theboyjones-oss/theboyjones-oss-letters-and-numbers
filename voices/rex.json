@@ -1,8 +1,6 @@
 {
-  "_help": "Rex: Supertonic 3 (BookTalk's Burt blend) with BookTalk-style excitement: faster, slightly higher pitch. engine can also be pocket (see nina.json) or piper.",
-  "engine": "supertonic",
-  "blend": { "M5": 85, "M2": 15 },
-  "steps": 10,
-  "speed": 1.13,
-  "pitch": 1.05
+  "_help": "Rex: ElevenLabs voice 'Adam Greene \u2013 Clear, Friendly & Energetic' (chosen from auditions), Eleven v4. Recordings are made once by voices/eleven_voices.py and kept in voices/eleven/.",
+  "engine": "eleven",
+  "voice": "Adam Greene",
+  "model": "eleven_v4"
 }

@@ -6,6 +6,7 @@
 
 Engines (the "engine" setting):
   supertonic  Supertonic 3, the AI voices BookTalk uses; "blend" mixes M1-M5 / F1-F5
+  eleven      ElevenLabs recordings kept in voices/eleven/ (made by voices/eleven_voices.py)
   pocket      Kyutai Pocket TTS (sherpa-onnx), cloning a real voice from kyutai/tts-voices ("reference")
   piper       Piper neural voices ("piper": model name)
 Every clip is trimmed, optionally pitch-shifted ("pitch"), loudness-levelled and saved as Opus."""
@@ -142,6 +143,15 @@ def piper(lines, cfg, tmp):
         with wave.open(os.path.join(tmp, cid + '.wav'), 'wb') as w: v.synthesize_wav(text, w, syn_config=sc)
 
 
+def eleven(lines, cfg, tmp):
+    import eleven_voices as ev
+    for cid, _ in lines:
+        src = ev.clip_path(cid)
+        if not os.path.exists(src):
+            sys.exit(f'missing ElevenLabs recording for {cid}: run voices/eleven_voices.py first')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-ac', '1', os.path.join(tmp, cid + '.wav')], check=True)
+
+
 def make(who, out):
     cfg = json.load(open(os.path.join(HERE, who + '.json')))
     lines = [(cid, l['text']) for cid, l in script.items() if l['who'] == who]
@@ -150,7 +160,7 @@ def make(who, out):
         k, n = map(int, part.split('/')); lines = lines[k - 1::n]
     print(who, 'engine', cfg['engine'], '-', len(lines), 'lines', flush=True)
     os.makedirs(out, exist_ok=True); tmp = tempfile.mkdtemp()
-    {'supertonic': supertonic, 'pocket': pocket, 'piper': piper}[cfg['engine']](lines, cfg, tmp)
+    {'supertonic': supertonic, 'pocket': pocket, 'piper': piper, 'eleven': eleven}[cfg['engine']](lines, cfg, tmp)
     with ThreadPoolExecutor(THREADS) as ex:
         list(ex.map(lambda c: to_ogg(os.path.join(tmp, c[0] + '.wav'), os.path.join(out, c[0] + '.ogg'), cfg.get('pitch', 1.0)), lines))
     print(who, 'made', len(lines), 'clips', flush=True)
@@ -162,6 +172,8 @@ def merge(dirs):
     for d in dirs:
         for f in glob.glob(os.path.join(d, '*.ogg')): shutil.copy(f, dst)
         if os.path.exists(os.path.join(d, 'pack.json')): shutil.copy(os.path.join(d, 'pack.json'), dst)
+    if not os.path.exists(os.path.join(dst, 'pack.json')) and all(json.load(open(os.path.join(HERE, w + '.json')))['engine'] == 'eleven' for w in ('rex', 'nina')):
+        json.dump({'studio': True}, open(os.path.join(dst, 'pack.json'), 'w'))   # every voice is built in: phones record nothing
     have = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(dst, '*.ogg')))
     json.dump(have, open(os.path.join(dst, 'manifest.json'), 'w'))
     missing = [c for c in script if c not in have]

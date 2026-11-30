@@ -338,7 +338,7 @@ window.__rexVoice=m=>{console.log('[rex] '+JSON.stringify(m).slice(0,200));REXIN
   if(window.__uploadAfter){window.__uploadAfter=false;if(m.ok&&has('rex'))setTimeout(()=>window.__doUpload&&window.__doUpload(),300);else{const e=$('#oerr');if(e){e.className='err';e.textContent=voiceStatus()}const p=$('#pack');if(p)p.disabled=false}}
   const b=$('#getvoices');if(b)b.hidden=!VOICES_MISSING};
 const voiceStatus=()=>REXINFO.state==='recording'?`Recording Rex's voice on this phone: ${REXINFO.progress} of ${REXINFO.total}. Leave the app open until it finishes.`
-  :REXINFO.state==='missing'?"This phone doesn't have Rex's voice (Google's English UK voice gbb).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex's voice is recorded on this phone (${REXHAVE.size} lines).`:PACK?'Rex and Nina are built into the app. Build voices into app re-records Rex on this phone and uploads him for the next build.':'Getting ready to record Rex’s voice…';
+  :REXINFO.state==='missing'?"This phone doesn't have Rex's voice (Google's English UK voice gbb).":REXINFO.state==='error'?'Recording problem: '+(REXINFO.why||'unknown'):REXINFO.state==='done'?`Rex's voice is recorded on this phone (${REXHAVE.size} lines).`:PACK&&PACK.studio?'Rex and Nina are built into the app.':PACK?'Rex and Nina are built into the app. Build voices into app re-records Rex on this phone and uploads him for the next build.':'Getting ready to record Rex’s voice…';
 const prepVoices=force=>{if(!(force||!PACK))return;REXINFO={state:'recording',progress:0,total:Object.values(SCRIPT).filter(l=>l.who==='rex').length};try{if(window.AndroidRex){const lines=Object.entries(SCRIPT).filter(([,l])=>PHONE_VOICES[l.who]).map(([id,l])=>({id,who:l.who,text:l.text}));REXSTATE="Getting Rex's voice ready…";const n=$('#rexprep');if(n)n.textContent=REXSTATE;AndroidRex.prepare(JSON.stringify(lines),JSON.stringify(PHONE_VOICES))}}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&VOICES_MISSING&&window.__voicesAsked)prepVoices(false)});
 setTimeout(()=>prepVoices(false),2500);   /* only phones without the built-in voices record anything */
@@ -632,7 +632,7 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
   <p class="err" id="oerr">${esc(msg||'')}</p>
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
-  <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
+  <div class="row push">${back}<button class="ghost" id="so">Sign out</button>${ON.me===OWNER&&window.AndroidRex&&!(PACK&&PACK.studio)?'<button class="ghost" id="pack">Build voices into app</button>':''}</div>`;
   const pk=$('#pack');
   window.__doUpload=async()=>{const pk=$('#pack');if(!pk)return;
     let token='';try{const{data}=await supa().auth.getSession();token=data.session.access_token}catch(e){}

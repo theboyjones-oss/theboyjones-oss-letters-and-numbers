@@ -14,20 +14,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # ---- ElevenLabs recordings: only new or reworded lines are made (and paid for); they're saved in the repo ----
+      - name: Make ElevenLabs recordings
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python voices/eleven_voices.py
+          if [ -n "$(git status --porcelain voices/eleven)" ]; then
+            git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
+            git add voices/eleven && git commit -qm "ElevenLabs recordings [skip ci]"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+
       # ---- Presenter voices: each is only remade when its settings, the script or the generator change ----
       - name: Restore Rex's clips
         id: rex
         uses: actions/cache@v4
         with:
           path: .voice-out/rex
-          key: rex-${{ hashFiles('voices/script.json', 'voices/rex.json', 'voices/make_voices.py', 'voices/supertonic_helper.py') }}
+          key: rex-${{ hashFiles('voices/script.json', 'voices/rex.json', 'voices/make_voices.py', 'voices/supertonic_helper.py', 'voices/eleven_voices.py') }}
 
       - name: Restore Nina's clips
         id: nina
         uses: actions/cache@v4
         with:
           path: .voice-out/nina
-          key: nina-${{ hashFiles('voices/script.json', 'voices/nina.json', 'voices/make_voices.py', 'voices/supertonic_helper.py') }}
+          key: nina-${{ hashFiles('voices/script.json', 'voices/nina.json', 'voices/make_voices.py', 'voices/supertonic_helper.py', 'voices/eleven_voices.py') }}
 
       - uses: actions/setup-python@v5
         with:
@@ -37,13 +49,13 @@ jobs:
         if: steps.rex.outputs.cache-hit != 'true' || steps.nina.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q onnxruntime==1.22.0 numpy soundfile huggingface_hub sherpa-onnx==2.0.3
+          if grep -qE '"(supertonic|pocket)"' voices/rex.json voices/nina.json; then pip install -q onnxruntime==1.22.0 numpy huggingface_hub sherpa-onnx==2.0.3; fi
+          pip install -q soundfile
           if grep -q '"piper"' voices/rex.json voices/nina.json; then pip install -q piper-tts==1.8.0; fi
           pids=""
           if [ "${{ steps.rex.outputs.cache-hit }}" != "true" ]; then python voices/make_voices.py rex .voice-out/rex & pids="$pids $!"; fi
           if [ "${{ steps.nina.outputs.cache-hit }}" != "true" ]; then
-            VOICE_PART=1/2 python voices/make_voices.py nina .voice-out/nina & pids="$pids $!"
-            VOICE_PART=2/2 python voices/make_voices.py nina .voice-out/nina & pids="$pids $!"
+            VOICE_THREADS=4 python voices/make_voices.py nina .voice-out/nina & pids="$pids $!"
           fi
           for p in $pids; do wait $p; done
 

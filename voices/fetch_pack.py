@@ -12,7 +12,8 @@ m = json.load(open(man))
 os.makedirs(out, exist_ok=True)
 tmp = tempfile.mkdtemp()
 known = set(mv.script)
-ONLY = {'rex'}   # presenters taken from the phone recordings; Nina uses her generated Pocket TTS voice
+# presenters taken from the phone recordings (none once Rex uses ElevenLabs)
+ONLY = {'rex'} if json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rex.json')))['engine'] != 'eleven' else set()
 # only recordings whose wording still matches the script (packs from before text tracking use the saved snapshot)
 # trust the wording list only when the phone wrote it from what each recording actually says (textsVerified);
 # older uploads use the snapshot of the script they were recorded from
@@ -32,5 +33,5 @@ def one(cid):
 
 with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
     ok = sum(ex.map(one, ids))
-json.dump({'pack': m.get('pack'), 'voices': m.get('voices'), 'count': ok}, open(os.path.join(out, 'pack.json'), 'w'))
+json.dump({'pack': m.get('pack'), 'voices': m.get('voices'), 'count': ok, 'studio': not ONLY}, open(os.path.join(out, 'pack.json'), 'w'))
 print('voice pack', m.get('pack'), ':', ok, 'of', len(ids), 'recordings added')
