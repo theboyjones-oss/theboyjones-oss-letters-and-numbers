@@ -40,7 +40,8 @@ h1{font:400 clamp(19px,2.6vw,30px)/1.25 "Archivo Black",sans-serif;margin:0;marg
 .board.nums{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.2cqi,12px)}
 .target{grid-column:1/-1;justify-self:center;background:#040b30;color:var(--acc);font:400 clamp(36px,11cqi,92px)/1 "Archivo Black";padding:.1em .35em .14em;border-radius:12px;letter-spacing:.06em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 30px rgba(255,122,26,.15);min-width:4.2ch;text-align:center;margin-bottom:clamp(2px,1cqi,10px)}
 .ncard{display:grid;place-items:center;aspect-ratio:1/.82;border:0;padding:0;background:var(--tile);color:var(--tink);border-radius:10px;font:400 clamp(17px,6.2cqi,46px)/1 "Archivo Black";box-shadow:0 4px 0 #8ea2e6}
-.ncard.sm{font-size:clamp(13px,4.2cqi,32px)}
+.ncard.d3{font-size:clamp(15px,5.3cqi,40px);letter-spacing:-.02em}
+.ncard.sm{font-size:clamp(13px,4.3cqi,32px);letter-spacing:-.03em}
 button.ncard{cursor:pointer}
 .ncard.on{outline:4px solid var(--acc);outline-offset:2px}
 .ncard.hit{background:var(--acc);color:#241000;box-shadow:0 4px 0 var(--accd)}
@@ -384,7 +385,9 @@ const endNow=()=>{if(!onEnd)return;const f=onEnd;tLeft=0;drawClock();stopClock()
 
 /* ---------- board ---------- */
 function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
-function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${String(nums[i]).length>3?' sm':''}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
+/* number tiles: smaller digits for 100s, smaller again for bigger working totals */
+const ncls=v=>{const n=String(v).length;return n>3?' sm':n===3?' d3':''};
+function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${ncls(nums[i])}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
 
 /* ---------- presenters ---------- */
 const SCRIPT=__SCRIPT__;
@@ -587,7 +590,7 @@ function deal(nBig,P){keyFn=null;const big=shuffle([25,50,75,100]).slice(0,nBig)
 function builder(ctrl,nums,target,btn,onBtn){let tl=nums.map((v,i)=>({v,e:String(v),id:i})),nid=nums.length,hist=[],steps=[],sel=null,op=null,best=null,err='',dead=false;
   const note=t=>{const d=Math.abs(t.v-target);if(!best||d<best.d)best={v:t.v,e:t.e,d}};
   const draw=()=>{if(dead)return;
-    board.className='board nums';board.innerHTML=`<div class="target">${target}</div>`+Array.from({length:6},(_,i)=>{const t=tl[i];return t?`<button type="button" class="ncard${String(t.v).length>3?' sm':''}${sel===t.id?' on':''}${t.v===target?' hit':''}" data-id="${t.id}">${t.v}</button>`:'<div class="ncard empty"></div>'}).join('');
+    board.className='board nums';board.innerHTML=`<div class="target">${target}</div>`+Array.from({length:6},(_,i)=>{const t=tl[i];return t?`<button type="button" class="ncard${ncls(t.v)}${sel===t.id?' on':''}${t.v===target?' hit':''}" data-id="${t.id}">${t.v}</button>`:'<div class="ncard empty"></div>'}).join('');
     ctrl.innerHTML=`<div class="ops">${['+','−','×','÷'].map(o=>`<button type="button" class="op${op===o?' on':''}" data-o="${o}" aria-label="${{'+':'plus','−':'minus','×':'times','÷':'divide'}[o]}">${o}</button>`).join('')}<button type="button" class="ghost" id="undo" ${hist.length?'':'disabled'}>Undo</button><button type="button" class="ghost" id="reset" ${hist.length?'':'disabled'}>Reset</button></div>
     ${err?`<p class="err">${esc(err)}</p>`:`<p class="steps">${steps.length?esc(steps.slice(-2).join('  ·  ')):'Tap a number on the board, a sign, then another number.'}</p>`}
     <div class="row"><p class="closest">Closest <b>${best?best.v:'–'}</b> ${best?(best.d===0?'<span class="ok">bang on!</span>':`${best.d} away`):''}</p><button class="big" id="act">${btn}</button></div>`;
