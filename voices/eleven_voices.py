@@ -66,8 +66,10 @@ def main():
         c = cfg_for(l['who'])
         if c and not os.path.exists(os.path.join(STORE, clip_name(l['text'], c))):
             todo.append((cid, l['text'], c))
-    need = sum(len(t) for _, t, _ in todo)
-    print(len(todo), 'lines to record,', need, 'characters', flush=True)
+    chars = sum(len(t) for _, t, _ in todo)
+    # credits per character: about 0.37 was measured for Eleven v4; allow a margin
+    need = int(sum(len(t) * (0.5 if 'v4' in c['model'] else 1.0) for _, t, c in todo))
+    print(len(todo), 'lines to record,', chars, 'characters, up to about', need, 'credits', flush=True)
     if not todo:
         return
     if not key:

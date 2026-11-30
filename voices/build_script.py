@@ -91,6 +91,12 @@ for k, t in LETTERS.items():
     script[f'l_{k}'] = {'who': R, 'text': t}
 for n in range(101, 1000):
     script[f't_{n}'] = {'who': N, 'text': words(n).capitalize() + '.'}
+# the player's own name (settings: "What should Rex call you?")
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import names
+for n in names.ALL:
+    for g, t in names.LINES.items():
+        script[f'{g}_{names.slug(n)}'] = {'who': R, 'text': t.format(n)}
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, 'script.json'), 'w') as f:
     json.dump(script, f, indent=0, ensure_ascii=False)

@@ -408,6 +408,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 setTimeout(()=>prepVoices(false),2500);   /* only phones without the built-in voices record anything */
 fetch('voice/manifest.json').then(r=>r.ok?r.json():[]).then(a=>{HAVE=new Set(a)}).catch(()=>{});
 const presOn=()=>S.pres==='on'&&!muted;
+/* the player's name or nickname: Rex only says it if it's one he has recorded */
+const nslug=n=>String(n||'').toLowerCase().replace(/[^a-z]/g,'');
+const knownName=n=>!!SCRIPT['me_hi_'+nslug(n)];
+const ME=()=>knownName(ST.me)?nslug(ST.me):'';
+const canonName=n=>knownName(n)?SCRIPT['me_hi_'+nslug(n)].text.replace(/^Welcome along, |!$/g,''):String(n||'').trim();
+const meLine=g=>ME()?[g+'_'+ME()]:[];
+const NAME_TITLES=['Champ','Boss','Captain','Chief','Professor','Maestro','Your Majesty','Superstar','Genius','Legend','Sunshine','Ace'];
 const pickId=g=>{if(SCRIPT[g])return g;const ids=[];for(let i=1;SCRIPT[g+'.'+i];i++)ids.push(g+'.'+i);return ids.length?ids[rand(ids.length)]:null};
 const relTTS=()=>{const f=ttsWait;ttsWait=null;if(f)f()};
 window.__ttsDone=relTTS;
@@ -471,7 +478,7 @@ function start(){audio();
   if(!S.seq){say(['practice_'+S.mode.toLowerCase()]);return nextRound()}
   tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Tonight's game</p><h2>${esc(S.names[0])} v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
   const go=()=>{hush();stopTheme();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
-  titles(['welcome','nina_hello','opp_'+S.opp])}
+  titles(['welcome',...(solo()?meLine('me_hi'):[]),'nina_hello','opp_'+S.opp])}
 function nextRound(){keyFn=null;stopTheme();if(S.seq&&S.round>=S.seq.length)return finale();const t=S.seq?S.seq[S.round]:S.mode;
   if(S.preset){const P=S.preset[S.round];if(t==='L'){tiles([...P.letters]);const tk=S.tok;return setTimeout(()=>{if(tk===S.tok)lettersGo(P.letters)},700)}
     if(t==='N'){numsBoard('',[]);setClock(S.time);return deal(P.nums.filter(n=>n>=25).length,P)}return conundrumRound(P)}
@@ -529,7 +536,7 @@ function lettersResult(L,ans,valid){const c=cnt(L);
   if(solo()&&res[0].ok&&res[0].w.length===9)bump('nines');
   if(res.some((r,i)=>i<np()&&r.ok&&r.w.length===9))sfx('cheer',.7);else if(solo()&&res[0].ok&&res[0].w.length>=7)sfx('applause',.6);else if(solo()&&res[0].w&&!res[0].ok)sfx('groan',.6);
   {const L=[],r0=res[0];
-   if(solo()){const n=r0.ok?r0.w.length:0;L.push(!r0.w?'l_none':!r0.ok?'l_invalid':n===9?'l_nine':n>=7?'l_good':n>=5?'l_mid':'l_short');if(n&&n===max&&n<9)L.push('l_best');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_win':pts[1]?'r_lose':'r_nobody')}
+   if(solo()){const n=r0.ok?r0.w.length:0;if(n===9)L.push(...meLine('me_wow'));L.push(!r0.w?'l_none':!r0.ok?'l_invalid':n===9?'l_nine':n>=7?'l_good':n>=5?'l_mid':'l_short');if(n&&n===max&&n<9)L.push('l_best');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_win':pts[1]?'r_lose':'r_nobody')}
    else{if(top===9)L.push('l_nine');L.push(pts[0]&&pts[1]?'r_draw':pts[0]?'r_p1':pts[1]?'r_p2':'r_nobody')}
    say(L)}
   const longest=valid.filter(w=>w.length===max).slice(0,6);const next=valid.filter(w=>w.length===max-1).slice(0,5);
@@ -631,7 +638,7 @@ function numbersResult(nums,target,ans,opt){const ds=ans.map(a=>a?a.d:Infinity),
 async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setClock(S.time);stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Fingers on buzzers…</h2>`;await say(S.seq?['conundrum']:S.round?[]:[]);if(tk!==S.tok)return;const word=P?P.word:CON[rand(CON.length)];let sc=P&&P.sc;if(!sc)do sc=shuffle([...word]).join('');while(sc===word||DICT.has(sc));
   const c=cnt(word);tiles([...sc]);setClock(S.time);let over=false,out=[false,false];
   const correct=g=>{g=String(g||'').toLowerCase().replace(/[^a-z]/g,'');return g.length===9&&fits(g,c)&&(g===word||DICT.has(g))};
-  const reveal=(winner,how)=>{if(over)return;over=true;stopClock();keyFn=null;tiles([...word],'all','reveal');const pts=[0,0];if(winner!=null){pts[winner]=10;ding()}award('Conundrum',pts);say(winner==null?['c_nobody']:solo()?[winner===0?'c_right':'c_cpu']:['c_right',winner?'r_p2':'r_p1']);
+  const reveal=(winner,how)=>{if(over)return;over=true;stopClock();keyFn=null;tiles([...word],'all','reveal');const pts=[0,0];if(winner!=null){pts[winner]=10;ding()}award('Conundrum',pts);say(winner==null?['c_nobody']:solo()?(winner===0?['c_right',...meLine('me_wow')]:['c_cpu']):['c_right',winner?'r_p2':'r_p1']);
     if(winner===0&&solo()){bump('cons');if(total-tLeft<5)bump('fastCon')}sfx(winner==null?'groan':winner===0||!solo()?'applause':'ooh',.6);
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${winner==null?'Nobody got it':`${esc(S.names[winner])} ${winner===0&&solo()?'get':'gets'} it`}</h2>
     <div class="res">${S.names.slice(0,np()).map((n,i)=>`<div class="r"><span class="who">${esc(short(n))}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
@@ -675,7 +682,7 @@ function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#qui
   ${['Letters','Numbers','Conundrum'].map(t=>{const x=sum(t);return `<span>${t}</span><b>${x[0]}</b><b>${x[1]}</b>`}).join('')}
   <span class="t">Total</span><b class="t">${a}</b><b class="t">${b}</b></div>
   <div class="row push">${S.online?'<button class="big" id="rmb">Rematch</button><button class="ghost" id="addf" hidden>Add friend</button>':''}<button class="${S.online?'ghost':'big'}" id="again">${S.online?'Online menu':'Play again'}</button><button class="ghost" id="menu">${S.online?'Menu':'Change settings'}</button></div>`;
-  say([solo()?(win==null?'f_draw':win===0?(champ?'f_champ':'f_win'):'f_lose'):(win==null?'f_draw':'f_friend'),...(win===0&&!champ&&ST.streak>1&&!S.online&&solo()?['f_streak']:[]),'goodbye','nina_bye']);
+  say([solo()?(win==null?'f_draw':win===0?(champ?'f_champ':ME()?'me_win_'+ME():'f_win'):'f_lose'):(win==null?'f_draw':'f_friend'),...(win===0&&!champ&&ST.streak>1&&!S.online&&solo()?['f_streak']:[]),'goodbye','nina_bye']);
   sfx(champ?'cheer':win===0||!solo()?'applause':'clap',.7);setTimeout(()=>{if(!document.body.classList.contains('playing'))sfx('theme_close',.5)},1800);
   if(win===0)ding();$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup;
   if(S.online)onlineAfter()}
@@ -690,7 +697,7 @@ function daily(){if(!DICT)return;const day=dayKey();if(ST.dailyDone===day)return
   stage.innerHTML=`<p class="kicker">Daily challenge · ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h2>Same puzzles for everyone today</h2>
   <p class="note">${S.seq.length} rounds, 30 second clock, one go only. You score for your own answers, then see how you rank.</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
   const go=()=>{hush();stopTheme();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
-  titles(['daily_welcome'])}
+  titles(['daily_welcome',...meLine('me_hi')])}
 async function postDaily(){const P=ST.dailyPending;if(!P||!NET.available()||!ON.me)return false;
   try{await NET.dailyScore(P.day,P.score,P.detail);ST.dailyPending=null;saveST();return true}catch(e){if(/duplicate|23505/.test(String(e&&(e.code||e.message))))  {ST.dailyPending=null;saveST();return true}return false}}
 function dailyFinale(){const a=S.score[0],day=dayKey();ST.dailyScore=a;ST.dailyBest=Math.max(ST.dailyBest,a);
@@ -721,11 +728,33 @@ function statsScreen(){S.tok++;hush();keyFn=null;tiles([...'yourstats']);const b
   <div class="stats">${tile(`${ST.wins}/${ST.games}`,'games won')+tile(ST.streak,`win streak (best ${ST.bestStreak})`)+tile(ST.champs,'champion titles')+tile(b.game||0,'best game')
     +tile(ST.nines,'nine-letter words')+tile(ST.exacts,'exact numbers')+tile(ST.cons,'conundrums solved')+tile(b.word?esc(b.word.toUpperCase()).slice(0,9):'–','longest word')
     +tile(ST.daily,`daily challenges (best ${ST.dailyBest})`)+tile(`${ST.onlineWins}/${ST.online}`,'online wins')}</div>
+  <div class="banner" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)"><span>Rex calls you: <b>${ST.me?esc(ST.me):'no name'}</b></span><button class="ghost" id="nm">Change</button></div>
   <span class="lab" style="margin:0">Achievements · ${Object.keys(ST.ach).length} of ${ACH.length}</span>
   <div class="ach">${ACH.map(([id,t,d])=>`<button type="button" class="${ST.ach[id]?'got':''}" data-d="${esc(d)}">${ST.ach[id]?'✓ ':''}${esc(t)}</button>`).join('')}</div>
   <div class="row push"><button class="ghost" id="back">Back</button><button class="ghost" id="hap" aria-pressed="${ST.haptics}">Vibration: ${ST.haptics?'on':'off'}</button></div>`;
   stage.querySelectorAll('.ach button').forEach(x=>x.onclick=()=>toast(x.textContent.replace('✓ ','')+': '+x.dataset.d));
-  $('#back').onclick=setup;$('#hap').onclick=()=>{ST.haptics=!ST.haptics;saveST();hap(40);draw()}};draw()}
+  $('#nm').onclick=()=>nameScreen();$('#back').onclick=setup;$('#hap').onclick=()=>{ST.haptics=!ST.haptics;saveST();hap(40);draw()}};draw()}
+
+/* ---------- what Rex calls you (and your online name) ---------- */
+function nameScreen(back=statsScreen){S.tok++;hush();keyFn=null;tiles([...'yourname',' ']);const tk=S.tok;
+  const status=v=>!v.trim()?'No name: Rex will keep things as they are.':knownName(v)?`✓ Rex knows "${v.trim()}".`:"Rex doesn't know that name yet, so he'll keep it friendly without it.";
+  const online=NET.available()&&ON.me;
+  stage.innerHTML=`<p class="kicker">Your name</p><h2>What should Rex call you?</h2>
+  <form class="entry" id="nf"><input id="nmi" maxlength="20" autocomplete="off" spellcheck="false" style="text-transform:none" placeholder="Name or nickname" value="${esc(ST.me||'')}" aria-label="Name or nickname"><button class="big">Save</button></form>
+  <p class="note keep" id="nms">${esc(status(ST.me||''))}</p>
+  <div class="ach" id="tts">${NAME_TITLES.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}<button type="button" data-t="">No name</button></div>
+  ${online?`<span class="lab" style="margin:0">Online name (what other players see)</span><form class="entry" id="of"><input id="oni" maxlength="24" autocomplete="off" spellcheck="false" style="text-transform:none" value="${esc(ON.name||'')}" aria-label="Online name"><button class="big">Save</button></form>`:''}
+  <p class="note keep">Rex uses your name at the welcome, for brilliant answers and when you win. Your name stays on this phone.</p>
+  <div class="row push"><button class="ghost" id="back">Back</button></div>`;
+  const inp=$('#nmi');inp.oninput=()=>{$('#nms').textContent=status(inp.value)};
+  const mark=()=>stage.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('got',b.dataset.t===(ST.me||'')));mark();
+  if(online&&!ON.name)NET.profiles([ON.me]).then(p=>{if(p[0]&&tk===S.tok){ON.name=p[0].name;const o=$('#oni');if(o&&!o.value)o.value=ON.name}}).catch(()=>{});
+  const save=v=>{ST.me=canonName(v).slice(0,20);saveST();mark();inp.value=ST.me;$('#nms').textContent=status(ST.me);if(ME())say(['me_hi_'+ME()]);toast(ST.me?`Saved: ${ST.me}`:'Name removed')};
+  $('#nf').onsubmit=e=>{e.preventDefault();save(inp.value)};
+  stage.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>save(b.dataset.t));
+  if(online)$('#of').onsubmit=async e=>{e.preventDefault();const v=$('#oni').value.trim();if(v.length<2)return toast('Online names need at least 2 characters');
+    try{await NET.rename(ON.me,v.slice(0,24));ON.name=v.slice(0,24);if(ON.stats)ON.stats.name=ON.name;toast('Online name saved')}catch(err){toast(errText(err))}};
+  $('#back').onclick=()=>back()}
 
 /* ---------- online play (Android app; Supabase) ---------- */
 const SUPA_URL='https://rowwyhltcoaiwyyanxjm.supabase.co',SUPA_KEY='sb_publishable_fJM4V9FP95Ee_fQRICwZtg_FHt6XDBR';
@@ -775,7 +804,7 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   <p class="note" id="ostats">${ON.stats?statLine(ON.stats):'Loading your stats…'}</p>
   <div id="chs" style="display:contents"></div>
   <div class="row"><button class="big" id="rnd">Random opponent</button><button class="big" id="inv">Invite code</button></div>
-  <div class="row"><button class="ghost" id="frs">Friends</button><button class="ghost" id="rks">Rankings</button><button class="ghost" id="dbd">Daily leaderboard</button></div>
+  <div class="row"><button class="ghost" id="frs">Friends</button><button class="ghost" id="rks">Rankings</button><button class="ghost" id="dbd">Daily leaderboard</button><button class="ghost" id="onm">My name</button></div>
   <form class="entry" id="jf"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Friend's code" aria-label="Invite code"><button class="big">Join</button></form>
   <p class="err" id="oerr">${esc(msg||'')}</p>
   ${ON.me===OWNER&&window.AndroidRex?`<p class="note" id="ostats2">${esc(voiceStatus())}</p>`:''}
@@ -795,7 +824,7 @@ function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();k
   $('#back').onclick=setup;$('#so').onclick=async()=>{try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome()};
   $('#del').onclick=async()=>{const d=$('#del');if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to delete everything';$('#oerr').textContent='This deletes your online account, ratings, friends and scores for good.';return}
     d.disabled=true;try{await NET.rpc('delete_my_account');try{await NET.signOut()}catch(e){}try{if(window.AndroidApp&&AndroidApp.setNotify)AndroidApp.setNotify('','','','')}catch(e){}ON.me=null;ON.stats=null;ON.notifySet=false;onlineHome('Your account has been deleted.')}catch(e){d.disabled=false;$('#oerr').textContent=errText(e)}};
-  $('#frs').onclick=friendsScreen;$('#rks').onclick=rankingsScreen;$('#dbd').onclick=()=>dailyBoard(dayKey());
+  $('#onm').onclick=()=>nameScreen(()=>onlineHome());$('#frs').onclick=friendsScreen;$('#rks').onclick=rankingsScreen;$('#dbd').onclick=()=>dailyBoard(dayKey());
   watchChallenges(tk);postDaily();
   if(window.AndroidApp&&AndroidApp.setNotify&&!ON.notifySet){ON.notifySet=true;NET.rpc('my_notify_key').then(k=>AndroidApp.setNotify(ON.me,k,SUPA_URL,SUPA_KEY)).catch(()=>{ON.notifySet=false})}
   $('#rnd').onclick=()=>{audio();findRandom()};$('#inv').onclick=()=>{audio();makeInvite()};
@@ -875,7 +904,7 @@ async function startOnline(id){const tk=++S.tok;stopOnline();hush();
     ON.rounds=ON.game.rounds;S.seq=ON.rounds.map(r=>r.t);S.score=[0,0];S.log=[];ON.shown=-1;ON.ans={};
     $('#quit').hidden=false;document.body.classList.add('playing');renderScores();
     tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Online game</p><h2>You v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock. Get ready!</p>`;
-    say(['online_hello','nina_hello']);ON.poll=setInterval(onlineTick,1000);onlineTick()}catch(e){if(tk===S.tok)onlineHome(errText(e))}}
+    say(['online_hello',...meLine('me_hi'),'nina_hello']);ON.poll=setInterval(onlineTick,1000);onlineTick()}catch(e){if(tk===S.tok)onlineHome(errText(e))}}
 
 async function onlineTick(){if(ON.busy||!ON.game)return;ON.busy=true;
   try{const g=await NET.game(ON.game.id);ON.game=g;
@@ -926,7 +955,7 @@ async function onlineRound(r,start){const tk=++S.tok,R=ON.rounds[r],T=S.time;S.r
       const win=rows.length?(rows[0].player===ON.me?0:1):null,pts=[0,0];if(win!=null){pts[win]=10;ding()}award('Conundrum',pts);
       if(win===0){bump('cons');const mt=m[ON.me];if(mt&&Date.parse(mt.created_at)-start<5000)bump('fastCon')}sfx(win==null?'groan':win===0?'applause':'ooh',.6);
       const how=[ON.me,ON.oppId].map(p=>{const x=m[p];if(!x)return'No answer';const t=Math.max(0,Math.floor((Date.parse(x.created_at)-start)/1000));return ok(x.answer.g)?`Buzzed at ${t}s with ${String(x.answer.g).toUpperCase()}`:`Wrong guess: ${String(x.answer.g||'').toUpperCase()||'(blank)'}`});
-      tiles([...word],'all','reveal');say(win==null?['c_nobody']:[win===0?'c_right':'c_cpu']);setTimeout(()=>bindDefs(word),0);
+      tiles([...word],'all','reveal');say(win==null?['c_nobody']:win===0?['c_right',...meLine('me_wow')]:['c_cpu']);setTimeout(()=>bindDefs(word),0);
       stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${win==null?'Nobody got it':win===0?'You get it':esc(S.names[1])+' gets it'}</h2>
       <div class="res">${S.names.map((n,i)=>`<div class="r"><span class="who">${esc(n)}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i])}</span></div>`).join('')}</div>
       <div class="best"><p>The word was</p><div class="words"><button type="button" data-w="${esc(word)}">${esc(word)}</button></div><p class="def" id="def"></p></div>${footer()}`;bindFooter();onlineFooter(r)};

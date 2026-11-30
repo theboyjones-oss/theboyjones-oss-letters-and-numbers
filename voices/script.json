@@ -4394,5 +4394,4661 @@
 "t_999": {
 "who": "nina",
 "text": "Nine hundred and ninety-nine."
+},
+"me_hi_aaron": {
+"who": "rex",
+"text": "Welcome along, Aaron!"
+},
+"me_wow_aaron": {
+"who": "rex",
+"text": "Brilliant, Aaron!"
+},
+"me_win_aaron": {
+"who": "rex",
+"text": "You've won, Aaron! Well done!"
+},
+"me_hi_abbie": {
+"who": "rex",
+"text": "Welcome along, Abbie!"
+},
+"me_wow_abbie": {
+"who": "rex",
+"text": "Brilliant, Abbie!"
+},
+"me_win_abbie": {
+"who": "rex",
+"text": "You've won, Abbie! Well done!"
+},
+"me_hi_abdul": {
+"who": "rex",
+"text": "Welcome along, Abdul!"
+},
+"me_wow_abdul": {
+"who": "rex",
+"text": "Brilliant, Abdul!"
+},
+"me_win_abdul": {
+"who": "rex",
+"text": "You've won, Abdul! Well done!"
+},
+"me_hi_abigail": {
+"who": "rex",
+"text": "Welcome along, Abigail!"
+},
+"me_wow_abigail": {
+"who": "rex",
+"text": "Brilliant, Abigail!"
+},
+"me_win_abigail": {
+"who": "rex",
+"text": "You've won, Abigail! Well done!"
+},
+"me_hi_adam": {
+"who": "rex",
+"text": "Welcome along, Adam!"
+},
+"me_wow_adam": {
+"who": "rex",
+"text": "Brilliant, Adam!"
+},
+"me_win_adam": {
+"who": "rex",
+"text": "You've won, Adam! Well done!"
+},
+"me_hi_adrian": {
+"who": "rex",
+"text": "Welcome along, Adrian!"
+},
+"me_wow_adrian": {
+"who": "rex",
+"text": "Brilliant, Adrian!"
+},
+"me_win_adrian": {
+"who": "rex",
+"text": "You've won, Adrian! Well done!"
+},
+"me_hi_aidan": {
+"who": "rex",
+"text": "Welcome along, Aidan!"
+},
+"me_wow_aidan": {
+"who": "rex",
+"text": "Brilliant, Aidan!"
+},
+"me_win_aidan": {
+"who": "rex",
+"text": "You've won, Aidan! Well done!"
+},
+"me_hi_aisha": {
+"who": "rex",
+"text": "Welcome along, Aisha!"
+},
+"me_wow_aisha": {
+"who": "rex",
+"text": "Brilliant, Aisha!"
+},
+"me_win_aisha": {
+"who": "rex",
+"text": "You've won, Aisha! Well done!"
+},
+"me_hi_alan": {
+"who": "rex",
+"text": "Welcome along, Alan!"
+},
+"me_wow_alan": {
+"who": "rex",
+"text": "Brilliant, Alan!"
+},
+"me_win_alan": {
+"who": "rex",
+"text": "You've won, Alan! Well done!"
+},
+"me_hi_alex": {
+"who": "rex",
+"text": "Welcome along, Alex!"
+},
+"me_wow_alex": {
+"who": "rex",
+"text": "Brilliant, Alex!"
+},
+"me_win_alex": {
+"who": "rex",
+"text": "You've won, Alex! Well done!"
+},
+"me_hi_alexander": {
+"who": "rex",
+"text": "Welcome along, Alexander!"
+},
+"me_wow_alexander": {
+"who": "rex",
+"text": "Brilliant, Alexander!"
+},
+"me_win_alexander": {
+"who": "rex",
+"text": "You've won, Alexander! Well done!"
+},
+"me_hi_alexandra": {
+"who": "rex",
+"text": "Welcome along, Alexandra!"
+},
+"me_wow_alexandra": {
+"who": "rex",
+"text": "Brilliant, Alexandra!"
+},
+"me_win_alexandra": {
+"who": "rex",
+"text": "You've won, Alexandra! Well done!"
+},
+"me_hi_alfie": {
+"who": "rex",
+"text": "Welcome along, Alfie!"
+},
+"me_wow_alfie": {
+"who": "rex",
+"text": "Brilliant, Alfie!"
+},
+"me_win_alfie": {
+"who": "rex",
+"text": "You've won, Alfie! Well done!"
+},
+"me_hi_alice": {
+"who": "rex",
+"text": "Welcome along, Alice!"
+},
+"me_wow_alice": {
+"who": "rex",
+"text": "Brilliant, Alice!"
+},
+"me_win_alice": {
+"who": "rex",
+"text": "You've won, Alice! Well done!"
+},
+"me_hi_alison": {
+"who": "rex",
+"text": "Welcome along, Alison!"
+},
+"me_wow_alison": {
+"who": "rex",
+"text": "Brilliant, Alison!"
+},
+"me_win_alison": {
+"who": "rex",
+"text": "You've won, Alison! Well done!"
+},
+"me_hi_amanda": {
+"who": "rex",
+"text": "Welcome along, Amanda!"
+},
+"me_wow_amanda": {
+"who": "rex",
+"text": "Brilliant, Amanda!"
+},
+"me_win_amanda": {
+"who": "rex",
+"text": "You've won, Amanda! Well done!"
+},
+"me_hi_amber": {
+"who": "rex",
+"text": "Welcome along, Amber!"
+},
+"me_wow_amber": {
+"who": "rex",
+"text": "Brilliant, Amber!"
+},
+"me_win_amber": {
+"who": "rex",
+"text": "You've won, Amber! Well done!"
+},
+"me_hi_amelia": {
+"who": "rex",
+"text": "Welcome along, Amelia!"
+},
+"me_wow_amelia": {
+"who": "rex",
+"text": "Brilliant, Amelia!"
+},
+"me_win_amelia": {
+"who": "rex",
+"text": "You've won, Amelia! Well done!"
+},
+"me_hi_amir": {
+"who": "rex",
+"text": "Welcome along, Amir!"
+},
+"me_wow_amir": {
+"who": "rex",
+"text": "Brilliant, Amir!"
+},
+"me_win_amir": {
+"who": "rex",
+"text": "You've won, Amir! Well done!"
+},
+"me_hi_amy": {
+"who": "rex",
+"text": "Welcome along, Amy!"
+},
+"me_wow_amy": {
+"who": "rex",
+"text": "Brilliant, Amy!"
+},
+"me_win_amy": {
+"who": "rex",
+"text": "You've won, Amy! Well done!"
+},
+"me_hi_andrea": {
+"who": "rex",
+"text": "Welcome along, Andrea!"
+},
+"me_wow_andrea": {
+"who": "rex",
+"text": "Brilliant, Andrea!"
+},
+"me_win_andrea": {
+"who": "rex",
+"text": "You've won, Andrea! Well done!"
+},
+"me_hi_andrew": {
+"who": "rex",
+"text": "Welcome along, Andrew!"
+},
+"me_wow_andrew": {
+"who": "rex",
+"text": "Brilliant, Andrew!"
+},
+"me_win_andrew": {
+"who": "rex",
+"text": "You've won, Andrew! Well done!"
+},
+"me_hi_andy": {
+"who": "rex",
+"text": "Welcome along, Andy!"
+},
+"me_wow_andy": {
+"who": "rex",
+"text": "Brilliant, Andy!"
+},
+"me_win_andy": {
+"who": "rex",
+"text": "You've won, Andy! Well done!"
+},
+"me_hi_angela": {
+"who": "rex",
+"text": "Welcome along, Angela!"
+},
+"me_wow_angela": {
+"who": "rex",
+"text": "Brilliant, Angela!"
+},
+"me_win_angela": {
+"who": "rex",
+"text": "You've won, Angela! Well done!"
+},
+"me_hi_anita": {
+"who": "rex",
+"text": "Welcome along, Anita!"
+},
+"me_wow_anita": {
+"who": "rex",
+"text": "Brilliant, Anita!"
+},
+"me_win_anita": {
+"who": "rex",
+"text": "You've won, Anita! Well done!"
+},
+"me_hi_ann": {
+"who": "rex",
+"text": "Welcome along, Ann!"
+},
+"me_wow_ann": {
+"who": "rex",
+"text": "Brilliant, Ann!"
+},
+"me_win_ann": {
+"who": "rex",
+"text": "You've won, Ann! Well done!"
+},
+"me_hi_anna": {
+"who": "rex",
+"text": "Welcome along, Anna!"
+},
+"me_wow_anna": {
+"who": "rex",
+"text": "Brilliant, Anna!"
+},
+"me_win_anna": {
+"who": "rex",
+"text": "You've won, Anna! Well done!"
+},
+"me_hi_anne": {
+"who": "rex",
+"text": "Welcome along, Anne!"
+},
+"me_wow_anne": {
+"who": "rex",
+"text": "Brilliant, Anne!"
+},
+"me_win_anne": {
+"who": "rex",
+"text": "You've won, Anne! Well done!"
+},
+"me_hi_annie": {
+"who": "rex",
+"text": "Welcome along, Annie!"
+},
+"me_wow_annie": {
+"who": "rex",
+"text": "Brilliant, Annie!"
+},
+"me_win_annie": {
+"who": "rex",
+"text": "You've won, Annie! Well done!"
+},
+"me_hi_anthony": {
+"who": "rex",
+"text": "Welcome along, Anthony!"
+},
+"me_wow_anthony": {
+"who": "rex",
+"text": "Brilliant, Anthony!"
+},
+"me_win_anthony": {
+"who": "rex",
+"text": "You've won, Anthony! Well done!"
+},
+"me_hi_archie": {
+"who": "rex",
+"text": "Welcome along, Archie!"
+},
+"me_wow_archie": {
+"who": "rex",
+"text": "Brilliant, Archie!"
+},
+"me_win_archie": {
+"who": "rex",
+"text": "You've won, Archie! Well done!"
+},
+"me_hi_arthur": {
+"who": "rex",
+"text": "Welcome along, Arthur!"
+},
+"me_wow_arthur": {
+"who": "rex",
+"text": "Brilliant, Arthur!"
+},
+"me_win_arthur": {
+"who": "rex",
+"text": "You've won, Arthur! Well done!"
+},
+"me_hi_ash": {
+"who": "rex",
+"text": "Welcome along, Ash!"
+},
+"me_wow_ash": {
+"who": "rex",
+"text": "Brilliant, Ash!"
+},
+"me_win_ash": {
+"who": "rex",
+"text": "You've won, Ash! Well done!"
+},
+"me_hi_ashley": {
+"who": "rex",
+"text": "Welcome along, Ashley!"
+},
+"me_wow_ashley": {
+"who": "rex",
+"text": "Brilliant, Ashley!"
+},
+"me_win_ashley": {
+"who": "rex",
+"text": "You've won, Ashley! Well done!"
+},
+"me_hi_austin": {
+"who": "rex",
+"text": "Welcome along, Austin!"
+},
+"me_wow_austin": {
+"who": "rex",
+"text": "Brilliant, Austin!"
+},
+"me_win_austin": {
+"who": "rex",
+"text": "You've won, Austin! Well done!"
+},
+"me_hi_ava": {
+"who": "rex",
+"text": "Welcome along, Ava!"
+},
+"me_wow_ava": {
+"who": "rex",
+"text": "Brilliant, Ava!"
+},
+"me_win_ava": {
+"who": "rex",
+"text": "You've won, Ava! Well done!"
+},
+"me_hi_barbara": {
+"who": "rex",
+"text": "Welcome along, Barbara!"
+},
+"me_wow_barbara": {
+"who": "rex",
+"text": "Brilliant, Barbara!"
+},
+"me_win_barbara": {
+"who": "rex",
+"text": "You've won, Barbara! Well done!"
+},
+"me_hi_barry": {
+"who": "rex",
+"text": "Welcome along, Barry!"
+},
+"me_wow_barry": {
+"who": "rex",
+"text": "Brilliant, Barry!"
+},
+"me_win_barry": {
+"who": "rex",
+"text": "You've won, Barry! Well done!"
+},
+"me_hi_ben": {
+"who": "rex",
+"text": "Welcome along, Ben!"
+},
+"me_wow_ben": {
+"who": "rex",
+"text": "Brilliant, Ben!"
+},
+"me_win_ben": {
+"who": "rex",
+"text": "You've won, Ben! Well done!"
+},
+"me_hi_benjamin": {
+"who": "rex",
+"text": "Welcome along, Benjamin!"
+},
+"me_wow_benjamin": {
+"who": "rex",
+"text": "Brilliant, Benjamin!"
+},
+"me_win_benjamin": {
+"who": "rex",
+"text": "You've won, Benjamin! Well done!"
+},
+"me_hi_beth": {
+"who": "rex",
+"text": "Welcome along, Beth!"
+},
+"me_wow_beth": {
+"who": "rex",
+"text": "Brilliant, Beth!"
+},
+"me_win_beth": {
+"who": "rex",
+"text": "You've won, Beth! Well done!"
+},
+"me_hi_bethany": {
+"who": "rex",
+"text": "Welcome along, Bethany!"
+},
+"me_wow_bethany": {
+"who": "rex",
+"text": "Brilliant, Bethany!"
+},
+"me_win_bethany": {
+"who": "rex",
+"text": "You've won, Bethany! Well done!"
+},
+"me_hi_bill": {
+"who": "rex",
+"text": "Welcome along, Bill!"
+},
+"me_wow_bill": {
+"who": "rex",
+"text": "Brilliant, Bill!"
+},
+"me_win_bill": {
+"who": "rex",
+"text": "You've won, Bill! Well done!"
+},
+"me_hi_billy": {
+"who": "rex",
+"text": "Welcome along, Billy!"
+},
+"me_wow_billy": {
+"who": "rex",
+"text": "Brilliant, Billy!"
+},
+"me_win_billy": {
+"who": "rex",
+"text": "You've won, Billy! Well done!"
+},
+"me_hi_bob": {
+"who": "rex",
+"text": "Welcome along, Bob!"
+},
+"me_wow_bob": {
+"who": "rex",
+"text": "Brilliant, Bob!"
+},
+"me_win_bob": {
+"who": "rex",
+"text": "You've won, Bob! Well done!"
+},
+"me_hi_bobby": {
+"who": "rex",
+"text": "Welcome along, Bobby!"
+},
+"me_wow_bobby": {
+"who": "rex",
+"text": "Brilliant, Bobby!"
+},
+"me_win_bobby": {
+"who": "rex",
+"text": "You've won, Bobby! Well done!"
+},
+"me_hi_brandon": {
+"who": "rex",
+"text": "Welcome along, Brandon!"
+},
+"me_wow_brandon": {
+"who": "rex",
+"text": "Brilliant, Brandon!"
+},
+"me_win_brandon": {
+"who": "rex",
+"text": "You've won, Brandon! Well done!"
+},
+"me_hi_brenda": {
+"who": "rex",
+"text": "Welcome along, Brenda!"
+},
+"me_wow_brenda": {
+"who": "rex",
+"text": "Brilliant, Brenda!"
+},
+"me_win_brenda": {
+"who": "rex",
+"text": "You've won, Brenda! Well done!"
+},
+"me_hi_brian": {
+"who": "rex",
+"text": "Welcome along, Brian!"
+},
+"me_wow_brian": {
+"who": "rex",
+"text": "Brilliant, Brian!"
+},
+"me_win_brian": {
+"who": "rex",
+"text": "You've won, Brian! Well done!"
+},
+"me_hi_bruce": {
+"who": "rex",
+"text": "Welcome along, Bruce!"
+},
+"me_wow_bruce": {
+"who": "rex",
+"text": "Brilliant, Bruce!"
+},
+"me_win_bruce": {
+"who": "rex",
+"text": "You've won, Bruce! Well done!"
+},
+"me_hi_callum": {
+"who": "rex",
+"text": "Welcome along, Callum!"
+},
+"me_wow_callum": {
+"who": "rex",
+"text": "Brilliant, Callum!"
+},
+"me_win_callum": {
+"who": "rex",
+"text": "You've won, Callum! Well done!"
+},
+"me_hi_cameron": {
+"who": "rex",
+"text": "Welcome along, Cameron!"
+},
+"me_wow_cameron": {
+"who": "rex",
+"text": "Brilliant, Cameron!"
+},
+"me_win_cameron": {
+"who": "rex",
+"text": "You've won, Cameron! Well done!"
+},
+"me_hi_carl": {
+"who": "rex",
+"text": "Welcome along, Carl!"
+},
+"me_wow_carl": {
+"who": "rex",
+"text": "Brilliant, Carl!"
+},
+"me_win_carl": {
+"who": "rex",
+"text": "You've won, Carl! Well done!"
+},
+"me_hi_carol": {
+"who": "rex",
+"text": "Welcome along, Carol!"
+},
+"me_wow_carol": {
+"who": "rex",
+"text": "Brilliant, Carol!"
+},
+"me_win_carol": {
+"who": "rex",
+"text": "You've won, Carol! Well done!"
+},
+"me_hi_caroline": {
+"who": "rex",
+"text": "Welcome along, Caroline!"
+},
+"me_wow_caroline": {
+"who": "rex",
+"text": "Brilliant, Caroline!"
+},
+"me_win_caroline": {
+"who": "rex",
+"text": "You've won, Caroline! Well done!"
+},
+"me_hi_carolyn": {
+"who": "rex",
+"text": "Welcome along, Carolyn!"
+},
+"me_wow_carolyn": {
+"who": "rex",
+"text": "Brilliant, Carolyn!"
+},
+"me_win_carolyn": {
+"who": "rex",
+"text": "You've won, Carolyn! Well done!"
+},
+"me_hi_catherine": {
+"who": "rex",
+"text": "Welcome along, Catherine!"
+},
+"me_wow_catherine": {
+"who": "rex",
+"text": "Brilliant, Catherine!"
+},
+"me_win_catherine": {
+"who": "rex",
+"text": "You've won, Catherine! Well done!"
+},
+"me_hi_charlie": {
+"who": "rex",
+"text": "Welcome along, Charlie!"
+},
+"me_wow_charlie": {
+"who": "rex",
+"text": "Brilliant, Charlie!"
+},
+"me_win_charlie": {
+"who": "rex",
+"text": "You've won, Charlie! Well done!"
+},
+"me_hi_charles": {
+"who": "rex",
+"text": "Welcome along, Charles!"
+},
+"me_wow_charles": {
+"who": "rex",
+"text": "Brilliant, Charles!"
+},
+"me_win_charles": {
+"who": "rex",
+"text": "You've won, Charles! Well done!"
+},
+"me_hi_charlotte": {
+"who": "rex",
+"text": "Welcome along, Charlotte!"
+},
+"me_wow_charlotte": {
+"who": "rex",
+"text": "Brilliant, Charlotte!"
+},
+"me_win_charlotte": {
+"who": "rex",
+"text": "You've won, Charlotte! Well done!"
+},
+"me_hi_chloe": {
+"who": "rex",
+"text": "Welcome along, Chloe!"
+},
+"me_wow_chloe": {
+"who": "rex",
+"text": "Brilliant, Chloe!"
+},
+"me_win_chloe": {
+"who": "rex",
+"text": "You've won, Chloe! Well done!"
+},
+"me_hi_chris": {
+"who": "rex",
+"text": "Welcome along, Chris!"
+},
+"me_wow_chris": {
+"who": "rex",
+"text": "Brilliant, Chris!"
+},
+"me_win_chris": {
+"who": "rex",
+"text": "You've won, Chris! Well done!"
+},
+"me_hi_christine": {
+"who": "rex",
+"text": "Welcome along, Christine!"
+},
+"me_wow_christine": {
+"who": "rex",
+"text": "Brilliant, Christine!"
+},
+"me_win_christine": {
+"who": "rex",
+"text": "You've won, Christine! Well done!"
+},
+"me_hi_christopher": {
+"who": "rex",
+"text": "Welcome along, Christopher!"
+},
+"me_wow_christopher": {
+"who": "rex",
+"text": "Brilliant, Christopher!"
+},
+"me_win_christopher": {
+"who": "rex",
+"text": "You've won, Christopher! Well done!"
+},
+"me_hi_claire": {
+"who": "rex",
+"text": "Welcome along, Claire!"
+},
+"me_wow_claire": {
+"who": "rex",
+"text": "Brilliant, Claire!"
+},
+"me_win_claire": {
+"who": "rex",
+"text": "You've won, Claire! Well done!"
+},
+"me_hi_clare": {
+"who": "rex",
+"text": "Welcome along, Clare!"
+},
+"me_wow_clare": {
+"who": "rex",
+"text": "Brilliant, Clare!"
+},
+"me_win_clare": {
+"who": "rex",
+"text": "You've won, Clare! Well done!"
+},
+"me_hi_colin": {
+"who": "rex",
+"text": "Welcome along, Colin!"
+},
+"me_wow_colin": {
+"who": "rex",
+"text": "Brilliant, Colin!"
+},
+"me_win_colin": {
+"who": "rex",
+"text": "You've won, Colin! Well done!"
+},
+"me_hi_connor": {
+"who": "rex",
+"text": "Welcome along, Connor!"
+},
+"me_wow_connor": {
+"who": "rex",
+"text": "Brilliant, Connor!"
+},
+"me_win_connor": {
+"who": "rex",
+"text": "You've won, Connor! Well done!"
+},
+"me_hi_craig": {
+"who": "rex",
+"text": "Welcome along, Craig!"
+},
+"me_wow_craig": {
+"who": "rex",
+"text": "Brilliant, Craig!"
+},
+"me_win_craig": {
+"who": "rex",
+"text": "You've won, Craig! Well done!"
+},
+"me_hi_daisy": {
+"who": "rex",
+"text": "Welcome along, Daisy!"
+},
+"me_wow_daisy": {
+"who": "rex",
+"text": "Brilliant, Daisy!"
+},
+"me_win_daisy": {
+"who": "rex",
+"text": "You've won, Daisy! Well done!"
+},
+"me_hi_dan": {
+"who": "rex",
+"text": "Welcome along, Dan!"
+},
+"me_wow_dan": {
+"who": "rex",
+"text": "Brilliant, Dan!"
+},
+"me_win_dan": {
+"who": "rex",
+"text": "You've won, Dan! Well done!"
+},
+"me_hi_daniel": {
+"who": "rex",
+"text": "Welcome along, Daniel!"
+},
+"me_wow_daniel": {
+"who": "rex",
+"text": "Brilliant, Daniel!"
+},
+"me_win_daniel": {
+"who": "rex",
+"text": "You've won, Daniel! Well done!"
+},
+"me_hi_danielle": {
+"who": "rex",
+"text": "Welcome along, Danielle!"
+},
+"me_wow_danielle": {
+"who": "rex",
+"text": "Brilliant, Danielle!"
+},
+"me_win_danielle": {
+"who": "rex",
+"text": "You've won, Danielle! Well done!"
+},
+"me_hi_danny": {
+"who": "rex",
+"text": "Welcome along, Danny!"
+},
+"me_wow_danny": {
+"who": "rex",
+"text": "Brilliant, Danny!"
+},
+"me_win_danny": {
+"who": "rex",
+"text": "You've won, Danny! Well done!"
+},
+"me_hi_darren": {
+"who": "rex",
+"text": "Welcome along, Darren!"
+},
+"me_wow_darren": {
+"who": "rex",
+"text": "Brilliant, Darren!"
+},
+"me_win_darren": {
+"who": "rex",
+"text": "You've won, Darren! Well done!"
+},
+"me_hi_dave": {
+"who": "rex",
+"text": "Welcome along, Dave!"
+},
+"me_wow_dave": {
+"who": "rex",
+"text": "Brilliant, Dave!"
+},
+"me_win_dave": {
+"who": "rex",
+"text": "You've won, Dave! Well done!"
+},
+"me_hi_david": {
+"who": "rex",
+"text": "Welcome along, David!"
+},
+"me_wow_david": {
+"who": "rex",
+"text": "Brilliant, David!"
+},
+"me_win_david": {
+"who": "rex",
+"text": "You've won, David! Well done!"
+},
+"me_hi_dawn": {
+"who": "rex",
+"text": "Welcome along, Dawn!"
+},
+"me_wow_dawn": {
+"who": "rex",
+"text": "Brilliant, Dawn!"
+},
+"me_win_dawn": {
+"who": "rex",
+"text": "You've won, Dawn! Well done!"
+},
+"me_hi_dean": {
+"who": "rex",
+"text": "Welcome along, Dean!"
+},
+"me_wow_dean": {
+"who": "rex",
+"text": "Brilliant, Dean!"
+},
+"me_win_dean": {
+"who": "rex",
+"text": "You've won, Dean! Well done!"
+},
+"me_hi_deborah": {
+"who": "rex",
+"text": "Welcome along, Deborah!"
+},
+"me_wow_deborah": {
+"who": "rex",
+"text": "Brilliant, Deborah!"
+},
+"me_win_deborah": {
+"who": "rex",
+"text": "You've won, Deborah! Well done!"
+},
+"me_hi_debbie": {
+"who": "rex",
+"text": "Welcome along, Debbie!"
+},
+"me_wow_debbie": {
+"who": "rex",
+"text": "Brilliant, Debbie!"
+},
+"me_win_debbie": {
+"who": "rex",
+"text": "You've won, Debbie! Well done!"
+},
+"me_hi_declan": {
+"who": "rex",
+"text": "Welcome along, Declan!"
+},
+"me_wow_declan": {
+"who": "rex",
+"text": "Brilliant, Declan!"
+},
+"me_win_declan": {
+"who": "rex",
+"text": "You've won, Declan! Well done!"
+},
+"me_hi_dennis": {
+"who": "rex",
+"text": "Welcome along, Dennis!"
+},
+"me_wow_dennis": {
+"who": "rex",
+"text": "Brilliant, Dennis!"
+},
+"me_win_dennis": {
+"who": "rex",
+"text": "You've won, Dennis! Well done!"
+},
+"me_hi_derek": {
+"who": "rex",
+"text": "Welcome along, Derek!"
+},
+"me_wow_derek": {
+"who": "rex",
+"text": "Brilliant, Derek!"
+},
+"me_win_derek": {
+"who": "rex",
+"text": "You've won, Derek! Well done!"
+},
+"me_hi_diane": {
+"who": "rex",
+"text": "Welcome along, Diane!"
+},
+"me_wow_diane": {
+"who": "rex",
+"text": "Brilliant, Diane!"
+},
+"me_win_diane": {
+"who": "rex",
+"text": "You've won, Diane! Well done!"
+},
+"me_hi_dominic": {
+"who": "rex",
+"text": "Welcome along, Dominic!"
+},
+"me_wow_dominic": {
+"who": "rex",
+"text": "Brilliant, Dominic!"
+},
+"me_win_dominic": {
+"who": "rex",
+"text": "You've won, Dominic! Well done!"
+},
+"me_hi_donna": {
+"who": "rex",
+"text": "Welcome along, Donna!"
+},
+"me_wow_donna": {
+"who": "rex",
+"text": "Brilliant, Donna!"
+},
+"me_win_donna": {
+"who": "rex",
+"text": "You've won, Donna! Well done!"
+},
+"me_hi_dylan": {
+"who": "rex",
+"text": "Welcome along, Dylan!"
+},
+"me_wow_dylan": {
+"who": "rex",
+"text": "Brilliant, Dylan!"
+},
+"me_win_dylan": {
+"who": "rex",
+"text": "You've won, Dylan! Well done!"
+},
+"me_hi_eddie": {
+"who": "rex",
+"text": "Welcome along, Eddie!"
+},
+"me_wow_eddie": {
+"who": "rex",
+"text": "Brilliant, Eddie!"
+},
+"me_win_eddie": {
+"who": "rex",
+"text": "You've won, Eddie! Well done!"
+},
+"me_hi_edward": {
+"who": "rex",
+"text": "Welcome along, Edward!"
+},
+"me_wow_edward": {
+"who": "rex",
+"text": "Brilliant, Edward!"
+},
+"me_win_edward": {
+"who": "rex",
+"text": "You've won, Edward! Well done!"
+},
+"me_hi_eileen": {
+"who": "rex",
+"text": "Welcome along, Eileen!"
+},
+"me_wow_eileen": {
+"who": "rex",
+"text": "Brilliant, Eileen!"
+},
+"me_win_eileen": {
+"who": "rex",
+"text": "You've won, Eileen! Well done!"
+},
+"me_hi_eleanor": {
+"who": "rex",
+"text": "Welcome along, Eleanor!"
+},
+"me_wow_eleanor": {
+"who": "rex",
+"text": "Brilliant, Eleanor!"
+},
+"me_win_eleanor": {
+"who": "rex",
+"text": "You've won, Eleanor! Well done!"
+},
+"me_hi_elaine": {
+"who": "rex",
+"text": "Welcome along, Elaine!"
+},
+"me_wow_elaine": {
+"who": "rex",
+"text": "Brilliant, Elaine!"
+},
+"me_win_elaine": {
+"who": "rex",
+"text": "You've won, Elaine! Well done!"
+},
+"me_hi_elizabeth": {
+"who": "rex",
+"text": "Welcome along, Elizabeth!"
+},
+"me_wow_elizabeth": {
+"who": "rex",
+"text": "Brilliant, Elizabeth!"
+},
+"me_win_elizabeth": {
+"who": "rex",
+"text": "You've won, Elizabeth! Well done!"
+},
+"me_hi_ella": {
+"who": "rex",
+"text": "Welcome along, Ella!"
+},
+"me_wow_ella": {
+"who": "rex",
+"text": "Brilliant, Ella!"
+},
+"me_win_ella": {
+"who": "rex",
+"text": "You've won, Ella! Well done!"
+},
+"me_hi_ellie": {
+"who": "rex",
+"text": "Welcome along, Ellie!"
+},
+"me_wow_ellie": {
+"who": "rex",
+"text": "Brilliant, Ellie!"
+},
+"me_win_ellie": {
+"who": "rex",
+"text": "You've won, Ellie! Well done!"
+},
+"me_hi_elliot": {
+"who": "rex",
+"text": "Welcome along, Elliot!"
+},
+"me_wow_elliot": {
+"who": "rex",
+"text": "Brilliant, Elliot!"
+},
+"me_win_elliot": {
+"who": "rex",
+"text": "You've won, Elliot! Well done!"
+},
+"me_hi_emily": {
+"who": "rex",
+"text": "Welcome along, Emily!"
+},
+"me_wow_emily": {
+"who": "rex",
+"text": "Brilliant, Emily!"
+},
+"me_win_emily": {
+"who": "rex",
+"text": "You've won, Emily! Well done!"
+},
+"me_hi_emma": {
+"who": "rex",
+"text": "Welcome along, Emma!"
+},
+"me_wow_emma": {
+"who": "rex",
+"text": "Brilliant, Emma!"
+},
+"me_win_emma": {
+"who": "rex",
+"text": "You've won, Emma! Well done!"
+},
+"me_hi_eric": {
+"who": "rex",
+"text": "Welcome along, Eric!"
+},
+"me_wow_eric": {
+"who": "rex",
+"text": "Brilliant, Eric!"
+},
+"me_win_eric": {
+"who": "rex",
+"text": "You've won, Eric! Well done!"
+},
+"me_hi_erin": {
+"who": "rex",
+"text": "Welcome along, Erin!"
+},
+"me_wow_erin": {
+"who": "rex",
+"text": "Brilliant, Erin!"
+},
+"me_win_erin": {
+"who": "rex",
+"text": "You've won, Erin! Well done!"
+},
+"me_hi_ethan": {
+"who": "rex",
+"text": "Welcome along, Ethan!"
+},
+"me_wow_ethan": {
+"who": "rex",
+"text": "Brilliant, Ethan!"
+},
+"me_win_ethan": {
+"who": "rex",
+"text": "You've won, Ethan! Well done!"
+},
+"me_hi_eve": {
+"who": "rex",
+"text": "Welcome along, Eve!"
+},
+"me_wow_eve": {
+"who": "rex",
+"text": "Brilliant, Eve!"
+},
+"me_win_eve": {
+"who": "rex",
+"text": "You've won, Eve! Well done!"
+},
+"me_hi_evie": {
+"who": "rex",
+"text": "Welcome along, Evie!"
+},
+"me_wow_evie": {
+"who": "rex",
+"text": "Brilliant, Evie!"
+},
+"me_win_evie": {
+"who": "rex",
+"text": "You've won, Evie! Well done!"
+},
+"me_hi_faisal": {
+"who": "rex",
+"text": "Welcome along, Faisal!"
+},
+"me_wow_faisal": {
+"who": "rex",
+"text": "Brilliant, Faisal!"
+},
+"me_win_faisal": {
+"who": "rex",
+"text": "You've won, Faisal! Well done!"
+},
+"me_hi_fatima": {
+"who": "rex",
+"text": "Welcome along, Fatima!"
+},
+"me_wow_fatima": {
+"who": "rex",
+"text": "Brilliant, Fatima!"
+},
+"me_win_fatima": {
+"who": "rex",
+"text": "You've won, Fatima! Well done!"
+},
+"me_hi_fiona": {
+"who": "rex",
+"text": "Welcome along, Fiona!"
+},
+"me_wow_fiona": {
+"who": "rex",
+"text": "Brilliant, Fiona!"
+},
+"me_win_fiona": {
+"who": "rex",
+"text": "You've won, Fiona! Well done!"
+},
+"me_hi_florence": {
+"who": "rex",
+"text": "Welcome along, Florence!"
+},
+"me_wow_florence": {
+"who": "rex",
+"text": "Brilliant, Florence!"
+},
+"me_win_florence": {
+"who": "rex",
+"text": "You've won, Florence! Well done!"
+},
+"me_hi_frank": {
+"who": "rex",
+"text": "Welcome along, Frank!"
+},
+"me_wow_frank": {
+"who": "rex",
+"text": "Brilliant, Frank!"
+},
+"me_win_frank": {
+"who": "rex",
+"text": "You've won, Frank! Well done!"
+},
+"me_hi_freddie": {
+"who": "rex",
+"text": "Welcome along, Freddie!"
+},
+"me_wow_freddie": {
+"who": "rex",
+"text": "Brilliant, Freddie!"
+},
+"me_win_freddie": {
+"who": "rex",
+"text": "You've won, Freddie! Well done!"
+},
+"me_hi_freya": {
+"who": "rex",
+"text": "Welcome along, Freya!"
+},
+"me_wow_freya": {
+"who": "rex",
+"text": "Brilliant, Freya!"
+},
+"me_win_freya": {
+"who": "rex",
+"text": "You've won, Freya! Well done!"
+},
+"me_hi_gail": {
+"who": "rex",
+"text": "Welcome along, Gail!"
+},
+"me_wow_gail": {
+"who": "rex",
+"text": "Brilliant, Gail!"
+},
+"me_win_gail": {
+"who": "rex",
+"text": "You've won, Gail! Well done!"
+},
+"me_hi_gareth": {
+"who": "rex",
+"text": "Welcome along, Gareth!"
+},
+"me_wow_gareth": {
+"who": "rex",
+"text": "Brilliant, Gareth!"
+},
+"me_win_gareth": {
+"who": "rex",
+"text": "You've won, Gareth! Well done!"
+},
+"me_hi_gary": {
+"who": "rex",
+"text": "Welcome along, Gary!"
+},
+"me_wow_gary": {
+"who": "rex",
+"text": "Brilliant, Gary!"
+},
+"me_win_gary": {
+"who": "rex",
+"text": "You've won, Gary! Well done!"
+},
+"me_hi_gavin": {
+"who": "rex",
+"text": "Welcome along, Gavin!"
+},
+"me_wow_gavin": {
+"who": "rex",
+"text": "Brilliant, Gavin!"
+},
+"me_win_gavin": {
+"who": "rex",
+"text": "You've won, Gavin! Well done!"
+},
+"me_hi_gemma": {
+"who": "rex",
+"text": "Welcome along, Gemma!"
+},
+"me_wow_gemma": {
+"who": "rex",
+"text": "Brilliant, Gemma!"
+},
+"me_win_gemma": {
+"who": "rex",
+"text": "You've won, Gemma! Well done!"
+},
+"me_hi_geoff": {
+"who": "rex",
+"text": "Welcome along, Geoff!"
+},
+"me_wow_geoff": {
+"who": "rex",
+"text": "Brilliant, Geoff!"
+},
+"me_win_geoff": {
+"who": "rex",
+"text": "You've won, Geoff! Well done!"
+},
+"me_hi_george": {
+"who": "rex",
+"text": "Welcome along, George!"
+},
+"me_wow_george": {
+"who": "rex",
+"text": "Brilliant, George!"
+},
+"me_win_george": {
+"who": "rex",
+"text": "You've won, George! Well done!"
+},
+"me_hi_georgia": {
+"who": "rex",
+"text": "Welcome along, Georgia!"
+},
+"me_wow_georgia": {
+"who": "rex",
+"text": "Brilliant, Georgia!"
+},
+"me_win_georgia": {
+"who": "rex",
+"text": "You've won, Georgia! Well done!"
+},
+"me_hi_gill": {
+"who": "rex",
+"text": "Welcome along, Gill!"
+},
+"me_wow_gill": {
+"who": "rex",
+"text": "Brilliant, Gill!"
+},
+"me_win_gill": {
+"who": "rex",
+"text": "You've won, Gill! Well done!"
+},
+"me_hi_glen": {
+"who": "rex",
+"text": "Welcome along, Glen!"
+},
+"me_wow_glen": {
+"who": "rex",
+"text": "Brilliant, Glen!"
+},
+"me_win_glen": {
+"who": "rex",
+"text": "You've won, Glen! Well done!"
+},
+"me_hi_gordon": {
+"who": "rex",
+"text": "Welcome along, Gordon!"
+},
+"me_wow_gordon": {
+"who": "rex",
+"text": "Brilliant, Gordon!"
+},
+"me_win_gordon": {
+"who": "rex",
+"text": "You've won, Gordon! Well done!"
+},
+"me_hi_grace": {
+"who": "rex",
+"text": "Welcome along, Grace!"
+},
+"me_wow_grace": {
+"who": "rex",
+"text": "Brilliant, Grace!"
+},
+"me_win_grace": {
+"who": "rex",
+"text": "You've won, Grace! Well done!"
+},
+"me_hi_graham": {
+"who": "rex",
+"text": "Welcome along, Graham!"
+},
+"me_wow_graham": {
+"who": "rex",
+"text": "Brilliant, Graham!"
+},
+"me_win_graham": {
+"who": "rex",
+"text": "You've won, Graham! Well done!"
+},
+"me_hi_hannah": {
+"who": "rex",
+"text": "Welcome along, Hannah!"
+},
+"me_wow_hannah": {
+"who": "rex",
+"text": "Brilliant, Hannah!"
+},
+"me_win_hannah": {
+"who": "rex",
+"text": "You've won, Hannah! Well done!"
+},
+"me_hi_harley": {
+"who": "rex",
+"text": "Welcome along, Harley!"
+},
+"me_wow_harley": {
+"who": "rex",
+"text": "Brilliant, Harley!"
+},
+"me_win_harley": {
+"who": "rex",
+"text": "You've won, Harley! Well done!"
+},
+"me_hi_harriet": {
+"who": "rex",
+"text": "Welcome along, Harriet!"
+},
+"me_wow_harriet": {
+"who": "rex",
+"text": "Brilliant, Harriet!"
+},
+"me_win_harriet": {
+"who": "rex",
+"text": "You've won, Harriet! Well done!"
+},
+"me_hi_harrison": {
+"who": "rex",
+"text": "Welcome along, Harrison!"
+},
+"me_wow_harrison": {
+"who": "rex",
+"text": "Brilliant, Harrison!"
+},
+"me_win_harrison": {
+"who": "rex",
+"text": "You've won, Harrison! Well done!"
+},
+"me_hi_harry": {
+"who": "rex",
+"text": "Welcome along, Harry!"
+},
+"me_wow_harry": {
+"who": "rex",
+"text": "Brilliant, Harry!"
+},
+"me_win_harry": {
+"who": "rex",
+"text": "You've won, Harry! Well done!"
+},
+"me_hi_harvey": {
+"who": "rex",
+"text": "Welcome along, Harvey!"
+},
+"me_wow_harvey": {
+"who": "rex",
+"text": "Brilliant, Harvey!"
+},
+"me_win_harvey": {
+"who": "rex",
+"text": "You've won, Harvey! Well done!"
+},
+"me_hi_hassan": {
+"who": "rex",
+"text": "Welcome along, Hassan!"
+},
+"me_wow_hassan": {
+"who": "rex",
+"text": "Brilliant, Hassan!"
+},
+"me_win_hassan": {
+"who": "rex",
+"text": "You've won, Hassan! Well done!"
+},
+"me_hi_hayley": {
+"who": "rex",
+"text": "Welcome along, Hayley!"
+},
+"me_wow_hayley": {
+"who": "rex",
+"text": "Brilliant, Hayley!"
+},
+"me_win_hayley": {
+"who": "rex",
+"text": "You've won, Hayley! Well done!"
+},
+"me_hi_heather": {
+"who": "rex",
+"text": "Welcome along, Heather!"
+},
+"me_wow_heather": {
+"who": "rex",
+"text": "Brilliant, Heather!"
+},
+"me_win_heather": {
+"who": "rex",
+"text": "You've won, Heather! Well done!"
+},
+"me_hi_helen": {
+"who": "rex",
+"text": "Welcome along, Helen!"
+},
+"me_wow_helen": {
+"who": "rex",
+"text": "Brilliant, Helen!"
+},
+"me_win_helen": {
+"who": "rex",
+"text": "You've won, Helen! Well done!"
+},
+"me_hi_henry": {
+"who": "rex",
+"text": "Welcome along, Henry!"
+},
+"me_wow_henry": {
+"who": "rex",
+"text": "Brilliant, Henry!"
+},
+"me_win_henry": {
+"who": "rex",
+"text": "You've won, Henry! Well done!"
+},
+"me_hi_holly": {
+"who": "rex",
+"text": "Welcome along, Holly!"
+},
+"me_wow_holly": {
+"who": "rex",
+"text": "Brilliant, Holly!"
+},
+"me_win_holly": {
+"who": "rex",
+"text": "You've won, Holly! Well done!"
+},
+"me_hi_hugh": {
+"who": "rex",
+"text": "Welcome along, Hugh!"
+},
+"me_wow_hugh": {
+"who": "rex",
+"text": "Brilliant, Hugh!"
+},
+"me_win_hugh": {
+"who": "rex",
+"text": "You've won, Hugh! Well done!"
+},
+"me_hi_ian": {
+"who": "rex",
+"text": "Welcome along, Ian!"
+},
+"me_wow_ian": {
+"who": "rex",
+"text": "Brilliant, Ian!"
+},
+"me_win_ian": {
+"who": "rex",
+"text": "You've won, Ian! Well done!"
+},
+"me_hi_imran": {
+"who": "rex",
+"text": "Welcome along, Imran!"
+},
+"me_wow_imran": {
+"who": "rex",
+"text": "Brilliant, Imran!"
+},
+"me_win_imran": {
+"who": "rex",
+"text": "You've won, Imran! Well done!"
+},
+"me_hi_isaac": {
+"who": "rex",
+"text": "Welcome along, Isaac!"
+},
+"me_wow_isaac": {
+"who": "rex",
+"text": "Brilliant, Isaac!"
+},
+"me_win_isaac": {
+"who": "rex",
+"text": "You've won, Isaac! Well done!"
+},
+"me_hi_isabel": {
+"who": "rex",
+"text": "Welcome along, Isabel!"
+},
+"me_wow_isabel": {
+"who": "rex",
+"text": "Brilliant, Isabel!"
+},
+"me_win_isabel": {
+"who": "rex",
+"text": "You've won, Isabel! Well done!"
+},
+"me_hi_isabella": {
+"who": "rex",
+"text": "Welcome along, Isabella!"
+},
+"me_wow_isabella": {
+"who": "rex",
+"text": "Brilliant, Isabella!"
+},
+"me_win_isabella": {
+"who": "rex",
+"text": "You've won, Isabella! Well done!"
+},
+"me_hi_isla": {
+"who": "rex",
+"text": "Welcome along, Isla!"
+},
+"me_wow_isla": {
+"who": "rex",
+"text": "Brilliant, Isla!"
+},
+"me_win_isla": {
+"who": "rex",
+"text": "You've won, Isla! Well done!"
+},
+"me_hi_ivy": {
+"who": "rex",
+"text": "Welcome along, Ivy!"
+},
+"me_wow_ivy": {
+"who": "rex",
+"text": "Brilliant, Ivy!"
+},
+"me_win_ivy": {
+"who": "rex",
+"text": "You've won, Ivy! Well done!"
+},
+"me_hi_jack": {
+"who": "rex",
+"text": "Welcome along, Jack!"
+},
+"me_wow_jack": {
+"who": "rex",
+"text": "Brilliant, Jack!"
+},
+"me_win_jack": {
+"who": "rex",
+"text": "You've won, Jack! Well done!"
+},
+"me_hi_jackie": {
+"who": "rex",
+"text": "Welcome along, Jackie!"
+},
+"me_wow_jackie": {
+"who": "rex",
+"text": "Brilliant, Jackie!"
+},
+"me_win_jackie": {
+"who": "rex",
+"text": "You've won, Jackie! Well done!"
+},
+"me_hi_jacob": {
+"who": "rex",
+"text": "Welcome along, Jacob!"
+},
+"me_wow_jacob": {
+"who": "rex",
+"text": "Brilliant, Jacob!"
+},
+"me_win_jacob": {
+"who": "rex",
+"text": "You've won, Jacob! Well done!"
+},
+"me_hi_jade": {
+"who": "rex",
+"text": "Welcome along, Jade!"
+},
+"me_wow_jade": {
+"who": "rex",
+"text": "Brilliant, Jade!"
+},
+"me_win_jade": {
+"who": "rex",
+"text": "You've won, Jade! Well done!"
+},
+"me_hi_jake": {
+"who": "rex",
+"text": "Welcome along, Jake!"
+},
+"me_wow_jake": {
+"who": "rex",
+"text": "Brilliant, Jake!"
+},
+"me_win_jake": {
+"who": "rex",
+"text": "You've won, Jake! Well done!"
+},
+"me_hi_james": {
+"who": "rex",
+"text": "Welcome along, James!"
+},
+"me_wow_james": {
+"who": "rex",
+"text": "Brilliant, James!"
+},
+"me_win_james": {
+"who": "rex",
+"text": "You've won, James! Well done!"
+},
+"me_hi_jamie": {
+"who": "rex",
+"text": "Welcome along, Jamie!"
+},
+"me_wow_jamie": {
+"who": "rex",
+"text": "Brilliant, Jamie!"
+},
+"me_win_jamie": {
+"who": "rex",
+"text": "You've won, Jamie! Well done!"
+},
+"me_hi_jan": {
+"who": "rex",
+"text": "Welcome along, Jan!"
+},
+"me_wow_jan": {
+"who": "rex",
+"text": "Brilliant, Jan!"
+},
+"me_win_jan": {
+"who": "rex",
+"text": "You've won, Jan! Well done!"
+},
+"me_hi_jane": {
+"who": "rex",
+"text": "Welcome along, Jane!"
+},
+"me_wow_jane": {
+"who": "rex",
+"text": "Brilliant, Jane!"
+},
+"me_win_jane": {
+"who": "rex",
+"text": "You've won, Jane! Well done!"
+},
+"me_hi_janet": {
+"who": "rex",
+"text": "Welcome along, Janet!"
+},
+"me_wow_janet": {
+"who": "rex",
+"text": "Brilliant, Janet!"
+},
+"me_win_janet": {
+"who": "rex",
+"text": "You've won, Janet! Well done!"
+},
+"me_hi_jasmine": {
+"who": "rex",
+"text": "Welcome along, Jasmine!"
+},
+"me_wow_jasmine": {
+"who": "rex",
+"text": "Brilliant, Jasmine!"
+},
+"me_win_jasmine": {
+"who": "rex",
+"text": "You've won, Jasmine! Well done!"
+},
+"me_hi_jason": {
+"who": "rex",
+"text": "Welcome along, Jason!"
+},
+"me_wow_jason": {
+"who": "rex",
+"text": "Brilliant, Jason!"
+},
+"me_win_jason": {
+"who": "rex",
+"text": "You've won, Jason! Well done!"
+},
+"me_hi_jay": {
+"who": "rex",
+"text": "Welcome along, Jay!"
+},
+"me_wow_jay": {
+"who": "rex",
+"text": "Brilliant, Jay!"
+},
+"me_win_jay": {
+"who": "rex",
+"text": "You've won, Jay! Well done!"
+},
+"me_hi_jayden": {
+"who": "rex",
+"text": "Welcome along, Jayden!"
+},
+"me_wow_jayden": {
+"who": "rex",
+"text": "Brilliant, Jayden!"
+},
+"me_win_jayden": {
+"who": "rex",
+"text": "You've won, Jayden! Well done!"
+},
+"me_hi_jean": {
+"who": "rex",
+"text": "Welcome along, Jean!"
+},
+"me_wow_jean": {
+"who": "rex",
+"text": "Brilliant, Jean!"
+},
+"me_win_jean": {
+"who": "rex",
+"text": "You've won, Jean! Well done!"
+},
+"me_hi_jeff": {
+"who": "rex",
+"text": "Welcome along, Jeff!"
+},
+"me_wow_jeff": {
+"who": "rex",
+"text": "Brilliant, Jeff!"
+},
+"me_win_jeff": {
+"who": "rex",
+"text": "You've won, Jeff! Well done!"
+},
+"me_hi_jen": {
+"who": "rex",
+"text": "Welcome along, Jen!"
+},
+"me_wow_jen": {
+"who": "rex",
+"text": "Brilliant, Jen!"
+},
+"me_win_jen": {
+"who": "rex",
+"text": "You've won, Jen! Well done!"
+},
+"me_hi_jennifer": {
+"who": "rex",
+"text": "Welcome along, Jennifer!"
+},
+"me_wow_jennifer": {
+"who": "rex",
+"text": "Brilliant, Jennifer!"
+},
+"me_win_jennifer": {
+"who": "rex",
+"text": "You've won, Jennifer! Well done!"
+},
+"me_hi_jenny": {
+"who": "rex",
+"text": "Welcome along, Jenny!"
+},
+"me_wow_jenny": {
+"who": "rex",
+"text": "Brilliant, Jenny!"
+},
+"me_win_jenny": {
+"who": "rex",
+"text": "You've won, Jenny! Well done!"
+},
+"me_hi_jess": {
+"who": "rex",
+"text": "Welcome along, Jess!"
+},
+"me_wow_jess": {
+"who": "rex",
+"text": "Brilliant, Jess!"
+},
+"me_win_jess": {
+"who": "rex",
+"text": "You've won, Jess! Well done!"
+},
+"me_hi_jessica": {
+"who": "rex",
+"text": "Welcome along, Jessica!"
+},
+"me_wow_jessica": {
+"who": "rex",
+"text": "Brilliant, Jessica!"
+},
+"me_win_jessica": {
+"who": "rex",
+"text": "You've won, Jessica! Well done!"
+},
+"me_hi_jill": {
+"who": "rex",
+"text": "Welcome along, Jill!"
+},
+"me_wow_jill": {
+"who": "rex",
+"text": "Brilliant, Jill!"
+},
+"me_win_jill": {
+"who": "rex",
+"text": "You've won, Jill! Well done!"
+},
+"me_hi_jim": {
+"who": "rex",
+"text": "Welcome along, Jim!"
+},
+"me_wow_jim": {
+"who": "rex",
+"text": "Brilliant, Jim!"
+},
+"me_win_jim": {
+"who": "rex",
+"text": "You've won, Jim! Well done!"
+},
+"me_hi_jo": {
+"who": "rex",
+"text": "Welcome along, Jo!"
+},
+"me_wow_jo": {
+"who": "rex",
+"text": "Brilliant, Jo!"
+},
+"me_win_jo": {
+"who": "rex",
+"text": "You've won, Jo! Well done!"
+},
+"me_hi_joan": {
+"who": "rex",
+"text": "Welcome along, Joan!"
+},
+"me_wow_joan": {
+"who": "rex",
+"text": "Brilliant, Joan!"
+},
+"me_win_joan": {
+"who": "rex",
+"text": "You've won, Joan! Well done!"
+},
+"me_hi_joanne": {
+"who": "rex",
+"text": "Welcome along, Joanne!"
+},
+"me_wow_joanne": {
+"who": "rex",
+"text": "Brilliant, Joanne!"
+},
+"me_win_joanne": {
+"who": "rex",
+"text": "You've won, Joanne! Well done!"
+},
+"me_hi_joe": {
+"who": "rex",
+"text": "Welcome along, Joe!"
+},
+"me_wow_joe": {
+"who": "rex",
+"text": "Brilliant, Joe!"
+},
+"me_win_joe": {
+"who": "rex",
+"text": "You've won, Joe! Well done!"
+},
+"me_hi_joel": {
+"who": "rex",
+"text": "Welcome along, Joel!"
+},
+"me_wow_joel": {
+"who": "rex",
+"text": "Brilliant, Joel!"
+},
+"me_win_joel": {
+"who": "rex",
+"text": "You've won, Joel! Well done!"
+},
+"me_hi_john": {
+"who": "rex",
+"text": "Welcome along, John!"
+},
+"me_wow_john": {
+"who": "rex",
+"text": "Brilliant, John!"
+},
+"me_win_john": {
+"who": "rex",
+"text": "You've won, John! Well done!"
+},
+"me_hi_jon": {
+"who": "rex",
+"text": "Welcome along, Jon!"
+},
+"me_wow_jon": {
+"who": "rex",
+"text": "Brilliant, Jon!"
+},
+"me_win_jon": {
+"who": "rex",
+"text": "You've won, Jon! Well done!"
+},
+"me_hi_jonathan": {
+"who": "rex",
+"text": "Welcome along, Jonathan!"
+},
+"me_wow_jonathan": {
+"who": "rex",
+"text": "Brilliant, Jonathan!"
+},
+"me_win_jonathan": {
+"who": "rex",
+"text": "You've won, Jonathan! Well done!"
+},
+"me_hi_jordan": {
+"who": "rex",
+"text": "Welcome along, Jordan!"
+},
+"me_wow_jordan": {
+"who": "rex",
+"text": "Brilliant, Jordan!"
+},
+"me_win_jordan": {
+"who": "rex",
+"text": "You've won, Jordan! Well done!"
+},
+"me_hi_joseph": {
+"who": "rex",
+"text": "Welcome along, Joseph!"
+},
+"me_wow_joseph": {
+"who": "rex",
+"text": "Brilliant, Joseph!"
+},
+"me_win_joseph": {
+"who": "rex",
+"text": "You've won, Joseph! Well done!"
+},
+"me_hi_josh": {
+"who": "rex",
+"text": "Welcome along, Josh!"
+},
+"me_wow_josh": {
+"who": "rex",
+"text": "Brilliant, Josh!"
+},
+"me_win_josh": {
+"who": "rex",
+"text": "You've won, Josh! Well done!"
+},
+"me_hi_joshua": {
+"who": "rex",
+"text": "Welcome along, Joshua!"
+},
+"me_wow_joshua": {
+"who": "rex",
+"text": "Brilliant, Joshua!"
+},
+"me_win_joshua": {
+"who": "rex",
+"text": "You've won, Joshua! Well done!"
+},
+"me_hi_joy": {
+"who": "rex",
+"text": "Welcome along, Joy!"
+},
+"me_wow_joy": {
+"who": "rex",
+"text": "Brilliant, Joy!"
+},
+"me_win_joy": {
+"who": "rex",
+"text": "You've won, Joy! Well done!"
+},
+"me_hi_joyce": {
+"who": "rex",
+"text": "Welcome along, Joyce!"
+},
+"me_wow_joyce": {
+"who": "rex",
+"text": "Brilliant, Joyce!"
+},
+"me_win_joyce": {
+"who": "rex",
+"text": "You've won, Joyce! Well done!"
+},
+"me_hi_julia": {
+"who": "rex",
+"text": "Welcome along, Julia!"
+},
+"me_wow_julia": {
+"who": "rex",
+"text": "Brilliant, Julia!"
+},
+"me_win_julia": {
+"who": "rex",
+"text": "You've won, Julia! Well done!"
+},
+"me_hi_julie": {
+"who": "rex",
+"text": "Welcome along, Julie!"
+},
+"me_wow_julie": {
+"who": "rex",
+"text": "Brilliant, Julie!"
+},
+"me_win_julie": {
+"who": "rex",
+"text": "You've won, Julie! Well done!"
+},
+"me_hi_june": {
+"who": "rex",
+"text": "Welcome along, June!"
+},
+"me_wow_june": {
+"who": "rex",
+"text": "Brilliant, June!"
+},
+"me_win_june": {
+"who": "rex",
+"text": "You've won, June! Well done!"
+},
+"me_hi_karen": {
+"who": "rex",
+"text": "Welcome along, Karen!"
+},
+"me_wow_karen": {
+"who": "rex",
+"text": "Brilliant, Karen!"
+},
+"me_win_karen": {
+"who": "rex",
+"text": "You've won, Karen! Well done!"
+},
+"me_hi_kate": {
+"who": "rex",
+"text": "Welcome along, Kate!"
+},
+"me_wow_kate": {
+"who": "rex",
+"text": "Brilliant, Kate!"
+},
+"me_win_kate": {
+"who": "rex",
+"text": "You've won, Kate! Well done!"
+},
+"me_hi_katie": {
+"who": "rex",
+"text": "Welcome along, Katie!"
+},
+"me_wow_katie": {
+"who": "rex",
+"text": "Brilliant, Katie!"
+},
+"me_win_katie": {
+"who": "rex",
+"text": "You've won, Katie! Well done!"
+},
+"me_hi_kathleen": {
+"who": "rex",
+"text": "Welcome along, Kathleen!"
+},
+"me_wow_kathleen": {
+"who": "rex",
+"text": "Brilliant, Kathleen!"
+},
+"me_win_kathleen": {
+"who": "rex",
+"text": "You've won, Kathleen! Well done!"
+},
+"me_hi_kay": {
+"who": "rex",
+"text": "Welcome along, Kay!"
+},
+"me_wow_kay": {
+"who": "rex",
+"text": "Brilliant, Kay!"
+},
+"me_win_kay": {
+"who": "rex",
+"text": "You've won, Kay! Well done!"
+},
+"me_hi_keith": {
+"who": "rex",
+"text": "Welcome along, Keith!"
+},
+"me_wow_keith": {
+"who": "rex",
+"text": "Brilliant, Keith!"
+},
+"me_win_keith": {
+"who": "rex",
+"text": "You've won, Keith! Well done!"
+},
+"me_hi_kelly": {
+"who": "rex",
+"text": "Welcome along, Kelly!"
+},
+"me_wow_kelly": {
+"who": "rex",
+"text": "Brilliant, Kelly!"
+},
+"me_win_kelly": {
+"who": "rex",
+"text": "You've won, Kelly! Well done!"
+},
+"me_hi_ken": {
+"who": "rex",
+"text": "Welcome along, Ken!"
+},
+"me_wow_ken": {
+"who": "rex",
+"text": "Brilliant, Ken!"
+},
+"me_win_ken": {
+"who": "rex",
+"text": "You've won, Ken! Well done!"
+},
+"me_hi_kerry": {
+"who": "rex",
+"text": "Welcome along, Kerry!"
+},
+"me_wow_kerry": {
+"who": "rex",
+"text": "Brilliant, Kerry!"
+},
+"me_win_kerry": {
+"who": "rex",
+"text": "You've won, Kerry! Well done!"
+},
+"me_hi_kevin": {
+"who": "rex",
+"text": "Welcome along, Kevin!"
+},
+"me_wow_kevin": {
+"who": "rex",
+"text": "Brilliant, Kevin!"
+},
+"me_win_kevin": {
+"who": "rex",
+"text": "You've won, Kevin! Well done!"
+},
+"me_hi_kieran": {
+"who": "rex",
+"text": "Welcome along, Kieran!"
+},
+"me_wow_kieran": {
+"who": "rex",
+"text": "Brilliant, Kieran!"
+},
+"me_win_kieran": {
+"who": "rex",
+"text": "You've won, Kieran! Well done!"
+},
+"me_hi_kim": {
+"who": "rex",
+"text": "Welcome along, Kim!"
+},
+"me_wow_kim": {
+"who": "rex",
+"text": "Brilliant, Kim!"
+},
+"me_win_kim": {
+"who": "rex",
+"text": "You've won, Kim! Well done!"
+},
+"me_hi_kirsty": {
+"who": "rex",
+"text": "Welcome along, Kirsty!"
+},
+"me_wow_kirsty": {
+"who": "rex",
+"text": "Brilliant, Kirsty!"
+},
+"me_win_kirsty": {
+"who": "rex",
+"text": "You've won, Kirsty! Well done!"
+},
+"me_hi_kyle": {
+"who": "rex",
+"text": "Welcome along, Kyle!"
+},
+"me_wow_kyle": {
+"who": "rex",
+"text": "Brilliant, Kyle!"
+},
+"me_win_kyle": {
+"who": "rex",
+"text": "You've won, Kyle! Well done!"
+},
+"me_hi_laura": {
+"who": "rex",
+"text": "Welcome along, Laura!"
+},
+"me_wow_laura": {
+"who": "rex",
+"text": "Brilliant, Laura!"
+},
+"me_win_laura": {
+"who": "rex",
+"text": "You've won, Laura! Well done!"
+},
+"me_hi_lauren": {
+"who": "rex",
+"text": "Welcome along, Lauren!"
+},
+"me_wow_lauren": {
+"who": "rex",
+"text": "Brilliant, Lauren!"
+},
+"me_win_lauren": {
+"who": "rex",
+"text": "You've won, Lauren! Well done!"
+},
+"me_hi_layla": {
+"who": "rex",
+"text": "Welcome along, Layla!"
+},
+"me_wow_layla": {
+"who": "rex",
+"text": "Brilliant, Layla!"
+},
+"me_win_layla": {
+"who": "rex",
+"text": "You've won, Layla! Well done!"
+},
+"me_hi_leah": {
+"who": "rex",
+"text": "Welcome along, Leah!"
+},
+"me_wow_leah": {
+"who": "rex",
+"text": "Brilliant, Leah!"
+},
+"me_win_leah": {
+"who": "rex",
+"text": "You've won, Leah! Well done!"
+},
+"me_hi_lee": {
+"who": "rex",
+"text": "Welcome along, Lee!"
+},
+"me_wow_lee": {
+"who": "rex",
+"text": "Brilliant, Lee!"
+},
+"me_win_lee": {
+"who": "rex",
+"text": "You've won, Lee! Well done!"
+},
+"me_hi_leo": {
+"who": "rex",
+"text": "Welcome along, Leo!"
+},
+"me_wow_leo": {
+"who": "rex",
+"text": "Brilliant, Leo!"
+},
+"me_win_leo": {
+"who": "rex",
+"text": "You've won, Leo! Well done!"
+},
+"me_hi_leon": {
+"who": "rex",
+"text": "Welcome along, Leon!"
+},
+"me_wow_leon": {
+"who": "rex",
+"text": "Brilliant, Leon!"
+},
+"me_win_leon": {
+"who": "rex",
+"text": "You've won, Leon! Well done!"
+},
+"me_hi_lewis": {
+"who": "rex",
+"text": "Welcome along, Lewis!"
+},
+"me_wow_lewis": {
+"who": "rex",
+"text": "Brilliant, Lewis!"
+},
+"me_win_lewis": {
+"who": "rex",
+"text": "You've won, Lewis! Well done!"
+},
+"me_hi_liam": {
+"who": "rex",
+"text": "Welcome along, Liam!"
+},
+"me_wow_liam": {
+"who": "rex",
+"text": "Brilliant, Liam!"
+},
+"me_win_liam": {
+"who": "rex",
+"text": "You've won, Liam! Well done!"
+},
+"me_hi_lily": {
+"who": "rex",
+"text": "Welcome along, Lily!"
+},
+"me_wow_lily": {
+"who": "rex",
+"text": "Brilliant, Lily!"
+},
+"me_win_lily": {
+"who": "rex",
+"text": "You've won, Lily! Well done!"
+},
+"me_hi_linda": {
+"who": "rex",
+"text": "Welcome along, Linda!"
+},
+"me_wow_linda": {
+"who": "rex",
+"text": "Brilliant, Linda!"
+},
+"me_win_linda": {
+"who": "rex",
+"text": "You've won, Linda! Well done!"
+},
+"me_hi_lisa": {
+"who": "rex",
+"text": "Welcome along, Lisa!"
+},
+"me_wow_lisa": {
+"who": "rex",
+"text": "Brilliant, Lisa!"
+},
+"me_win_lisa": {
+"who": "rex",
+"text": "You've won, Lisa! Well done!"
+},
+"me_hi_logan": {
+"who": "rex",
+"text": "Welcome along, Logan!"
+},
+"me_wow_logan": {
+"who": "rex",
+"text": "Brilliant, Logan!"
+},
+"me_win_logan": {
+"who": "rex",
+"text": "You've won, Logan! Well done!"
+},
+"me_hi_lola": {
+"who": "rex",
+"text": "Welcome along, Lola!"
+},
+"me_wow_lola": {
+"who": "rex",
+"text": "Brilliant, Lola!"
+},
+"me_win_lola": {
+"who": "rex",
+"text": "You've won, Lola! Well done!"
+},
+"me_hi_louis": {
+"who": "rex",
+"text": "Welcome along, Louis!"
+},
+"me_wow_louis": {
+"who": "rex",
+"text": "Brilliant, Louis!"
+},
+"me_win_louis": {
+"who": "rex",
+"text": "You've won, Louis! Well done!"
+},
+"me_hi_louise": {
+"who": "rex",
+"text": "Welcome along, Louise!"
+},
+"me_wow_louise": {
+"who": "rex",
+"text": "Brilliant, Louise!"
+},
+"me_win_louise": {
+"who": "rex",
+"text": "You've won, Louise! Well done!"
+},
+"me_hi_lucas": {
+"who": "rex",
+"text": "Welcome along, Lucas!"
+},
+"me_wow_lucas": {
+"who": "rex",
+"text": "Brilliant, Lucas!"
+},
+"me_win_lucas": {
+"who": "rex",
+"text": "You've won, Lucas! Well done!"
+},
+"me_hi_lucy": {
+"who": "rex",
+"text": "Welcome along, Lucy!"
+},
+"me_wow_lucy": {
+"who": "rex",
+"text": "Brilliant, Lucy!"
+},
+"me_win_lucy": {
+"who": "rex",
+"text": "You've won, Lucy! Well done!"
+},
+"me_hi_luke": {
+"who": "rex",
+"text": "Welcome along, Luke!"
+},
+"me_wow_luke": {
+"who": "rex",
+"text": "Brilliant, Luke!"
+},
+"me_win_luke": {
+"who": "rex",
+"text": "You've won, Luke! Well done!"
+},
+"me_hi_lynn": {
+"who": "rex",
+"text": "Welcome along, Lynn!"
+},
+"me_wow_lynn": {
+"who": "rex",
+"text": "Brilliant, Lynn!"
+},
+"me_win_lynn": {
+"who": "rex",
+"text": "You've won, Lynn! Well done!"
+},
+"me_hi_mags": {
+"who": "rex",
+"text": "Welcome along, Mags!"
+},
+"me_wow_mags": {
+"who": "rex",
+"text": "Brilliant, Mags!"
+},
+"me_win_mags": {
+"who": "rex",
+"text": "You've won, Mags! Well done!"
+},
+"me_hi_mandy": {
+"who": "rex",
+"text": "Welcome along, Mandy!"
+},
+"me_wow_mandy": {
+"who": "rex",
+"text": "Brilliant, Mandy!"
+},
+"me_win_mandy": {
+"who": "rex",
+"text": "You've won, Mandy! Well done!"
+},
+"me_hi_margaret": {
+"who": "rex",
+"text": "Welcome along, Margaret!"
+},
+"me_wow_margaret": {
+"who": "rex",
+"text": "Brilliant, Margaret!"
+},
+"me_win_margaret": {
+"who": "rex",
+"text": "You've won, Margaret! Well done!"
+},
+"me_hi_maria": {
+"who": "rex",
+"text": "Welcome along, Maria!"
+},
+"me_wow_maria": {
+"who": "rex",
+"text": "Brilliant, Maria!"
+},
+"me_win_maria": {
+"who": "rex",
+"text": "You've won, Maria! Well done!"
+},
+"me_hi_marie": {
+"who": "rex",
+"text": "Welcome along, Marie!"
+},
+"me_wow_marie": {
+"who": "rex",
+"text": "Brilliant, Marie!"
+},
+"me_win_marie": {
+"who": "rex",
+"text": "You've won, Marie! Well done!"
+},
+"me_hi_mark": {
+"who": "rex",
+"text": "Welcome along, Mark!"
+},
+"me_wow_mark": {
+"who": "rex",
+"text": "Brilliant, Mark!"
+},
+"me_win_mark": {
+"who": "rex",
+"text": "You've won, Mark! Well done!"
+},
+"me_hi_martin": {
+"who": "rex",
+"text": "Welcome along, Martin!"
+},
+"me_wow_martin": {
+"who": "rex",
+"text": "Brilliant, Martin!"
+},
+"me_win_martin": {
+"who": "rex",
+"text": "You've won, Martin! Well done!"
+},
+"me_hi_mary": {
+"who": "rex",
+"text": "Welcome along, Mary!"
+},
+"me_wow_mary": {
+"who": "rex",
+"text": "Brilliant, Mary!"
+},
+"me_win_mary": {
+"who": "rex",
+"text": "You've won, Mary! Well done!"
+},
+"me_hi_mason": {
+"who": "rex",
+"text": "Welcome along, Mason!"
+},
+"me_wow_mason": {
+"who": "rex",
+"text": "Brilliant, Mason!"
+},
+"me_win_mason": {
+"who": "rex",
+"text": "You've won, Mason! Well done!"
+},
+"me_hi_matt": {
+"who": "rex",
+"text": "Welcome along, Matt!"
+},
+"me_wow_matt": {
+"who": "rex",
+"text": "Brilliant, Matt!"
+},
+"me_win_matt": {
+"who": "rex",
+"text": "You've won, Matt! Well done!"
+},
+"me_hi_matthew": {
+"who": "rex",
+"text": "Welcome along, Matthew!"
+},
+"me_wow_matthew": {
+"who": "rex",
+"text": "Brilliant, Matthew!"
+},
+"me_win_matthew": {
+"who": "rex",
+"text": "You've won, Matthew! Well done!"
+},
+"me_hi_maureen": {
+"who": "rex",
+"text": "Welcome along, Maureen!"
+},
+"me_wow_maureen": {
+"who": "rex",
+"text": "Brilliant, Maureen!"
+},
+"me_win_maureen": {
+"who": "rex",
+"text": "You've won, Maureen! Well done!"
+},
+"me_hi_max": {
+"who": "rex",
+"text": "Welcome along, Max!"
+},
+"me_wow_max": {
+"who": "rex",
+"text": "Brilliant, Max!"
+},
+"me_win_max": {
+"who": "rex",
+"text": "You've won, Max! Well done!"
+},
+"me_hi_maya": {
+"who": "rex",
+"text": "Welcome along, Maya!"
+},
+"me_wow_maya": {
+"who": "rex",
+"text": "Brilliant, Maya!"
+},
+"me_win_maya": {
+"who": "rex",
+"text": "You've won, Maya! Well done!"
+},
+"me_hi_megan": {
+"who": "rex",
+"text": "Welcome along, Megan!"
+},
+"me_wow_megan": {
+"who": "rex",
+"text": "Brilliant, Megan!"
+},
+"me_win_megan": {
+"who": "rex",
+"text": "You've won, Megan! Well done!"
+},
+"me_hi_mel": {
+"who": "rex",
+"text": "Welcome along, Mel!"
+},
+"me_wow_mel": {
+"who": "rex",
+"text": "Brilliant, Mel!"
+},
+"me_win_mel": {
+"who": "rex",
+"text": "You've won, Mel! Well done!"
+},
+"me_hi_melanie": {
+"who": "rex",
+"text": "Welcome along, Melanie!"
+},
+"me_wow_melanie": {
+"who": "rex",
+"text": "Brilliant, Melanie!"
+},
+"me_win_melanie": {
+"who": "rex",
+"text": "You've won, Melanie! Well done!"
+},
+"me_hi_mia": {
+"who": "rex",
+"text": "Welcome along, Mia!"
+},
+"me_wow_mia": {
+"who": "rex",
+"text": "Brilliant, Mia!"
+},
+"me_win_mia": {
+"who": "rex",
+"text": "You've won, Mia! Well done!"
+},
+"me_hi_michael": {
+"who": "rex",
+"text": "Welcome along, Michael!"
+},
+"me_wow_michael": {
+"who": "rex",
+"text": "Brilliant, Michael!"
+},
+"me_win_michael": {
+"who": "rex",
+"text": "You've won, Michael! Well done!"
+},
+"me_hi_michelle": {
+"who": "rex",
+"text": "Welcome along, Michelle!"
+},
+"me_wow_michelle": {
+"who": "rex",
+"text": "Brilliant, Michelle!"
+},
+"me_win_michelle": {
+"who": "rex",
+"text": "You've won, Michelle! Well done!"
+},
+"me_hi_mike": {
+"who": "rex",
+"text": "Welcome along, Mike!"
+},
+"me_wow_mike": {
+"who": "rex",
+"text": "Brilliant, Mike!"
+},
+"me_win_mike": {
+"who": "rex",
+"text": "You've won, Mike! Well done!"
+},
+"me_hi_millie": {
+"who": "rex",
+"text": "Welcome along, Millie!"
+},
+"me_wow_millie": {
+"who": "rex",
+"text": "Brilliant, Millie!"
+},
+"me_win_millie": {
+"who": "rex",
+"text": "You've won, Millie! Well done!"
+},
+"me_hi_mohammed": {
+"who": "rex",
+"text": "Welcome along, Mohammed!"
+},
+"me_wow_mohammed": {
+"who": "rex",
+"text": "Brilliant, Mohammed!"
+},
+"me_win_mohammed": {
+"who": "rex",
+"text": "You've won, Mohammed! Well done!"
+},
+"me_hi_molly": {
+"who": "rex",
+"text": "Welcome along, Molly!"
+},
+"me_wow_molly": {
+"who": "rex",
+"text": "Brilliant, Molly!"
+},
+"me_win_molly": {
+"who": "rex",
+"text": "You've won, Molly! Well done!"
+},
+"me_hi_muhammad": {
+"who": "rex",
+"text": "Welcome along, Muhammad!"
+},
+"me_wow_muhammad": {
+"who": "rex",
+"text": "Brilliant, Muhammad!"
+},
+"me_win_muhammad": {
+"who": "rex",
+"text": "You've won, Muhammad! Well done!"
+},
+"me_hi_nadia": {
+"who": "rex",
+"text": "Welcome along, Nadia!"
+},
+"me_wow_nadia": {
+"who": "rex",
+"text": "Brilliant, Nadia!"
+},
+"me_win_nadia": {
+"who": "rex",
+"text": "You've won, Nadia! Well done!"
+},
+"me_hi_natalie": {
+"who": "rex",
+"text": "Welcome along, Natalie!"
+},
+"me_wow_natalie": {
+"who": "rex",
+"text": "Brilliant, Natalie!"
+},
+"me_win_natalie": {
+"who": "rex",
+"text": "You've won, Natalie! Well done!"
+},
+"me_hi_nathan": {
+"who": "rex",
+"text": "Welcome along, Nathan!"
+},
+"me_wow_nathan": {
+"who": "rex",
+"text": "Brilliant, Nathan!"
+},
+"me_win_nathan": {
+"who": "rex",
+"text": "You've won, Nathan! Well done!"
+},
+"me_hi_neil": {
+"who": "rex",
+"text": "Welcome along, Neil!"
+},
+"me_wow_neil": {
+"who": "rex",
+"text": "Brilliant, Neil!"
+},
+"me_win_neil": {
+"who": "rex",
+"text": "You've won, Neil! Well done!"
+},
+"me_hi_niamh": {
+"who": "rex",
+"text": "Welcome along, Niamh!"
+},
+"me_wow_niamh": {
+"who": "rex",
+"text": "Brilliant, Niamh!"
+},
+"me_win_niamh": {
+"who": "rex",
+"text": "You've won, Niamh! Well done!"
+},
+"me_hi_nicola": {
+"who": "rex",
+"text": "Welcome along, Nicola!"
+},
+"me_wow_nicola": {
+"who": "rex",
+"text": "Brilliant, Nicola!"
+},
+"me_win_nicola": {
+"who": "rex",
+"text": "You've won, Nicola! Well done!"
+},
+"me_hi_nicole": {
+"who": "rex",
+"text": "Welcome along, Nicole!"
+},
+"me_wow_nicole": {
+"who": "rex",
+"text": "Brilliant, Nicole!"
+},
+"me_win_nicole": {
+"who": "rex",
+"text": "You've won, Nicole! Well done!"
+},
+"me_hi_nigel": {
+"who": "rex",
+"text": "Welcome along, Nigel!"
+},
+"me_wow_nigel": {
+"who": "rex",
+"text": "Brilliant, Nigel!"
+},
+"me_win_nigel": {
+"who": "rex",
+"text": "You've won, Nigel! Well done!"
+},
+"me_hi_niki": {
+"who": "rex",
+"text": "Welcome along, Niki!"
+},
+"me_wow_niki": {
+"who": "rex",
+"text": "Brilliant, Niki!"
+},
+"me_win_niki": {
+"who": "rex",
+"text": "You've won, Niki! Well done!"
+},
+"me_hi_noah": {
+"who": "rex",
+"text": "Welcome along, Noah!"
+},
+"me_wow_noah": {
+"who": "rex",
+"text": "Brilliant, Noah!"
+},
+"me_win_noah": {
+"who": "rex",
+"text": "You've won, Noah! Well done!"
+},
+"me_hi_olivia": {
+"who": "rex",
+"text": "Welcome along, Olivia!"
+},
+"me_wow_olivia": {
+"who": "rex",
+"text": "Brilliant, Olivia!"
+},
+"me_win_olivia": {
+"who": "rex",
+"text": "You've won, Olivia! Well done!"
+},
+"me_hi_ollie": {
+"who": "rex",
+"text": "Welcome along, Ollie!"
+},
+"me_wow_ollie": {
+"who": "rex",
+"text": "Brilliant, Ollie!"
+},
+"me_win_ollie": {
+"who": "rex",
+"text": "You've won, Ollie! Well done!"
+},
+"me_hi_oliver": {
+"who": "rex",
+"text": "Welcome along, Oliver!"
+},
+"me_wow_oliver": {
+"who": "rex",
+"text": "Brilliant, Oliver!"
+},
+"me_win_oliver": {
+"who": "rex",
+"text": "You've won, Oliver! Well done!"
+},
+"me_hi_omar": {
+"who": "rex",
+"text": "Welcome along, Omar!"
+},
+"me_wow_omar": {
+"who": "rex",
+"text": "Brilliant, Omar!"
+},
+"me_win_omar": {
+"who": "rex",
+"text": "You've won, Omar! Well done!"
+},
+"me_hi_oscar": {
+"who": "rex",
+"text": "Welcome along, Oscar!"
+},
+"me_wow_oscar": {
+"who": "rex",
+"text": "Brilliant, Oscar!"
+},
+"me_win_oscar": {
+"who": "rex",
+"text": "You've won, Oscar! Well done!"
+},
+"me_hi_owen": {
+"who": "rex",
+"text": "Welcome along, Owen!"
+},
+"me_wow_owen": {
+"who": "rex",
+"text": "Brilliant, Owen!"
+},
+"me_win_owen": {
+"who": "rex",
+"text": "You've won, Owen! Well done!"
+},
+"me_hi_paige": {
+"who": "rex",
+"text": "Welcome along, Paige!"
+},
+"me_wow_paige": {
+"who": "rex",
+"text": "Brilliant, Paige!"
+},
+"me_win_paige": {
+"who": "rex",
+"text": "You've won, Paige! Well done!"
+},
+"me_hi_pam": {
+"who": "rex",
+"text": "Welcome along, Pam!"
+},
+"me_wow_pam": {
+"who": "rex",
+"text": "Brilliant, Pam!"
+},
+"me_win_pam": {
+"who": "rex",
+"text": "You've won, Pam! Well done!"
+},
+"me_hi_patricia": {
+"who": "rex",
+"text": "Welcome along, Patricia!"
+},
+"me_wow_patricia": {
+"who": "rex",
+"text": "Brilliant, Patricia!"
+},
+"me_win_patricia": {
+"who": "rex",
+"text": "You've won, Patricia! Well done!"
+},
+"me_hi_patrick": {
+"who": "rex",
+"text": "Welcome along, Patrick!"
+},
+"me_wow_patrick": {
+"who": "rex",
+"text": "Brilliant, Patrick!"
+},
+"me_win_patrick": {
+"who": "rex",
+"text": "You've won, Patrick! Well done!"
+},
+"me_hi_paul": {
+"who": "rex",
+"text": "Welcome along, Paul!"
+},
+"me_wow_paul": {
+"who": "rex",
+"text": "Brilliant, Paul!"
+},
+"me_win_paul": {
+"who": "rex",
+"text": "You've won, Paul! Well done!"
+},
+"me_hi_paula": {
+"who": "rex",
+"text": "Welcome along, Paula!"
+},
+"me_wow_paula": {
+"who": "rex",
+"text": "Brilliant, Paula!"
+},
+"me_win_paula": {
+"who": "rex",
+"text": "You've won, Paula! Well done!"
+},
+"me_hi_pauline": {
+"who": "rex",
+"text": "Welcome along, Pauline!"
+},
+"me_wow_pauline": {
+"who": "rex",
+"text": "Brilliant, Pauline!"
+},
+"me_win_pauline": {
+"who": "rex",
+"text": "You've won, Pauline! Well done!"
+},
+"me_hi_pete": {
+"who": "rex",
+"text": "Welcome along, Pete!"
+},
+"me_wow_pete": {
+"who": "rex",
+"text": "Brilliant, Pete!"
+},
+"me_win_pete": {
+"who": "rex",
+"text": "You've won, Pete! Well done!"
+},
+"me_hi_peter": {
+"who": "rex",
+"text": "Welcome along, Peter!"
+},
+"me_wow_peter": {
+"who": "rex",
+"text": "Brilliant, Peter!"
+},
+"me_win_peter": {
+"who": "rex",
+"text": "You've won, Peter! Well done!"
+},
+"me_hi_phil": {
+"who": "rex",
+"text": "Welcome along, Phil!"
+},
+"me_wow_phil": {
+"who": "rex",
+"text": "Brilliant, Phil!"
+},
+"me_win_phil": {
+"who": "rex",
+"text": "You've won, Phil! Well done!"
+},
+"me_hi_philip": {
+"who": "rex",
+"text": "Welcome along, Philip!"
+},
+"me_wow_philip": {
+"who": "rex",
+"text": "Brilliant, Philip!"
+},
+"me_win_philip": {
+"who": "rex",
+"text": "You've won, Philip! Well done!"
+},
+"me_hi_phoebe": {
+"who": "rex",
+"text": "Welcome along, Phoebe!"
+},
+"me_wow_phoebe": {
+"who": "rex",
+"text": "Brilliant, Phoebe!"
+},
+"me_win_phoebe": {
+"who": "rex",
+"text": "You've won, Phoebe! Well done!"
+},
+"me_hi_poppy": {
+"who": "rex",
+"text": "Welcome along, Poppy!"
+},
+"me_wow_poppy": {
+"who": "rex",
+"text": "Brilliant, Poppy!"
+},
+"me_win_poppy": {
+"who": "rex",
+"text": "You've won, Poppy! Well done!"
+},
+"me_hi_priya": {
+"who": "rex",
+"text": "Welcome along, Priya!"
+},
+"me_wow_priya": {
+"who": "rex",
+"text": "Brilliant, Priya!"
+},
+"me_win_priya": {
+"who": "rex",
+"text": "You've won, Priya! Well done!"
+},
+"me_hi_rachel": {
+"who": "rex",
+"text": "Welcome along, Rachel!"
+},
+"me_wow_rachel": {
+"who": "rex",
+"text": "Brilliant, Rachel!"
+},
+"me_win_rachel": {
+"who": "rex",
+"text": "You've won, Rachel! Well done!"
+},
+"me_hi_raj": {
+"who": "rex",
+"text": "Welcome along, Raj!"
+},
+"me_wow_raj": {
+"who": "rex",
+"text": "Brilliant, Raj!"
+},
+"me_win_raj": {
+"who": "rex",
+"text": "You've won, Raj! Well done!"
+},
+"me_hi_ravi": {
+"who": "rex",
+"text": "Welcome along, Ravi!"
+},
+"me_wow_ravi": {
+"who": "rex",
+"text": "Brilliant, Ravi!"
+},
+"me_win_ravi": {
+"who": "rex",
+"text": "You've won, Ravi! Well done!"
+},
+"me_hi_rebecca": {
+"who": "rex",
+"text": "Welcome along, Rebecca!"
+},
+"me_wow_rebecca": {
+"who": "rex",
+"text": "Brilliant, Rebecca!"
+},
+"me_win_rebecca": {
+"who": "rex",
+"text": "You've won, Rebecca! Well done!"
+},
+"me_hi_reece": {
+"who": "rex",
+"text": "Welcome along, Reece!"
+},
+"me_wow_reece": {
+"who": "rex",
+"text": "Brilliant, Reece!"
+},
+"me_win_reece": {
+"who": "rex",
+"text": "You've won, Reece! Well done!"
+},
+"me_hi_rhys": {
+"who": "rex",
+"text": "Welcome along, Rhys!"
+},
+"me_wow_rhys": {
+"who": "rex",
+"text": "Brilliant, Rhys!"
+},
+"me_win_rhys": {
+"who": "rex",
+"text": "You've won, Rhys! Well done!"
+},
+"me_hi_richard": {
+"who": "rex",
+"text": "Welcome along, Richard!"
+},
+"me_wow_richard": {
+"who": "rex",
+"text": "Brilliant, Richard!"
+},
+"me_win_richard": {
+"who": "rex",
+"text": "You've won, Richard! Well done!"
+},
+"me_hi_rob": {
+"who": "rex",
+"text": "Welcome along, Rob!"
+},
+"me_wow_rob": {
+"who": "rex",
+"text": "Brilliant, Rob!"
+},
+"me_win_rob": {
+"who": "rex",
+"text": "You've won, Rob! Well done!"
+},
+"me_hi_robert": {
+"who": "rex",
+"text": "Welcome along, Robert!"
+},
+"me_wow_robert": {
+"who": "rex",
+"text": "Brilliant, Robert!"
+},
+"me_win_robert": {
+"who": "rex",
+"text": "You've won, Robert! Well done!"
+},
+"me_hi_robyn": {
+"who": "rex",
+"text": "Welcome along, Robyn!"
+},
+"me_wow_robyn": {
+"who": "rex",
+"text": "Brilliant, Robyn!"
+},
+"me_win_robyn": {
+"who": "rex",
+"text": "You've won, Robyn! Well done!"
+},
+"me_hi_rose": {
+"who": "rex",
+"text": "Welcome along, Rose!"
+},
+"me_wow_rose": {
+"who": "rex",
+"text": "Brilliant, Rose!"
+},
+"me_win_rose": {
+"who": "rex",
+"text": "You've won, Rose! Well done!"
+},
+"me_hi_rosie": {
+"who": "rex",
+"text": "Welcome along, Rosie!"
+},
+"me_wow_rosie": {
+"who": "rex",
+"text": "Brilliant, Rosie!"
+},
+"me_win_rosie": {
+"who": "rex",
+"text": "You've won, Rosie! Well done!"
+},
+"me_hi_ross": {
+"who": "rex",
+"text": "Welcome along, Ross!"
+},
+"me_wow_ross": {
+"who": "rex",
+"text": "Brilliant, Ross!"
+},
+"me_win_ross": {
+"who": "rex",
+"text": "You've won, Ross! Well done!"
+},
+"me_hi_rory": {
+"who": "rex",
+"text": "Welcome along, Rory!"
+},
+"me_wow_rory": {
+"who": "rex",
+"text": "Brilliant, Rory!"
+},
+"me_win_rory": {
+"who": "rex",
+"text": "You've won, Rory! Well done!"
+},
+"me_hi_ruby": {
+"who": "rex",
+"text": "Welcome along, Ruby!"
+},
+"me_wow_ruby": {
+"who": "rex",
+"text": "Brilliant, Ruby!"
+},
+"me_win_ruby": {
+"who": "rex",
+"text": "You've won, Ruby! Well done!"
+},
+"me_hi_ruth": {
+"who": "rex",
+"text": "Welcome along, Ruth!"
+},
+"me_wow_ruth": {
+"who": "rex",
+"text": "Brilliant, Ruth!"
+},
+"me_win_ruth": {
+"who": "rex",
+"text": "You've won, Ruth! Well done!"
+},
+"me_hi_ryan": {
+"who": "rex",
+"text": "Welcome along, Ryan!"
+},
+"me_wow_ryan": {
+"who": "rex",
+"text": "Brilliant, Ryan!"
+},
+"me_win_ryan": {
+"who": "rex",
+"text": "You've won, Ryan! Well done!"
+},
+"me_hi_sadie": {
+"who": "rex",
+"text": "Welcome along, Sadie!"
+},
+"me_wow_sadie": {
+"who": "rex",
+"text": "Brilliant, Sadie!"
+},
+"me_win_sadie": {
+"who": "rex",
+"text": "You've won, Sadie! Well done!"
+},
+"me_hi_sally": {
+"who": "rex",
+"text": "Welcome along, Sally!"
+},
+"me_wow_sally": {
+"who": "rex",
+"text": "Brilliant, Sally!"
+},
+"me_win_sally": {
+"who": "rex",
+"text": "You've won, Sally! Well done!"
+},
+"me_hi_sam": {
+"who": "rex",
+"text": "Welcome along, Sam!"
+},
+"me_wow_sam": {
+"who": "rex",
+"text": "Brilliant, Sam!"
+},
+"me_win_sam": {
+"who": "rex",
+"text": "You've won, Sam! Well done!"
+},
+"me_hi_samantha": {
+"who": "rex",
+"text": "Welcome along, Samantha!"
+},
+"me_wow_samantha": {
+"who": "rex",
+"text": "Brilliant, Samantha!"
+},
+"me_win_samantha": {
+"who": "rex",
+"text": "You've won, Samantha! Well done!"
+},
+"me_hi_samuel": {
+"who": "rex",
+"text": "Welcome along, Samuel!"
+},
+"me_wow_samuel": {
+"who": "rex",
+"text": "Brilliant, Samuel!"
+},
+"me_win_samuel": {
+"who": "rex",
+"text": "You've won, Samuel! Well done!"
+},
+"me_hi_sandra": {
+"who": "rex",
+"text": "Welcome along, Sandra!"
+},
+"me_wow_sandra": {
+"who": "rex",
+"text": "Brilliant, Sandra!"
+},
+"me_win_sandra": {
+"who": "rex",
+"text": "You've won, Sandra! Well done!"
+},
+"me_hi_sara": {
+"who": "rex",
+"text": "Welcome along, Sara!"
+},
+"me_wow_sara": {
+"who": "rex",
+"text": "Brilliant, Sara!"
+},
+"me_win_sara": {
+"who": "rex",
+"text": "You've won, Sara! Well done!"
+},
+"me_hi_sarah": {
+"who": "rex",
+"text": "Welcome along, Sarah!"
+},
+"me_wow_sarah": {
+"who": "rex",
+"text": "Brilliant, Sarah!"
+},
+"me_win_sarah": {
+"who": "rex",
+"text": "You've won, Sarah! Well done!"
+},
+"me_hi_scarlett": {
+"who": "rex",
+"text": "Welcome along, Scarlett!"
+},
+"me_wow_scarlett": {
+"who": "rex",
+"text": "Brilliant, Scarlett!"
+},
+"me_win_scarlett": {
+"who": "rex",
+"text": "You've won, Scarlett! Well done!"
+},
+"me_hi_scott": {
+"who": "rex",
+"text": "Welcome along, Scott!"
+},
+"me_wow_scott": {
+"who": "rex",
+"text": "Brilliant, Scott!"
+},
+"me_win_scott": {
+"who": "rex",
+"text": "You've won, Scott! Well done!"
+},
+"me_hi_sean": {
+"who": "rex",
+"text": "Welcome along, Sean!"
+},
+"me_wow_sean": {
+"who": "rex",
+"text": "Brilliant, Sean!"
+},
+"me_win_sean": {
+"who": "rex",
+"text": "You've won, Sean! Well done!"
+},
+"me_hi_seb": {
+"who": "rex",
+"text": "Welcome along, Seb!"
+},
+"me_wow_seb": {
+"who": "rex",
+"text": "Brilliant, Seb!"
+},
+"me_win_seb": {
+"who": "rex",
+"text": "You've won, Seb! Well done!"
+},
+"me_hi_shane": {
+"who": "rex",
+"text": "Welcome along, Shane!"
+},
+"me_wow_shane": {
+"who": "rex",
+"text": "Brilliant, Shane!"
+},
+"me_win_shane": {
+"who": "rex",
+"text": "You've won, Shane! Well done!"
+},
+"me_hi_sharon": {
+"who": "rex",
+"text": "Welcome along, Sharon!"
+},
+"me_wow_sharon": {
+"who": "rex",
+"text": "Brilliant, Sharon!"
+},
+"me_win_sharon": {
+"who": "rex",
+"text": "You've won, Sharon! Well done!"
+},
+"me_hi_shaun": {
+"who": "rex",
+"text": "Welcome along, Shaun!"
+},
+"me_wow_shaun": {
+"who": "rex",
+"text": "Brilliant, Shaun!"
+},
+"me_win_shaun": {
+"who": "rex",
+"text": "You've won, Shaun! Well done!"
+},
+"me_hi_sheila": {
+"who": "rex",
+"text": "Welcome along, Sheila!"
+},
+"me_wow_sheila": {
+"who": "rex",
+"text": "Brilliant, Sheila!"
+},
+"me_win_sheila": {
+"who": "rex",
+"text": "You've won, Sheila! Well done!"
+},
+"me_hi_simon": {
+"who": "rex",
+"text": "Welcome along, Simon!"
+},
+"me_wow_simon": {
+"who": "rex",
+"text": "Brilliant, Simon!"
+},
+"me_win_simon": {
+"who": "rex",
+"text": "You've won, Simon! Well done!"
+},
+"me_hi_sophia": {
+"who": "rex",
+"text": "Welcome along, Sophia!"
+},
+"me_wow_sophia": {
+"who": "rex",
+"text": "Brilliant, Sophia!"
+},
+"me_win_sophia": {
+"who": "rex",
+"text": "You've won, Sophia! Well done!"
+},
+"me_hi_sophie": {
+"who": "rex",
+"text": "Welcome along, Sophie!"
+},
+"me_wow_sophie": {
+"who": "rex",
+"text": "Brilliant, Sophie!"
+},
+"me_win_sophie": {
+"who": "rex",
+"text": "You've won, Sophie! Well done!"
+},
+"me_hi_stacey": {
+"who": "rex",
+"text": "Welcome along, Stacey!"
+},
+"me_wow_stacey": {
+"who": "rex",
+"text": "Brilliant, Stacey!"
+},
+"me_win_stacey": {
+"who": "rex",
+"text": "You've won, Stacey! Well done!"
+},
+"me_hi_stephanie": {
+"who": "rex",
+"text": "Welcome along, Stephanie!"
+},
+"me_wow_stephanie": {
+"who": "rex",
+"text": "Brilliant, Stephanie!"
+},
+"me_win_stephanie": {
+"who": "rex",
+"text": "You've won, Stephanie! Well done!"
+},
+"me_hi_stephen": {
+"who": "rex",
+"text": "Welcome along, Stephen!"
+},
+"me_wow_stephen": {
+"who": "rex",
+"text": "Brilliant, Stephen!"
+},
+"me_win_stephen": {
+"who": "rex",
+"text": "You've won, Stephen! Well done!"
+},
+"me_hi_steve": {
+"who": "rex",
+"text": "Welcome along, Steve!"
+},
+"me_wow_steve": {
+"who": "rex",
+"text": "Brilliant, Steve!"
+},
+"me_win_steve": {
+"who": "rex",
+"text": "You've won, Steve! Well done!"
+},
+"me_hi_stuart": {
+"who": "rex",
+"text": "Welcome along, Stuart!"
+},
+"me_wow_stuart": {
+"who": "rex",
+"text": "Brilliant, Stuart!"
+},
+"me_win_stuart": {
+"who": "rex",
+"text": "You've won, Stuart! Well done!"
+},
+"me_hi_sue": {
+"who": "rex",
+"text": "Welcome along, Sue!"
+},
+"me_wow_sue": {
+"who": "rex",
+"text": "Brilliant, Sue!"
+},
+"me_win_sue": {
+"who": "rex",
+"text": "You've won, Sue! Well done!"
+},
+"me_hi_susan": {
+"who": "rex",
+"text": "Welcome along, Susan!"
+},
+"me_wow_susan": {
+"who": "rex",
+"text": "Brilliant, Susan!"
+},
+"me_win_susan": {
+"who": "rex",
+"text": "You've won, Susan! Well done!"
+},
+"me_hi_tariq": {
+"who": "rex",
+"text": "Welcome along, Tariq!"
+},
+"me_wow_tariq": {
+"who": "rex",
+"text": "Brilliant, Tariq!"
+},
+"me_win_tariq": {
+"who": "rex",
+"text": "You've won, Tariq! Well done!"
+},
+"me_hi_teresa": {
+"who": "rex",
+"text": "Welcome along, Teresa!"
+},
+"me_wow_teresa": {
+"who": "rex",
+"text": "Brilliant, Teresa!"
+},
+"me_win_teresa": {
+"who": "rex",
+"text": "You've won, Teresa! Well done!"
+},
+"me_hi_terry": {
+"who": "rex",
+"text": "Welcome along, Terry!"
+},
+"me_wow_terry": {
+"who": "rex",
+"text": "Brilliant, Terry!"
+},
+"me_win_terry": {
+"who": "rex",
+"text": "You've won, Terry! Well done!"
+},
+"me_hi_theo": {
+"who": "rex",
+"text": "Welcome along, Theo!"
+},
+"me_wow_theo": {
+"who": "rex",
+"text": "Brilliant, Theo!"
+},
+"me_win_theo": {
+"who": "rex",
+"text": "You've won, Theo! Well done!"
+},
+"me_hi_thomas": {
+"who": "rex",
+"text": "Welcome along, Thomas!"
+},
+"me_wow_thomas": {
+"who": "rex",
+"text": "Brilliant, Thomas!"
+},
+"me_win_thomas": {
+"who": "rex",
+"text": "You've won, Thomas! Well done!"
+},
+"me_hi_tim": {
+"who": "rex",
+"text": "Welcome along, Tim!"
+},
+"me_wow_tim": {
+"who": "rex",
+"text": "Brilliant, Tim!"
+},
+"me_win_tim": {
+"who": "rex",
+"text": "You've won, Tim! Well done!"
+},
+"me_hi_toby": {
+"who": "rex",
+"text": "Welcome along, Toby!"
+},
+"me_wow_toby": {
+"who": "rex",
+"text": "Brilliant, Toby!"
+},
+"me_win_toby": {
+"who": "rex",
+"text": "You've won, Toby! Well done!"
+},
+"me_hi_tom": {
+"who": "rex",
+"text": "Welcome along, Tom!"
+},
+"me_wow_tom": {
+"who": "rex",
+"text": "Brilliant, Tom!"
+},
+"me_win_tom": {
+"who": "rex",
+"text": "You've won, Tom! Well done!"
+},
+"me_hi_tommy": {
+"who": "rex",
+"text": "Welcome along, Tommy!"
+},
+"me_wow_tommy": {
+"who": "rex",
+"text": "Brilliant, Tommy!"
+},
+"me_win_tommy": {
+"who": "rex",
+"text": "You've won, Tommy! Well done!"
+},
+"me_hi_tony": {
+"who": "rex",
+"text": "Welcome along, Tony!"
+},
+"me_wow_tony": {
+"who": "rex",
+"text": "Brilliant, Tony!"
+},
+"me_win_tony": {
+"who": "rex",
+"text": "You've won, Tony! Well done!"
+},
+"me_hi_tracey": {
+"who": "rex",
+"text": "Welcome along, Tracey!"
+},
+"me_wow_tracey": {
+"who": "rex",
+"text": "Brilliant, Tracey!"
+},
+"me_win_tracey": {
+"who": "rex",
+"text": "You've won, Tracey! Well done!"
+},
+"me_hi_tyler": {
+"who": "rex",
+"text": "Welcome along, Tyler!"
+},
+"me_wow_tyler": {
+"who": "rex",
+"text": "Brilliant, Tyler!"
+},
+"me_win_tyler": {
+"who": "rex",
+"text": "You've won, Tyler! Well done!"
+},
+"me_hi_valerie": {
+"who": "rex",
+"text": "Welcome along, Valerie!"
+},
+"me_wow_valerie": {
+"who": "rex",
+"text": "Brilliant, Valerie!"
+},
+"me_win_valerie": {
+"who": "rex",
+"text": "You've won, Valerie! Well done!"
+},
+"me_hi_vicky": {
+"who": "rex",
+"text": "Welcome along, Vicky!"
+},
+"me_wow_vicky": {
+"who": "rex",
+"text": "Brilliant, Vicky!"
+},
+"me_win_vicky": {
+"who": "rex",
+"text": "You've won, Vicky! Well done!"
+},
+"me_hi_victoria": {
+"who": "rex",
+"text": "Welcome along, Victoria!"
+},
+"me_wow_victoria": {
+"who": "rex",
+"text": "Brilliant, Victoria!"
+},
+"me_win_victoria": {
+"who": "rex",
+"text": "You've won, Victoria! Well done!"
+},
+"me_hi_vincent": {
+"who": "rex",
+"text": "Welcome along, Vincent!"
+},
+"me_wow_vincent": {
+"who": "rex",
+"text": "Brilliant, Vincent!"
+},
+"me_win_vincent": {
+"who": "rex",
+"text": "You've won, Vincent! Well done!"
+},
+"me_hi_wayne": {
+"who": "rex",
+"text": "Welcome along, Wayne!"
+},
+"me_wow_wayne": {
+"who": "rex",
+"text": "Brilliant, Wayne!"
+},
+"me_win_wayne": {
+"who": "rex",
+"text": "You've won, Wayne! Well done!"
+},
+"me_hi_wendy": {
+"who": "rex",
+"text": "Welcome along, Wendy!"
+},
+"me_wow_wendy": {
+"who": "rex",
+"text": "Brilliant, Wendy!"
+},
+"me_win_wendy": {
+"who": "rex",
+"text": "You've won, Wendy! Well done!"
+},
+"me_hi_will": {
+"who": "rex",
+"text": "Welcome along, Will!"
+},
+"me_wow_will": {
+"who": "rex",
+"text": "Brilliant, Will!"
+},
+"me_win_will": {
+"who": "rex",
+"text": "You've won, Will! Well done!"
+},
+"me_hi_william": {
+"who": "rex",
+"text": "Welcome along, William!"
+},
+"me_wow_william": {
+"who": "rex",
+"text": "Brilliant, William!"
+},
+"me_win_william": {
+"who": "rex",
+"text": "You've won, William! Well done!"
+},
+"me_hi_yasmin": {
+"who": "rex",
+"text": "Welcome along, Yasmin!"
+},
+"me_wow_yasmin": {
+"who": "rex",
+"text": "Brilliant, Yasmin!"
+},
+"me_win_yasmin": {
+"who": "rex",
+"text": "You've won, Yasmin! Well done!"
+},
+"me_hi_yusuf": {
+"who": "rex",
+"text": "Welcome along, Yusuf!"
+},
+"me_wow_yusuf": {
+"who": "rex",
+"text": "Brilliant, Yusuf!"
+},
+"me_win_yusuf": {
+"who": "rex",
+"text": "You've won, Yusuf! Well done!"
+},
+"me_hi_zach": {
+"who": "rex",
+"text": "Welcome along, Zach!"
+},
+"me_wow_zach": {
+"who": "rex",
+"text": "Brilliant, Zach!"
+},
+"me_win_zach": {
+"who": "rex",
+"text": "You've won, Zach! Well done!"
+},
+"me_hi_zara": {
+"who": "rex",
+"text": "Welcome along, Zara!"
+},
+"me_wow_zara": {
+"who": "rex",
+"text": "Brilliant, Zara!"
+},
+"me_win_zara": {
+"who": "rex",
+"text": "You've won, Zara! Well done!"
+},
+"me_hi_zoe": {
+"who": "rex",
+"text": "Welcome along, Zoe!"
+},
+"me_wow_zoe": {
+"who": "rex",
+"text": "Brilliant, Zoe!"
+},
+"me_win_zoe": {
+"who": "rex",
+"text": "You've won, Zoe! Well done!"
+},
+"me_hi_gaz": {
+"who": "rex",
+"text": "Welcome along, Gaz!"
+},
+"me_wow_gaz": {
+"who": "rex",
+"text": "Brilliant, Gaz!"
+},
+"me_win_gaz": {
+"who": "rex",
+"text": "You've won, Gaz! Well done!"
+},
+"me_hi_baz": {
+"who": "rex",
+"text": "Welcome along, Baz!"
+},
+"me_wow_baz": {
+"who": "rex",
+"text": "Brilliant, Baz!"
+},
+"me_win_baz": {
+"who": "rex",
+"text": "You've won, Baz! Well done!"
+},
+"me_hi_daz": {
+"who": "rex",
+"text": "Welcome along, Daz!"
+},
+"me_wow_daz": {
+"who": "rex",
+"text": "Brilliant, Daz!"
+},
+"me_win_daz": {
+"who": "rex",
+"text": "You've won, Daz! Well done!"
+},
+"me_hi_kaz": {
+"who": "rex",
+"text": "Welcome along, Kaz!"
+},
+"me_wow_kaz": {
+"who": "rex",
+"text": "Brilliant, Kaz!"
+},
+"me_win_kaz": {
+"who": "rex",
+"text": "You've won, Kaz! Well done!"
+},
+"me_hi_shaz": {
+"who": "rex",
+"text": "Welcome along, Shaz!"
+},
+"me_wow_shaz": {
+"who": "rex",
+"text": "Brilliant, Shaz!"
+},
+"me_win_shaz": {
+"who": "rex",
+"text": "You've won, Shaz! Well done!"
+},
+"me_hi_jonno": {
+"who": "rex",
+"text": "Welcome along, Jonno!"
+},
+"me_wow_jonno": {
+"who": "rex",
+"text": "Brilliant, Jonno!"
+},
+"me_win_jonno": {
+"who": "rex",
+"text": "You've won, Jonno! Well done!"
+},
+"me_hi_robbo": {
+"who": "rex",
+"text": "Welcome along, Robbo!"
+},
+"me_wow_robbo": {
+"who": "rex",
+"text": "Brilliant, Robbo!"
+},
+"me_win_robbo": {
+"who": "rex",
+"text": "You've won, Robbo! Well done!"
+},
+"me_hi_smithy": {
+"who": "rex",
+"text": "Welcome along, Smithy!"
+},
+"me_wow_smithy": {
+"who": "rex",
+"text": "Brilliant, Smithy!"
+},
+"me_win_smithy": {
+"who": "rex",
+"text": "You've won, Smithy! Well done!"
+},
+"me_hi_jonesy": {
+"who": "rex",
+"text": "Welcome along, Jonesy!"
+},
+"me_wow_jonesy": {
+"who": "rex",
+"text": "Brilliant, Jonesy!"
+},
+"me_win_jonesy": {
+"who": "rex",
+"text": "You've won, Jonesy! Well done!"
+},
+"me_hi_bex": {
+"who": "rex",
+"text": "Welcome along, Bex!"
+},
+"me_wow_bex": {
+"who": "rex",
+"text": "Brilliant, Bex!"
+},
+"me_win_bex": {
+"who": "rex",
+"text": "You've won, Bex! Well done!"
+},
+"me_hi_becky": {
+"who": "rex",
+"text": "Welcome along, Becky!"
+},
+"me_wow_becky": {
+"who": "rex",
+"text": "Brilliant, Becky!"
+},
+"me_win_becky": {
+"who": "rex",
+"text": "You've won, Becky! Well done!"
+},
+"me_hi_mo": {
+"who": "rex",
+"text": "Welcome along, Mo!"
+},
+"me_wow_mo": {
+"who": "rex",
+"text": "Brilliant, Mo!"
+},
+"me_win_mo": {
+"who": "rex",
+"text": "You've won, Mo! Well done!"
+},
+"me_hi_tash": {
+"who": "rex",
+"text": "Welcome along, Tash!"
+},
+"me_wow_tash": {
+"who": "rex",
+"text": "Brilliant, Tash!"
+},
+"me_win_tash": {
+"who": "rex",
+"text": "You've won, Tash! Well done!"
+},
+"me_hi_liv": {
+"who": "rex",
+"text": "Welcome along, Liv!"
+},
+"me_wow_liv": {
+"who": "rex",
+"text": "Brilliant, Liv!"
+},
+"me_win_liv": {
+"who": "rex",
+"text": "You've won, Liv! Well done!"
+},
+"me_hi_frankie": {
+"who": "rex",
+"text": "Welcome along, Frankie!"
+},
+"me_wow_frankie": {
+"who": "rex",
+"text": "Brilliant, Frankie!"
+},
+"me_win_frankie": {
+"who": "rex",
+"text": "You've won, Frankie! Well done!"
+},
+"me_hi_stevie": {
+"who": "rex",
+"text": "Welcome along, Stevie!"
+},
+"me_wow_stevie": {
+"who": "rex",
+"text": "Brilliant, Stevie!"
+},
+"me_win_stevie": {
+"who": "rex",
+"text": "You've won, Stevie! Well done!"
+},
+"me_hi_gaby": {
+"who": "rex",
+"text": "Welcome along, Gaby!"
+},
+"me_wow_gaby": {
+"who": "rex",
+"text": "Brilliant, Gaby!"
+},
+"me_win_gaby": {
+"who": "rex",
+"text": "You've won, Gaby! Well done!"
+},
+"me_hi_lexi": {
+"who": "rex",
+"text": "Welcome along, Lexi!"
+},
+"me_wow_lexi": {
+"who": "rex",
+"text": "Brilliant, Lexi!"
+},
+"me_win_lexi": {
+"who": "rex",
+"text": "You've won, Lexi! Well done!"
+},
+"me_hi_izzy": {
+"who": "rex",
+"text": "Welcome along, Izzy!"
+},
+"me_wow_izzy": {
+"who": "rex",
+"text": "Brilliant, Izzy!"
+},
+"me_win_izzy": {
+"who": "rex",
+"text": "You've won, Izzy! Well done!"
+},
+"me_hi_lottie": {
+"who": "rex",
+"text": "Welcome along, Lottie!"
+},
+"me_wow_lottie": {
+"who": "rex",
+"text": "Brilliant, Lottie!"
+},
+"me_win_lottie": {
+"who": "rex",
+"text": "You've won, Lottie! Well done!"
+},
+"me_hi_tilly": {
+"who": "rex",
+"text": "Welcome along, Tilly!"
+},
+"me_wow_tilly": {
+"who": "rex",
+"text": "Brilliant, Tilly!"
+},
+"me_win_tilly": {
+"who": "rex",
+"text": "You've won, Tilly! Well done!"
+},
+"me_hi_hattie": {
+"who": "rex",
+"text": "Welcome along, Hattie!"
+},
+"me_wow_hattie": {
+"who": "rex",
+"text": "Brilliant, Hattie!"
+},
+"me_win_hattie": {
+"who": "rex",
+"text": "You've won, Hattie! Well done!"
+},
+"me_hi_jazz": {
+"who": "rex",
+"text": "Welcome along, Jazz!"
+},
+"me_wow_jazz": {
+"who": "rex",
+"text": "Brilliant, Jazz!"
+},
+"me_win_jazz": {
+"who": "rex",
+"text": "You've won, Jazz! Well done!"
+},
+"me_hi_ted": {
+"who": "rex",
+"text": "Welcome along, Ted!"
+},
+"me_wow_ted": {
+"who": "rex",
+"text": "Brilliant, Ted!"
+},
+"me_win_ted": {
+"who": "rex",
+"text": "You've won, Ted! Well done!"
+},
+"me_hi_teddy": {
+"who": "rex",
+"text": "Welcome along, Teddy!"
+},
+"me_wow_teddy": {
+"who": "rex",
+"text": "Brilliant, Teddy!"
+},
+"me_win_teddy": {
+"who": "rex",
+"text": "You've won, Teddy! Well done!"
+},
+"me_hi_bertie": {
+"who": "rex",
+"text": "Welcome along, Bertie!"
+},
+"me_wow_bertie": {
+"who": "rex",
+"text": "Brilliant, Bertie!"
+},
+"me_win_bertie": {
+"who": "rex",
+"text": "You've won, Bertie! Well done!"
+},
+"me_hi_dougie": {
+"who": "rex",
+"text": "Welcome along, Dougie!"
+},
+"me_wow_dougie": {
+"who": "rex",
+"text": "Brilliant, Dougie!"
+},
+"me_win_dougie": {
+"who": "rex",
+"text": "You've won, Dougie! Well done!"
+},
+"me_hi_fred": {
+"who": "rex",
+"text": "Welcome along, Fred!"
+},
+"me_wow_fred": {
+"who": "rex",
+"text": "Brilliant, Fred!"
+},
+"me_win_fred": {
+"who": "rex",
+"text": "You've won, Fred! Well done!"
+},
+"me_hi_jock": {
+"who": "rex",
+"text": "Welcome along, Jock!"
+},
+"me_wow_jock": {
+"who": "rex",
+"text": "Brilliant, Jock!"
+},
+"me_win_jock": {
+"who": "rex",
+"text": "You've won, Jock! Well done!"
+},
+"me_hi_kenny": {
+"who": "rex",
+"text": "Welcome along, Kenny!"
+},
+"me_wow_kenny": {
+"who": "rex",
+"text": "Brilliant, Kenny!"
+},
+"me_win_kenny": {
+"who": "rex",
+"text": "You've won, Kenny! Well done!"
+},
+"me_hi_nobby": {
+"who": "rex",
+"text": "Welcome along, Nobby!"
+},
+"me_wow_nobby": {
+"who": "rex",
+"text": "Brilliant, Nobby!"
+},
+"me_win_nobby": {
+"who": "rex",
+"text": "You've won, Nobby! Well done!"
+},
+"me_hi_pip": {
+"who": "rex",
+"text": "Welcome along, Pip!"
+},
+"me_wow_pip": {
+"who": "rex",
+"text": "Brilliant, Pip!"
+},
+"me_win_pip": {
+"who": "rex",
+"text": "You've won, Pip! Well done!"
+},
+"me_hi_ricky": {
+"who": "rex",
+"text": "Welcome along, Ricky!"
+},
+"me_wow_ricky": {
+"who": "rex",
+"text": "Brilliant, Ricky!"
+},
+"me_win_ricky": {
+"who": "rex",
+"text": "You've won, Ricky! Well done!"
+},
+"me_hi_sid": {
+"who": "rex",
+"text": "Welcome along, Sid!"
+},
+"me_wow_sid": {
+"who": "rex",
+"text": "Brilliant, Sid!"
+},
+"me_win_sid": {
+"who": "rex",
+"text": "You've won, Sid! Well done!"
+},
+"me_hi_wills": {
+"who": "rex",
+"text": "Welcome along, Wills!"
+},
+"me_wow_wills": {
+"who": "rex",
+"text": "Brilliant, Wills!"
+},
+"me_win_wills": {
+"who": "rex",
+"text": "You've won, Wills! Well done!"
+},
+"me_hi_champ": {
+"who": "rex",
+"text": "Welcome along, Champ!"
+},
+"me_wow_champ": {
+"who": "rex",
+"text": "Brilliant, Champ!"
+},
+"me_win_champ": {
+"who": "rex",
+"text": "You've won, Champ! Well done!"
+},
+"me_hi_boss": {
+"who": "rex",
+"text": "Welcome along, Boss!"
+},
+"me_wow_boss": {
+"who": "rex",
+"text": "Brilliant, Boss!"
+},
+"me_win_boss": {
+"who": "rex",
+"text": "You've won, Boss! Well done!"
+},
+"me_hi_captain": {
+"who": "rex",
+"text": "Welcome along, Captain!"
+},
+"me_wow_captain": {
+"who": "rex",
+"text": "Brilliant, Captain!"
+},
+"me_win_captain": {
+"who": "rex",
+"text": "You've won, Captain! Well done!"
+},
+"me_hi_chief": {
+"who": "rex",
+"text": "Welcome along, Chief!"
+},
+"me_wow_chief": {
+"who": "rex",
+"text": "Brilliant, Chief!"
+},
+"me_win_chief": {
+"who": "rex",
+"text": "You've won, Chief! Well done!"
+},
+"me_hi_professor": {
+"who": "rex",
+"text": "Welcome along, Professor!"
+},
+"me_wow_professor": {
+"who": "rex",
+"text": "Brilliant, Professor!"
+},
+"me_win_professor": {
+"who": "rex",
+"text": "You've won, Professor! Well done!"
+},
+"me_hi_maestro": {
+"who": "rex",
+"text": "Welcome along, Maestro!"
+},
+"me_wow_maestro": {
+"who": "rex",
+"text": "Brilliant, Maestro!"
+},
+"me_win_maestro": {
+"who": "rex",
+"text": "You've won, Maestro! Well done!"
+},
+"me_hi_yourmajesty": {
+"who": "rex",
+"text": "Welcome along, Your Majesty!"
+},
+"me_wow_yourmajesty": {
+"who": "rex",
+"text": "Brilliant, Your Majesty!"
+},
+"me_win_yourmajesty": {
+"who": "rex",
+"text": "You've won, Your Majesty! Well done!"
+},
+"me_hi_superstar": {
+"who": "rex",
+"text": "Welcome along, Superstar!"
+},
+"me_wow_superstar": {
+"who": "rex",
+"text": "Brilliant, Superstar!"
+},
+"me_win_superstar": {
+"who": "rex",
+"text": "You've won, Superstar! Well done!"
+},
+"me_hi_genius": {
+"who": "rex",
+"text": "Welcome along, Genius!"
+},
+"me_wow_genius": {
+"who": "rex",
+"text": "Brilliant, Genius!"
+},
+"me_win_genius": {
+"who": "rex",
+"text": "You've won, Genius! Well done!"
+},
+"me_hi_legend": {
+"who": "rex",
+"text": "Welcome along, Legend!"
+},
+"me_wow_legend": {
+"who": "rex",
+"text": "Brilliant, Legend!"
+},
+"me_win_legend": {
+"who": "rex",
+"text": "You've won, Legend! Well done!"
+},
+"me_hi_sunshine": {
+"who": "rex",
+"text": "Welcome along, Sunshine!"
+},
+"me_wow_sunshine": {
+"who": "rex",
+"text": "Brilliant, Sunshine!"
+},
+"me_win_sunshine": {
+"who": "rex",
+"text": "You've won, Sunshine! Well done!"
+},
+"me_hi_ace": {
+"who": "rex",
+"text": "Welcome along, Ace!"
+},
+"me_wow_ace": {
+"who": "rex",
+"text": "Brilliant, Ace!"
+},
+"me_win_ace": {
+"who": "rex",
+"text": "You've won, Ace! Well done!"
 }
 }
