@@ -108,6 +108,9 @@ public class MainActivity extends Activity {
                     final String fresh = "voices".equals(at) ? "true" : "false";
                     view.postDelayed(() -> view.evaluateJavascript("window.__testVoices&&window.__testVoices(" + fresh + ")", null), 3000);
                 }
+                if ("fitlog".equals(getIntent().getStringExtra("autotest"))) {
+                    view.postDelayed(() -> view.evaluateJavascript("window.__fitLog&&window.__fitLog()", null), 6000);
+                }
                 if ("signin".equals(getIntent().getStringExtra("autotest"))) {
                     view.postDelayed(() -> view.evaluateJavascript("window.__autoSignIn&&window.__autoSignIn()", null), 4000);
                 }

@@ -32,7 +32,7 @@ jobs:
           script: |
             adb install -r app/build/outputs/apk/release/app-release.apk
             adb logcat -c
-            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity
+            adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest fitlog
             sleep 25
             adb exec-out screencap -p > screen.png
             adb shell input tap 540 1700 || true
@@ -40,7 +40,7 @@ jobs:
             adb exec-out screencap -p > screen2.png
             adb logcat -d > logcat.txt
             echo "===== CRASHES =====" ; grep -E "FATAL EXCEPTION|E AndroidRuntime" logcat.txt | head -20 || true
-            echo "===== WEBVIEW CONSOLE =====" ; grep -iE "chromium.*(console|Uncaught)" logcat.txt | tail -15 || true
+            echo "===== WEBVIEW CONSOLE =====" ; grep -iE "chromium.*(console|Uncaught)|\\[fit\\]" logcat.txt | tail -15 || true
       - name: Print small screenshots into the log
         if: always()
         run: |
