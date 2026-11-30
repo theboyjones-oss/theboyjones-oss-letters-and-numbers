@@ -6,12 +6,12 @@ def buildNo = (System.getenv('VERSION_CODE') ?: '1') as int
 
 android {
     namespace 'com.theboyjones.lettersnumbers'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.theboyjones.lettersnumbers'
         minSdk 26
-        targetSdk 34
+        targetSdk 36
         versionCode buildNo
         versionName "1.0.${buildNo}"
     }
@@ -46,7 +46,9 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.work:work-runtime:2.10.0'
     implementation 'androidx.fragment:fragment:1.8.5'
     implementation 'androidx.credentials:credentials:1.3.0'
     implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'

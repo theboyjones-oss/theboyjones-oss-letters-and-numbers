@@ -102,15 +102,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.11.1'
 
       - name: Build signed APK
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: gradle :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace
         env:
           VERSION_CODE: ${{ github.run_number }}
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk LettersAndNumbers.apk
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk LettersAndNumbers.apk
+          cp app/build/outputs/bundle/release/app-release.aab LettersAndNumbers-GooglePlay.aab
 
       - uses: actions/upload-artifact@v4
         with:
@@ -122,5 +124,7 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Letters & Numbers 1.0.${{ github.run_number }}
-          files: LettersAndNumbers.apk
+          files: |
+            LettersAndNumbers.apk
+            LettersAndNumbers-GooglePlay.aab
           make_latest: true

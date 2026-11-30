@@ -10,13 +10,22 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.content.Intent;
+import android.view.View;
+import android.widget.LinearLayout;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private PresenterVoice voice;
+    static View topBar, bottomBar;
+    private boolean loaded;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -34,9 +43,32 @@ public class MainActivity extends Activity {
         });
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
+        // edge to edge (required from Android 15): the page sits between two coloured strips sized to the system bars / keyboard
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#0F2780"));
-        setContentView(web);
+        web.setBackgroundColor(Color.parseColor("#021A2B"));
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        topBar = new View(this);
+        bottomBar = new View(this);
+        topBar.setBackgroundColor(Color.parseColor("#0E6B86"));
+        bottomBar.setBackgroundColor(Color.parseColor("#021A2B"));
+        root.addView(topBar, new LinearLayout.LayoutParams(-1, 0));
+        root.addView(web, new LinearLayout.LayoutParams(-1, 0, 1f));
+        root.addView(bottomBar, new LinearLayout.LayoutParams(-1, 0));
+        setContentView(root);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            topBar.getLayoutParams().height = bars.top;
+            bottomBar.getLayoutParams().height = Math.max(bars.bottom, ime.bottom);
+            root.setPadding(bars.left, 0, bars.right, 0);
+            topBar.requestLayout();
+            bottomBar.requestLayout();
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
@@ -65,6 +97,8 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                loaded = true;
+                openFromNotification();
                 // Test hook for the emulator check on GitHub: start Google sign-in automatically
                 if ("install".equals(getIntent().getStringExtra("autotest"))) {
                     view.postDelayed(() -> view.evaluateJavascript("window.AndroidRex&&AndroidRex.installVoices()", null), 3000);
@@ -91,6 +125,21 @@ public class MainActivity extends Activity {
         } else {
             web.loadUrl("https://" + HOST + "/assets/index.html");
         }
+    }
+
+    /** Opened by tapping a challenge notification: go to the online screen. */
+    private void openFromNotification() {
+        if (loaded && "online".equals(getIntent().getStringExtra("open"))) {
+            getIntent().removeExtra("open");
+            web.postDelayed(() -> web.evaluateJavascript("window.__openOnline&&window.__openOnline()", null), 800);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        openFromNotification();
     }
 
     @Override
