@@ -199,6 +199,10 @@ body.skin-glass .cap .av.nina{background:#ffd3e0!important;color:#22184a!importa
 body.skin-glass .closest b{color:#ffd3e0!important}
 body.skin-glass .ghost{color:#fff}
 html:has(body.skin-sea){background:#021a2b}html:has(body.skin-glass){background:#140f2e}
+/* very small screens: each settings group becomes one swipeable row */
+body:not(.playing).t4 .seg{display:flex;overflow-x:auto;scrollbar-width:none;gap:5px}body:not(.playing).t4 .seg::-webkit-scrollbar{display:none}
+body:not(.playing).t4 .seg button{flex:none;min-height:34px}body:not(.playing).t4 .lab{margin-bottom:2px;font-size:13px}body:not(.playing).t4 .stage{gap:6px}
+body:not(.playing).t4 .stats{grid-template-columns:repeat(3,1fr)}body:not(.playing).t4 .stats b{font-size:16px}
 /* ---------- daily, stats, friends, rankings, toasts ---------- */
 .words button{border:0;background:#fff;color:var(--tink);border-radius:6px;padding:1px 7px;font:400 13px "Archivo Black";letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 body.skin-sea .words button{background:#7ff3e0!important;color:#03344a!important;font-family:'Lexend',sans-serif!important;font-weight:700!important}
@@ -931,7 +935,7 @@ function onlineFooter(r){const last=r+1>=ON.rounds.length;
 function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnline();return finale()}
   const b=$('#next');if(b){b.disabled=true;b.textContent='Next round coming…'}NET.rpc('advance',{p_game:ON.game.id,p_from:r}).catch(()=>{})}
 
-const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing'))B.classList.add('t3')}}};
+const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3','t4');const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()&&!B.classList.contains('playing')){B.classList.add('t3');if(over())B.classList.add('t4')}}}};
 new MutationObserver(fit).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fit);fro.observe(document.body);
 /* fonts load a moment after the page: re-check the fit when they arrive */
 try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);
