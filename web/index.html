@@ -361,6 +361,11 @@ button.ncard:active{transform:scale(.93)}
 @keyframes hotglow{0%,100%{box-shadow:0 0 0 rgba(255,77,109,0),0 14px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 34px rgba(255,77,109,.45),0 14px 30px rgba(0,0,0,.35)}}
 @media(prefers-reduced-motion:reduce){.set::after,.set:has(.clock.hot){animation:none!important}}
 body.lowfx .set::after{animation:none}
+/* Fireside: the lower panel fades to clear so the fireplace shows through wherever there's room */
+body.skin-fire .stage{background:linear-gradient(rgba(26,12,7,.72) 0,rgba(26,12,7,.62) 38%,rgba(26,12,7,.12) 78%,rgba(26,12,7,.04) 100%)!important;border-color:rgba(255,190,120,.14)!important;box-shadow:none!important}
+body.skin-fire .ghost,body.skin-fire .seg button:not([aria-pressed=true]),body.skin-fire .icon{background:rgba(26,12,7,.62)!important;backdrop-filter:blur(2px)}
+body.skin-fire .stage .note,body.skin-fire .stage p{text-shadow:0 1px 6px rgba(10,4,2,.9)}
+body.skin-fire::after{background:radial-gradient(130% 95% at 50% 40%,transparent 55%,rgba(8,3,1,.55) 100%)}
 /* Fireside is calm: no red alarms, no heartbeat pulse, slower and softer movement */
 body .clock.free b{font-family:'Lexend',sans-serif!important;font-weight:400!important;font-size:1.9em!important;line-height:1;transform:translateY(-.04em)}
 .clock.free #ring{animation:breathe 6s ease-in-out infinite}
@@ -1248,21 +1253,95 @@ const FX=(()=>{
   /* a soft vertical glow strip, drawn once and stretched for light rays and aurora curtains */
   const strip=(cols)=>{const c=document.createElement('canvas');c.width=1;c.height=128;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);cols.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,1,128);return c};
   const SCENES={
-    fire(){let emb=[],bok=[],fl=1,fv=0;const spr=(r,g,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.55,`rgba(${r},${g},${b},.35)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c},
-      bokA=spr(255,170,80),bokB=spr(255,120,50),dot=spr(255,190,110);
-      const ember=fresh=>({x:R(W*.1,W*.9),y:fresh?R(H*.3,H+20):H+R(5,40),vy:-R(22,60),vx:R(-8,8),w:R(.8,2.4),p:R(0,7),s:R(.8,2.4),life:0,max:R(4,9),g:R(150,225)});
-      return{init(){emb=Array.from({length:Math.round(34*quality)},()=>ember(true));bok=Array.from({length:Math.round(8*quality)},()=>({x:R(0,W),y:R(H*.15,H),r:R(18,58),vx:R(-3,3),vy:R(-4,-1),p:R(0,7),a:R(.05,.13),img:Math.random()<.5?bokA:bokB}))},
-        draw(c,t,dt){/* the fire's light: a few out-of-step sines plus a little random drift, so it never repeats */
-          fv+=(Math.random()-.5)*dt*3;fv*=.96;fl=.78+.1*Math.sin(t*6.9)+.07*Math.sin(t*12.7+1.3)+.05*Math.sin(t*21.3+.4)+fv;
+    fire(){/* a real fireplace at the bottom of the screen: stone surround, wooden mantel with candles and a glass of wine, logs, moving flames */
+      let G=null,stat=null,emb=[],bok=[],fl=1,fv=0,acc=0;
+      const spr=(r,g,b,mid=.35)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.5,`rgba(${r},${g},${b},${mid})`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c};
+      const FL=[spr(255,248,215,.5),spr(255,206,96,.45),spr(255,140,40,.38),spr(210,62,18,.3)],dot=spr(255,190,110),bokA=spr(255,170,80),bokB=spr(255,120,50);
+      let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+      const rr=(c,x,y,w,h,r)=>{r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+      const arch=c=>{const g=G;c.beginPath();c.moveTo(g.ox,g.hy);c.lineTo(g.ox,g.oy+g.ar);c.ellipse(g.cx,g.oy+g.ar,g.ow/2,g.ar,0,Math.PI,0);c.lineTo(g.ox+g.ow,g.hy);c.closePath()};
+      function geom(){/* sit the fireplace under the lower panel (in landscape that's the right-hand side) */
+        let cx=W/2,room=W*.94;try{const r=stage.getBoundingClientRect();if(r.width>100){cx=r.left+r.width/2;room=Math.min(room,r.width*1.02)}}catch(e){}
+        const fw=Math.min(room,H*.6,460),fh=fw*.8,sc=fw/380,hy=H-fh*.075,oh=fh*.56,ow=fw*.6;
+        G={fw,fh,sc,cx,fx:cx-fw/2,hy,oh,ow,ox:cx-ow/2,oy:hy-oh,ar:ow*.3,my:hy-oh-fh*.22,mh:fh*.075,
+           logY:hy-fh*.055,baseY:hy-fh*.1,candles:[cx-fw*.4,cx+fw*.4],glass:cx+fw*.22}}
+      function build(){/* the parts that don't move are drawn once */
+        const g=G;stat=document.createElement('canvas');stat.width=bg.width;stat.height=bg.height;const c=stat.getContext('2d');c.setTransform(BS,0,0,BS,0,0);seed=7;
+        /* stone surround */
+        const st=g.my+g.mh;c.save();rr(c,g.fx,st,g.fw,H-st+20,6*g.sc);c.fillStyle='#24140c';c.fill();c.clip();
+        const rowH=24*g.sc;for(let y=st,row=0;y<H+rowH;y+=rowH,row++){let x=g.fx-(row%2?18:4)*g.sc;
+          while(x<g.fx+g.fw){const w=(34+rnd()*32)*g.sc,l=24+rnd()*12,h=22+rnd()*10,s=22+rnd()*14;
+            const gr=c.createLinearGradient(0,y,0,y+rowH);gr.addColorStop(0,`hsl(${h},${s}%,${l+6}%)`);gr.addColorStop(1,`hsl(${h},${s}%,${l-5}%)`);c.fillStyle=gr;
+            rr(c,x+1.6*g.sc,y+1.6*g.sc,w-3.2*g.sc,rowH-3.2*g.sc,6*g.sc);c.fill();
+            c.fillStyle='rgba(255,230,200,.07)';rr(c,x+3*g.sc,y+2.4*g.sc,w-6*g.sc,3*g.sc,2*g.sc);c.fill();x+=w}}
+        /* the stone darkens towards the edges */
+        const sh=c.createLinearGradient(g.fx,0,g.fx+g.fw,0);sh.addColorStop(0,'rgba(10,4,2,.55)');sh.addColorStop(.25,'rgba(10,4,2,0)');sh.addColorStop(.75,'rgba(10,4,2,0)');sh.addColorStop(1,'rgba(10,4,2,.55)');c.fillStyle=sh;c.fillRect(g.fx,st,g.fw,H-st);c.restore();
+        /* hearth slab */
+        const hx=g.ox-g.ow*.16,hw=g.ow*1.32,hg=c.createLinearGradient(0,g.hy,0,H);hg.addColorStop(0,'#7a5a45');hg.addColorStop(.25,'#4e3628');hg.addColorStop(1,'#2a1a12');c.fillStyle=hg;rr(c,hx,g.hy,hw,H-g.hy+10,4*g.sc);c.fill();
+        /* firebox: sooty inside, darker at the back */
+        arch(c);const ig=c.createLinearGradient(0,g.oy,0,g.hy);ig.addColorStop(0,'#050201');ig.addColorStop(.6,'#140703');ig.addColorStop(1,'#2a0f05');c.fillStyle=ig;c.fill();
+        c.save();arch(c);c.clip();const wl=c.createLinearGradient(g.ox,0,g.ox+g.ow,0);wl.addColorStop(0,'rgba(0,0,0,.6)');wl.addColorStop(.18,'rgba(0,0,0,0)');wl.addColorStop(.82,'rgba(0,0,0,0)');wl.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=wl;c.fillRect(g.ox,g.oy,g.ow,g.oh);
+        /* back bricks, just visible in the glow */
+        c.strokeStyle='rgba(90,40,20,.35)';c.lineWidth=1*g.sc;for(let y=g.hy-10*g.sc,r=0;y>g.oy;y-=10*g.sc,r++){c.beginPath();c.moveTo(g.ox,y);c.lineTo(g.ox+g.ow,y);c.stroke();for(let x=g.ox+(r%2?10:0)*g.sc;x<g.ox+g.ow;x+=20*g.sc){c.beginPath();c.moveTo(x,y);c.lineTo(x,y-10*g.sc);c.stroke()}}
+        c.restore();
+        /* arch keystone edge */
+        c.save();arch(c);c.lineWidth=5*g.sc;c.strokeStyle='#5c4030';c.stroke();c.lineWidth=1.5*g.sc;c.strokeStyle='rgba(255,220,180,.12)';c.stroke();c.restore();
+        /* iron grate and logs */
+        c.fillStyle='#120a06';for(let i=0;i<5;i++){const x=g.cx-g.ow*.3+i*g.ow*.15;c.fillRect(x-1.5*g.sc,g.logY,3*g.sc,g.hy-g.logY)}c.fillRect(g.cx-g.ow*.34,g.hy-5*g.sc,g.ow*.68,3*g.sc);
+        const log=(x1,y1,x2,y2,th)=>{const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);c.save();c.translate(x1,y1);c.rotate(a);
+          const lg=c.createLinearGradient(0,-th/2,0,th/2);lg.addColorStop(0,'#6e4424');lg.addColorStop(.45,'#3c220f');lg.addColorStop(1,'#1c0e06');c.fillStyle=lg;rr(c,0,-th/2,L,th,th/2);c.fill();
+          c.strokeStyle='rgba(20,8,2,.55)';c.lineWidth=1.2*g.sc;for(let i=0;i<4;i++){const yy=-th/2+th*(.2+i*.2);c.beginPath();c.moveTo(th*.4,yy);c.bezierCurveTo(L*.3,yy+th*.06,L*.6,yy-th*.06,L-th*.4,yy);c.stroke()}
+          const eg=c.createRadialGradient(L-th*.1,0,0,L-th*.1,0,th/2);eg.addColorStop(0,'#d9ab76');eg.addColorStop(.5,'#a8743f');eg.addColorStop(.85,'#6b421f');eg.addColorStop(1,'#3a210e');c.fillStyle=eg;c.beginPath();c.ellipse(L-th*.1,0,th*.28,th/2,0,0,7);c.fill();
+          c.strokeStyle='rgba(90,50,20,.5)';c.lineWidth=.8*g.sc;for(let k=1;k<4;k++){c.beginPath();c.ellipse(L-th*.1,0,th*.28*k/4,th/2*k/4,0,0,7);c.stroke()}c.restore()};
+        const th=g.fh*.075;log(g.cx-g.ow*.36,g.logY-th*.15,g.cx+g.ow*.12,g.logY-th*.55,th);log(g.cx+g.ow*.36,g.logY-th*.1,g.cx-g.ow*.08,g.logY-th*.6,th*.95);log(g.cx-g.ow*.3,g.logY+th*.25,g.cx+g.ow*.3,g.logY+th*.2,th*1.05);
+        /* wooden mantel */
+        const mx=g.fx-g.fw*.05,mw=g.fw*1.1;c.fillStyle='rgba(0,0,0,.4)';c.fillRect(g.fx,g.my+g.mh,g.fw,8*g.sc);
+        const mg=c.createLinearGradient(0,g.my,0,g.my+g.mh);mg.addColorStop(0,'#8a5630');mg.addColorStop(.18,'#6a3e1f');mg.addColorStop(1,'#3a200f');c.fillStyle=mg;rr(c,mx,g.my,mw,g.mh,3*g.sc);c.fill();
+        c.strokeStyle='rgba(30,12,4,.35)';c.lineWidth=1*g.sc;for(let i=0;i<3;i++){const y=g.my+g.mh*(.35+i*.2);c.beginPath();c.moveTo(mx+4,y);c.bezierCurveTo(mx+mw*.3,y+2*g.sc,mx+mw*.7,y-2*g.sc,mx+mw-4,y);c.stroke()}
+        c.fillStyle='rgba(255,220,170,.18)';c.fillRect(mx+2*g.sc,g.my+1,mw-4*g.sc,1.5*g.sc);
+        /* candles */
+        g.candles.forEach((x,i)=>{const h=(i?30:42)*g.sc,w=11*g.sc,y=g.my-h;const cg=c.createLinearGradient(x-w/2,0,x+w/2,0);cg.addColorStop(0,'#c9b48f');cg.addColorStop(.4,'#fff4dc');cg.addColorStop(1,'#bfa47a');c.fillStyle=cg;rr(c,x-w/2,y,w,h,2*g.sc);c.fill();
+          c.fillStyle='#fffaf0';c.beginPath();c.ellipse(x,y+1*g.sc,w/2,2.2*g.sc,0,0,7);c.fill();c.strokeStyle='#2a1a10';c.lineWidth=1.2*g.sc;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-4*g.sc);c.stroke();
+          c.fillStyle='#4a3a2e';rr(c,x-w*.9,g.my-3*g.sc,w*1.8,3.5*g.sc,1.5*g.sc);c.fill();g['wick'+i]=y-4*g.sc});
+        /* a glass of red wine */
+        {const x=g.glass,s=g.sc,by=g.my,top=by-46*s;c.fillStyle='rgba(255,240,230,.22)';c.beginPath();c.ellipse(x,by-1.5*s,9*s,2.2*s,0,0,7);c.fill();c.fillRect(x-1*s,by-20*s,2*s,19*s);
+          c.beginPath();c.moveTo(x-11*s,top);c.bezierCurveTo(x-12*s,top+16*s,x-6*s,by-20*s,x,by-20*s);c.bezierCurveTo(x+6*s,by-20*s,x+12*s,top+16*s,x+11*s,top);c.closePath();c.fillStyle='rgba(255,240,230,.13)';c.fill();
+          c.save();c.clip();const wy=top+13*s,wg=c.createLinearGradient(0,wy,0,by-20*s);wg.addColorStop(0,'#8e1a2c');wg.addColorStop(1,'#4a0712');c.fillStyle=wg;c.fillRect(x-13*s,wy,26*s,30*s);c.fillStyle='rgba(255,120,130,.35)';c.beginPath();c.ellipse(x,wy,10.4*s,1.6*s,0,0,7);c.fill();c.restore();
+          c.strokeStyle='rgba(255,245,235,.35)';c.lineWidth=1*s;c.beginPath();c.moveTo(x-11*s,top);c.bezierCurveTo(x-12*s,top+16*s,x-6*s,by-20*s,x,by-20*s);c.bezierCurveTo(x+6*s,by-20*s,x+12*s,top+16*s,x+11*s,top);c.stroke();
+          c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1.4*s;c.beginPath();c.moveTo(x-7*s,top+5*s);c.quadraticCurveTo(x-8*s,top+14*s,x-4*s,top+20*s);c.stroke()}
+      }
+      const ember=fresh=>{const g=G;return{x:g.cx+R(-g.ow*.25,g.ow*.25),y:fresh?R(g.oy,g.baseY):g.baseY-R(0,g.oh*.4),vy:-R(25,70)*g.sc,vx:R(-10,10),w:R(.8,2.4),p:R(0,7),s:R(.8,2)*g.sc,life:0,max:R(3,7),gc:R(150,225)}};
+      let flames=[];
+      return{init(){geom();build();emb=Array.from({length:Math.round(16*quality)},()=>ember(true));flames=[];
+          bok=Array.from({length:Math.round(6*quality)},()=>({x:R(0,W),y:R(0,G.my),r:R(18,50),vx:R(-3,3),vy:R(-3,-1),p:R(0,7),a:R(.04,.1),img:Math.random()<.5?bokA:bokB}))},
+        draw(c,t,dt){const g=G;
+          fv+=(Math.random()-.5)*dt*3;fv*=.96;fl=.8+.09*Math.sin(t*6.9)+.06*Math.sin(t*12.7+1.3)+.05*Math.sin(t*21.3+.4)+fv;
+          c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(stat,0,0);c.restore();
           c.globalCompositeOperation='lighter';
-          [[.5,1.1,.85,1],[.18,1.04,.5,.7],[.84,1.06,.55,.6]].forEach(([cx,cy,rr,k],i)=>{const f=Math.max(.3,fl+.08*Math.sin(t*(4+i*3.1)+i)),x=W*cx+Math.sin(t*1.1+i*2)*W*.025,y=H*cy,r=H*rr,
-            g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,140,48,${.34*f*k})`);g.addColorStop(.35,`rgba(220,80,22,${.15*f*k})`);g.addColorStop(1,'rgba(120,30,5,0)');c.fillStyle=g;c.fillRect(0,0,W,H)});
-          for(const b of bok){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-b.r){b.y=H+b.r;b.x=R(0,W)}c.globalAlpha=b.a*(.75+.25*Math.sin(t*.7+b.p))*fl;c.drawImage(b.img,b.x-b.r,b.y-b.r,b.r*2,b.r*2)}
-          for(let i=0;i<emb.length;i++){const e=emb[i];e.life+=dt;e.y+=e.vy*dt;e.x+=(e.vx+Math.sin(t*e.w+e.p)*14)*dt;
+          /* firelight spilling into the room */
+          const gx=g.cx+Math.sin(t*1.3)*g.ow*.03,gy=g.hy-g.oh*.25,gr=c.createRadialGradient(gx,gy,0,gx,gy,Math.max(W,H)*.9);
+          gr.addColorStop(0,`rgba(255,150,60,${.3*fl})`);gr.addColorStop(.25,`rgba(230,90,30,${.14*fl})`);gr.addColorStop(.6,`rgba(140,40,10,${.05*fl})`);gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,W,H);
+          for(const b of bok){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-b.r){b.y=g.my;b.x=R(0,W)}c.globalAlpha=b.a*(.75+.25*Math.sin(t*.7+b.p))*fl;c.drawImage(b.img,b.x-b.r,b.y-b.r,b.r*2,b.r*2)}
+          c.globalAlpha=1;
+          /* inside the fireplace: the back wall glows, the flames dance */
+          c.save();arch(c);c.clip();
+          const ig=c.createRadialGradient(g.cx,g.baseY,0,g.cx,g.baseY,g.ow*.7);ig.addColorStop(0,`rgba(255,150,50,${.55*fl})`);ig.addColorStop(.5,`rgba(200,70,20,${.22*fl})`);ig.addColorStop(1,'rgba(80,20,5,0)');c.fillStyle=ig;c.fillRect(g.ox,g.oy,g.ow,g.oh);
+          acc+=dt*110*Math.max(.5,quality);while(acc>=1){acc--;const u=(Math.random()+Math.random()+Math.random())/3-.5;
+            flames.push({x:g.cx+u*g.ow*.62,y:g.baseY+R(-4,6)*g.sc,vx:R(-6,6)*g.sc,vy:-R(45,95)*g.sc*(1-Math.abs(u)*.9),s:R(14,26)*g.sc*(1-Math.abs(u)*.7),life:0,max:R(.55,1.05),p:R(0,7)})}
+          for(let i=flames.length-1;i>=0;i--){const f=flames[i];f.life+=dt;const a=f.life/f.max;if(a>=1){flames.splice(i,1);continue}
+            f.x+=(f.vx+Math.sin(t*4+f.p+f.y*.04)*18*g.sc*a)*dt;f.y+=f.vy*dt;f.vx+=(g.cx-f.x)*.9*dt;
+            const sz=f.s*(a<.12?.4+a*5:1-(a-.12)*.75),img=FL[a<.18?0:a<.42?1:a<.72?2:3];c.globalAlpha=(1-a)*.75*Math.min(1,fl+.1);c.drawImage(img,f.x-sz/2,f.y-sz*.75,sz,sz*1.5)}
+          /* glowing embers in the logs */
+          for(let i=0;i<7;i++){const x=g.cx+(i-3)*g.ow*.085,y=g.logY+Math.sin(i*2.3)*4*g.sc,a=.35+.35*Math.sin(t*(1.3+i*.4)+i*1.7);c.globalAlpha=Math.max(0,a)*fl;c.drawImage(FL[2],x-10*g.sc,y-5*g.sc,20*g.sc,10*g.sc)}
+          c.restore();c.globalAlpha=1;
+          /* sparks drift up out of the fire */
+          for(let i=0;i<emb.length;i++){const e=emb[i];e.life+=dt;e.y+=e.vy*dt;e.x+=(e.vx+Math.sin(t*e.w+e.p)*12)*dt;
             if(e.life>e.max||e.y<-10){emb[i]=ember(false);continue}
-            const k=1-e.life/e.max,a=Math.min(1,e.life*2)*k*(.6+.4*Math.sin(t*9+e.p));c.globalAlpha=a*.35;c.drawImage(dot,e.x-e.s*4,e.y-e.s*4,e.s*8,e.s*8);
-            c.globalAlpha=a;c.fillStyle=`rgb(255,${e.g|0},90)`;c.fillRect(e.x-e.s/2,e.y-e.s/2,e.s,e.s)}
-          if(Math.random()<dt*.5){const e=ember(false);e.vy=-R(90,150);e.vx=R(-30,30);e.max=R(1.5,3);e.s=R(1.4,2.2);emb.push(e);if(emb.length>60)emb.shift()}
+            const k=1-e.life/e.max,a=Math.min(1,e.life*2)*k*(.6+.4*Math.sin(t*9+e.p));c.globalAlpha=a*.35;c.drawImage(dot,e.x-e.s*4,e.y-e.s*4,e.s*8,e.s*8);c.globalAlpha=a;c.fillStyle=`rgb(255,${e.gc|0},90)`;c.fillRect(e.x-e.s/2,e.y-e.s/2,e.s,e.s)}
+          /* candle flames */
+          g.candles.forEach((x,i)=>{const wy=g['wick'+i],sw=Math.sin(t*(2.1+i)+i)*1.2*g.sc+Math.sin(t*7.3+i*2)*.5*g.sc,cf=.85+.15*Math.sin(t*9+i*3)+fv*.5;
+            c.globalAlpha=.25*cf;c.drawImage(dot,x-40*g.sc,wy-48*g.sc,80*g.sc,80*g.sc);
+            c.globalAlpha=.95;c.drawImage(FL[1],x+sw-5*g.sc,wy-15*g.sc,10*g.sc,18*g.sc);c.drawImage(FL[0],x+sw*.6-3*g.sc,wy-9*g.sc,6*g.sc,10*g.sc)});
           c.globalAlpha=1;c.globalCompositeOperation='source-over'}}},
     sea(){let bub=[],mote=[],ray=strip([[0,'rgba(200,255,250,.0)'],[.05,'rgba(200,255,250,.55)'],[.5,'rgba(160,240,240,.18)'],[1,'rgba(160,240,240,0)']]);
       return{init(){const n=Math.round(26*quality);bub=Array.from({length:n},()=>({x:R(0,W),y:R(0,H),r:R(1.5,5.5),v:R(14,42),w:R(.5,2),p:R(0,7)}));mote=Array.from({length:Math.round(36*quality)},()=>({x:R(0,W),y:R(0,H),r:R(.6,1.6),vx:R(-4,4),vy:R(-3,3),a:R(.15,.5)}))},
@@ -1300,7 +1379,7 @@ const FX=(()=>{
     /* the background runs at about 30 frames a second, at half resolution */
     bgAcc+=dt;if(scene&&!RM&&!document.body.classList.contains('lowfx')&&bgAcc>=1/31){
       if(bgAcc>.08)slow++;else if(slow>0)slow-=.25;   /* drop the detail if the phone is struggling */
-      if(slow>40&&quality>.5){quality=.5;slow=0;scene.init()}else if(slow>40&&quality<=.5){document.body.classList.add('lowfx');slow=0}
+      if(slow>40&&quality>.5){quality=.5;slow=0;scene.init()}else if(slow>40&&quality<=.5){slow=0;if(skin==='fire'&&BS>.5){BS=.5;size()}else if(skin!=='fire')document.body.classList.add('lowfx')}  /* the fireplace stays, just drawn at a lower resolution */
       const step=bgAcc;bgAcc=0;bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H);scene.draw(bx,t,step)}
     if(parts.length){tx.setTransform(TD,0,0,TD,0,0);tx.clearRect(0,0,W,H);
       for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;if(p.life<=0){parts.splice(i,1);continue}
@@ -1316,7 +1395,7 @@ const FX=(()=>{
   const col=()=>{const c=COLS[skin]||COLS.sea;return c[Math.random()*c.length|0]};
   const centre=el=>{if(!el)return[W/2,H/3];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
   const api={
-    setSkin(k){skin=SCENES[k]?k:'fire';scene=SCENES[skin]();scene.init();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
+    setSkin(k){skin=SCENES[k]?k:'fire';BS=skin==='fire'?Math.min(1,Math.max(.5,(devicePixelRatio||1)*.5)):.5;scene=SCENES[skin]();size();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
     /* glowing sparks bursting out of an element */
     sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;if(skin==='fire'){n=Math.round(n*.7);spd*=.5}for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
     /* confetti: a burst from a point, or (big) cannons from both bottom corners and a shower from the top */
