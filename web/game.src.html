@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tiles & Targets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Lexend:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Lexend:wght@400;700&family=Space+Grotesk:wght@500;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bright teatime game show, cheeky and quick, never corporate
    IDEA: the studio set: a lit board of tiles beside a big round clock
@@ -237,6 +237,43 @@ body.skin-glass .words button{background:#fff!important;color:#22184a!important;
 .ach button{border:1px dashed rgba(255,255,255,.3);background:transparent;border-radius:999px;padding:3px 9px;font-size:12.5px;cursor:pointer;opacity:.55}
 .ach button.got{opacity:1;border-style:solid;border-color:var(--acc);background:rgba(255,154,92,.18);font-weight:700}
 @media(prefers-reduced-motion:reduce){.cap.on .av,.tile.pop,.entry input.shake{animation:none}#ring{transition:none}}
+/* ---------- Fireside look: firelight, wooden tiles, brass clock, candle-warm colours ---------- */
+body.skin-fire{--bg:#2a130a;--ink:#fbeedd;--mute:#d9bfa3;--acc:#ffa94d;--accd:#9c4a1c;--sky:#f5c87a;--tile:#f6e2b8;--tink:#3a1d0c;--good:#c8f59a;--bad:#ffb0a0;background:radial-gradient(120% 60% at 50% 112%,#7a3412 0,#3a1a0e 45%,#1c0d07 76%,#120806 100%)!important;color:#fbeedd}
+body.skin-fire::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 55%,transparent 55%,rgba(8,3,1,.6) 100%)}
+body.skin-fire, body.skin-fire *{font-family:'Lexend',sans-serif}
+body.skin-fire h1,body.skin-fire h2,body.skin-fire .tile,body.skin-fire .ncard,body.skin-fire .target,body.skin-fire .clock b,body.skin-fire .chip b,body.skin-fire .final .t,body.skin-fire .res .pts{font-family:'Fraunces',Georgia,serif!important;font-weight:700!important}
+body.skin-fire h2{font-weight:600!important;letter-spacing:-.005em}
+body.skin-fire .kicker{color:#f5c87a!important;font-family:'Fraunces',Georgia,serif!important;font-style:italic;font-weight:600!important}
+body.skin-fire .big,body.skin-fire .buzz,body.skin-fire .entry input,body.skin-fire .cap .av{font-family:'Lexend',sans-serif!important;font-weight:700!important}
+body.skin-fire button:focus-visible,body.skin-fire input:focus-visible{outline-color:#f5c87a!important}
+body.skin-fire .chip{background:rgba(26,12,7,.55);border:1px solid rgba(245,200,122,.35)}
+body.skin-fire .chip b{color:#ffb347}
+body.skin-fire .icon,body.skin-fire .ghost{border-color:rgba(245,200,122,.45)!important;color:#f8dcae}
+body.skin-fire .set{background:linear-gradient(rgba(62,30,15,.74),rgba(26,12,7,.86))!important;border:1px solid rgba(255,190,120,.24);box-shadow:0 0 50px rgba(255,140,50,.1),inset 0 1px 0 rgba(255,220,170,.08),0 20px 40px rgba(0,0,0,.5)!important}
+body.skin-fire .stage{background:rgba(26,12,7,.6)!important;border:1px solid rgba(255,190,120,.17);box-shadow:inset 0 1px 0 rgba(255,220,170,.06)}
+body.skin-fire .tile,body.skin-fire .ncard,body.skin-fire .op{background:repeating-linear-gradient(97deg,rgba(130,75,30,.07) 0 2px,transparent 2px 6px,rgba(130,75,30,.05) 6px 7px,transparent 7px 11px),linear-gradient(160deg,#f8e6c0,#e6c189 58%,#cf9f5f)!important;color:#3a1d0c!important;border-radius:9px!important;box-shadow:inset 0 2px 0 rgba(255,250,235,.75),inset 0 -3px 0 rgba(120,66,26,.38),0 6px 14px rgba(20,8,2,.55)!important}
+body.skin-fire .tile.empty,body.skin-fire .ncard.empty{background:rgba(255,190,120,.07)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)!important;border:1px solid rgba(255,190,120,.16)}
+body.skin-fire .board.reveal .tile,body.skin-fire .ncard.hit,body.skin-fire .op.on{background:linear-gradient(#ffc46b,#f08a3a)!important;color:#2a1205!important}
+body.skin-fire .ncard.on{outline-color:#ff9a5c!important}
+body.skin-fire #ring{stroke:#f0b552!important}
+body.skin-fire .clock svg circle:first-child{fill:#1a0c06}
+body.skin-fire .clock svg circle:nth-child(2){stroke:rgba(240,181,82,.15)!important}
+body.skin-fire .clock b{color:#fbeedd}
+body.skin-fire .target{background:linear-gradient(#24110a,#160904)!important;color:#ffb347!important;text-shadow:0 0 14px rgba(255,150,50,.65);box-shadow:inset 0 0 0 2px rgba(240,181,82,.3),0 0 28px rgba(255,150,50,.18)!important}
+body.skin-fire .big,body.skin-fire .buzz{background:linear-gradient(#ffc46b,#f08a3a)!important;color:#2a1205!important;box-shadow:0 4px 0 #9c4a1c,0 8px 22px rgba(240,138,58,.25)!important}
+body.skin-fire .buzz{box-shadow:0 6px 0 #9c4a1c,0 10px 26px rgba(240,138,58,.3)!important}
+body.skin-fire .entry input,body.skin-fire .names input{background:#fbeedd!important;color:#3a1d0c!important}
+body.skin-fire .cap .av.rex{background:#f5c87a!important;color:#2a1205!important}
+body.skin-fire .cap .av.nina{background:#ff9a5c!important;color:#2a1205!important}
+body.skin-fire .seg button{border-color:rgba(245,200,122,.32)!important;font-size:13.5px!important;padding:0 6px!important;letter-spacing:-.01em}
+body.skin-fire .seg button[aria-pressed=true]{background:#f5c87a!important;color:#2a1205!important;border-color:#f5c87a!important}
+body.skin-fire .res .r{background:rgba(255,190,120,.07)!important}
+body.skin-fire .res .pts,body.skin-fire .closest b{color:#ffb347!important}
+body.skin-fire .best,body.skin-fire .final{background:rgba(26,12,7,.5)!important}
+body.skin-fire .words span,body.skin-fire .words button{background:#f5c87a!important;color:#2a1205!important;font-family:'Lexend',sans-serif!important;font-weight:700!important}
+/* a row of four choices sits on one line */
+.seg:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg:has(>button:nth-child(4):last-child) button{padding:0 4px}
 /* ---------- visual effects layer: living backgrounds, tile flips and sheen, glowing clock, score pops, confetti ---------- */
 #fxbg,#fxtop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #fxbg{z-index:0}#fxtop{z-index:50}
@@ -396,8 +433,8 @@ const store={get(){try{return JSON.parse(localStorage.getItem('ln-best')||'{}')}
 
 /* ---------- sound ---------- */
 let ac=null,muted=false;
-const audio=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'playback'})}catch(e){ac=new AC()}}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
-const beep=(f,d,v=.08,type='square')=>{if(muted||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const audio=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'playback'})}catch(e){ac=new AC()}}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}try{FIRE.sync()}catch(e){}};
+const beep=(f,d,v=.08,type='square')=>{if(muted||!ac)return;if(S.skin==='fire'&&type!=='sine'){type=type==='sawtooth'?'sine':'triangle';v*=.85}try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
 /* ---------- clock soundtrack: heartbeat + tension music (all synthesised, D minor) ---------- */
 let BUS=null,NOISE=null,SHAPE=null;
 function bus(){if(BUS||!ac)return BUS;try{
@@ -419,7 +456,7 @@ function thump(t,v,f0){const B=bus();if(muted||!B)return;try{
   o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(B.dry);o.start(t);o2.start(t);o.stop(t+.5);o2.stop(t+.5)}catch(e){}}
 let nextBeat=0;
 function heart(p){const now=ac.currentTime;if(nextBeat>now+3)nextBeat=0;if(now<nextBeat-.4)return;
-  const bpm=60*(1+.15*p),gap=60/bpm,v=.5+.2*p,t=Math.max(now+.05,nextBeat||now+.05);
+  const bpm=60*(1+.15*p),gap=60/bpm,v=(.5+.2*p)*(S.skin==='fire'?.6:1),t=Math.max(now+.05,nextBeat||now+.05);
   thump(t,v,50);thump(t+.2,v*.7,56);nextBeat=t+gap}
 /* tension music: soft bell-like arpeggio over a breathing pad, steady tempo */
 const TEN={on:false,n:null,next:0,step:0};
@@ -433,8 +470,25 @@ function tensionStart(){const B=bus();if(muted||!B||TEN.on)return;try{TEN.on=tru
   const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=160;lfo.connect(lg).connect(pl.frequency);lfo.start(t);
   const pad=[[38,0],[38,4],[45,-3],[50,2]].map(([m,c])=>{const o=ac.createOscillator();o.type='triangle';o.frequency.value=note(m);o.detune.value=c;o.connect(pg);o.start(t);return o});
   TEN.n={mg,pl,pg,pad:pad.concat(lfo)};TEN.next=t+.3;TEN.step=0}catch(e){TEN.on=false}}
+/* Fireside: soft electric piano and a walking bass, a slow ii-V-I-vi in C with a lazy swing */
+function epiano(t,f,v,dest,len=1.6){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
+  o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*3.002;g2.gain.setValueAtTime(.14,t);g2.gain.setTargetAtTime(.0001,t+.01,.08);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setTargetAtTime(v*.35,t+.02,.25);g.gain.setTargetAtTime(.0001,t+len*.6,.25);
+  o.connect(g);o2.connect(g2).connect(g);g.connect(dest);o.start(t);o2.start(t);o.stop(t+len+.6);o2.stop(t+len+.6)}
+function lbass(t,f,v,dest){const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type='triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=380;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.setTargetAtTime(.0001,t+.08,.22);o.connect(lp).connect(g).connect(dest);o.start(t);o.stop(t+1.2)}
+const LOUNGE=[[38,[65,69,72,76]],[43,[65,69,71,76]],[36,[64,67,71,74]],[45,[60,64,67,71]]];
+function loungeTick(p,t,N){const e8=60/80/2;
+  if(TEN.next<t+.03){const skip=Math.ceil((t+.03-TEN.next)/e8);TEN.next+=skip*e8;TEN.step+=skip}
+  while(TEN.next<t+.7){const s=TEN.step,bar=LOUNGE[(s>>3)%4],b=s%8,at=TEN.next+(b%2?e8*.3:0),v=1+.25*p;
+    if(b===0){bar[1].forEach(m=>epiano(at,note(m),.016*v,N.mg,2.6));lbass(at,note(bar[0]),.11*v,N.mg)}
+    else if(b===4)lbass(at,note(bar[0]+7),.08*v,N.mg);
+    else if(b===6&&s%32===30)lbass(at,note(bar[0]+(LOUNGE[((s>>3)+1)%4][0]>bar[0]?5:-1)),.06*v,N.mg);
+    if(b===3||b===5||(b===7&&s%16===15))epiano(at,note(bar[1][[2,1,3,0][(s>>1)%4]]),.028*v,N.mg,1.2);
+    TEN.step++;TEN.next+=e8}}
 function tensionTick(p){if(!TEN.on||!TEN.n)return;const t=ac.currentTime,N=TEN.n;try{
-  N.pg.gain.setTargetAtTime(.045+.02*p,t,1);
+  N.pg.gain.setTargetAtTime((S.skin==='fire'?.02:.045)+.02*p,t,1);
+  if(S.skin==='fire')return loungeTick(p,t,N);
   const e8=60/104/2,pat=[62,62,65,62,69,62,67,65];
   if(TEN.next<t+.03){const skip=Math.ceil((t+.03-TEN.next)/e8);TEN.next+=skip*e8;TEN.step+=skip}
   while(TEN.next<t+.7){const s=TEN.step;bell(TEN.next,note(pat[s%8]),(s%2?.045:.06)+.02*p,N.mg);TEN.step++;TEN.next+=e8}
@@ -447,6 +501,30 @@ function woodTick(){hap(12);if(muted||!ac)return;const B=bus();if(!B)return;try{
 function soundtrack(){if(muted||!ac||!onEnd){tensionStop();return}
   if(total<10){tensionStop();heart(1);return}                     /* 7-second lock-in: heartbeat only */
   const p=Math.min(1,Math.max(0,1-tLeft/total));if(!TEN.on)tensionStart();heart(p);tensionTick(p)}
+/* ---------- Fireside: a quiet crackling fire (all synthesised: a low roar and random crackles and pops) ---------- */
+const FIRE={on:false,n:null,tm:null,
+  want(){return S.skin==='fire'&&!muted&&!!ac&&!document.hidden},
+  sync(){if(this.want())this.start();else this.stop()},
+  start(){if(this.on)return;const B=bus();if(!B||!NOISE)return;try{this.on=true;const t=ac.currentTime,m=ac.createGain();m.gain.setValueAtTime(.0001,t);m.gain.linearRampToValueAtTime(.55,t+2.5);m.connect(ac.destination);
+    const src=ac.createBufferSource();src.buffer=NOISE;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const rg=ac.createGain();rg.gain.value=.07;
+    const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.6;const hg=ac.createGain();hg.gain.value=.012;
+    const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.23;lg.gain.value=.03;lfo.connect(lg).connect(rg.gain);
+    src.connect(lp).connect(rg).connect(m);src.connect(bp).connect(hg).connect(m);src.start(t);lfo.start(t);
+    this.n={m,src,lfo,next:t+.4};this.tm=setInterval(()=>this.tick(),120)}catch(e){this.on=false}},
+  click(t,v,f,len){const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NOISE;hp.type=f<900?'bandpass':'highpass';hp.frequency.value=f;hp.Q.value=f<900?1.2:.7;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(hp).connect(g).connect(this.n.m);s.start(t,Math.random()*.9,len+.02)},
+  tick(){if(!this.on||!this.n)return;if(!this.want())return this.stop();const t=ac.currentTime,N=this.n;
+    /* quieter while the clock music plays */
+    N.m.gain.setTargetAtTime(onEnd?.32:.55,t,.6);
+    if(N.next<t)N.next=t+.02;
+    while(N.next<t+.25){const r=Math.random();
+      if(r<.12){for(let i=0,n=3+(Math.random()*6|0),x=N.next;i<n;i++){x+=R2(.012,.06);this.click(x,R2(.05,.18),R2(1800,5200),R2(.003,.01))}}  /* a little burst */
+      else if(r<.2)this.click(N.next,R2(.12,.3),R2(260,520),R2(.04,.09));                                                    /* a soft pop */
+      else this.click(N.next,R2(.03,.14),R2(1500,6000),R2(.002,.009));                                                       /* a single crackle */
+      N.next+=-Math.log(1-Math.random())/5.5}},
+  stop(){if(!this.on)return;this.on=false;clearInterval(this.tm);const N=this.n;this.n=null;if(!N||!ac)return;try{const t=ac.currentTime;N.m.gain.cancelScheduledValues(t);N.m.gain.setValueAtTime(N.m.gain.value,t);N.m.gain.linearRampToValueAtTime(.0001,t+.6);N.src.stop(t+.7);N.lfo.stop(t+.7)}catch(e){}}};
+const R2=(a,b)=>a+Math.random()*(b-a);
+document.addEventListener('visibilitychange',()=>FIRE.sync());
 const buzz=()=>{hap(220);beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
 const ding=()=>{hap('30,60,30');beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
 /* studio audience and theme music (ElevenLabs recordings in voice/sfx_*.ogg); they follow the Presenters setting */
@@ -457,7 +535,7 @@ function stopTheme(){if(THEME){fadeTo(THEME,0,500);THEME=null}}
 /* opening titles: the theme plays, then dips under the presenters */
 function titles(lines){stopTheme();THEME=sfx('theme_open',.85);const g=sayGen;
   if(!THEME){say(lines);return}const a=THEME;setTimeout(()=>{if(THEME!==a)return;fadeTo(a,.22,600);if(sayGen===g)say(lines)},2400)}
-$('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
+$('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}FIRE.sync();const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
 
 /* ---------- clock ---------- */
 const C=295.3;let timer=null,tLeft=30,total=30,last=0,onEnd=null,onTick=null,spin=null;
@@ -536,7 +614,7 @@ capEl.onclick=hush;capEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preven
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- game state ---------- */
-const S={mode:'quick',opp:'medium',time:30,pres:'on',skin:'sea',tok:0,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
+const S={mode:'quick',opp:'medium',time:30,pres:'on',skin:'fire',tok:0,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
 let keyFn=null;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey)return;if(keyFn)keyFn(e)});
 const solo=()=>S.opp!=='friend';
@@ -560,12 +638,12 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   const seg=(k,opts)=>opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('');
   stage.innerHTML=`<div><span class="lab">Game</span><div class="seg">${seg('mode',[['quick','Quick · 7'],['full','Full · 15'],['L','Letters only'],['N','Numbers only'],['C','Conundrums']])}</div></div>
   <div><span class="lab">Opponent</span><div class="seg">${seg('opp',[['easy','Rob · easy'],['medium','Clara · med'],['hard','Pip · hard'],['friend','A friend']])}</div></div>
-  <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 seconds'],[45,'45 seconds'],[60,'60 seconds']])}</div></div>
+  <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 sec'],[45,'45 sec'],[60,'60 sec'],[90,'90 sec']])}</div></div>
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
-  <div><span class="lab">Look</span><div class="seg">${seg('skin',[['sea','Deep Sea'],['glass','Aurora Glass'],['classic','Classic']])}</div></div>
+  <div><span class="lab">Look</span><div class="seg">${seg('skin',[['fire','Fireside'],['sea','Deep Sea'],['glass','Aurora'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
   <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="daily" ${DICT?'':'disabled'}>Daily${ST.dailyDone===dayKey()?' ✓':''}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="stats">Stats</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex's voice</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${ST.streak?`Winning streak ${ST.streak}. `:''}${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
-  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
+  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet();FIRE.sync()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
   $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};$('#daily').onclick=()=>{audio();daily()};$('#stats').onclick=statsScreen;$('#getvoices').onclick=()=>{window.__voicesAsked=true;try{AndroidRex.installVoices()}catch(e){}};
 }
 function start(){audio();
@@ -916,7 +994,8 @@ function makeRounds(){const vow=pile(VW),con=pile(CW),words=shuffle(CON).slice(0
     if(t==='N'){const nb=[0,1,1,2,2,2,2,3,3,4][rand(10)];return{t,nums:shuffle([25,50,75,100]).slice(0,nb).concat(shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nb)),target:101+rand(899)}}
     const word=words[0];let sc;do sc=shuffle([...word]).join('');while(sc===word||(DICT&&DICT.has(sc)));return{t,word,sc}})}
 
-function onlineHome(msg){stopOnline();S.tok++;hush();caption(null);stopClock();keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
+function onlineHome(msg){if(S.time>60)S.time=60;  /* online games use a 30, 45 or 60 second clock */
+  stopOnline();S.tok++;hush();caption(null);stopClock();keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
   const back='<button class="ghost" id="back">Back</button>';
   if(!NET.available()){stage.innerHTML=`<p class="kicker">Play online</p><h2>Online play is in the Android app</h2><p class="note">Install the app to sign in with Google and play friends or random opponents.</p><div class="row push">${back}</div>`;$('#back').onclick=setup;return}
   const tk=S.tok;
@@ -1111,7 +1190,7 @@ new MutationObserver(fitSoon).observe($('#stagewrap'),{childList:true,subtree:tr
 /* fonts load a moment after the page: re-check the fit when they arrive */
 try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);
 function saveSet(){try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp==='online'?(ON.prevOpp||'medium'):S.opp,time:S.time,pres:S.pres,skin:S.skin}))}catch(e){}}
-const SKIN_BARS={sea:['#0e6b86','#021a2b',false],glass:['#2a1f5c','#140f2e',false],classic:['#16339f','#0f2780',false]};
+const SKIN_BARS={fire:['#2a130a','#120806',false],sea:['#0e6b86','#021a2b',false],glass:['#2a1f5c','#140f2e',false],classic:['#16339f','#0f2780',false]};
 /* ---------- visual effects: a living background for each look, confetti and sparks on top ---------- */
 const FX=(()=>{
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1125,6 +1204,22 @@ const FX=(()=>{
   /* a soft vertical glow strip, drawn once and stretched for light rays and aurora curtains */
   const strip=(cols)=>{const c=document.createElement('canvas');c.width=1;c.height=128;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);cols.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,1,128);return c};
   const SCENES={
+    fire(){let emb=[],bok=[],fl=1,fv=0;const spr=(r,g,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.55,`rgba(${r},${g},${b},.35)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c},
+      bokA=spr(255,170,80),bokB=spr(255,120,50),dot=spr(255,190,110);
+      const ember=fresh=>({x:R(W*.1,W*.9),y:fresh?R(H*.3,H+20):H+R(5,40),vy:-R(22,60),vx:R(-8,8),w:R(.8,2.4),p:R(0,7),s:R(.8,2.4),life:0,max:R(4,9),g:R(150,225)});
+      return{init(){emb=Array.from({length:Math.round(34*quality)},()=>ember(true));bok=Array.from({length:Math.round(8*quality)},()=>({x:R(0,W),y:R(H*.15,H),r:R(18,58),vx:R(-3,3),vy:R(-4,-1),p:R(0,7),a:R(.05,.13),img:Math.random()<.5?bokA:bokB}))},
+        draw(c,t,dt){/* the fire's light: a few out-of-step sines plus a little random drift, so it never repeats */
+          fv+=(Math.random()-.5)*dt*3;fv*=.96;fl=.78+.1*Math.sin(t*6.9)+.07*Math.sin(t*12.7+1.3)+.05*Math.sin(t*21.3+.4)+fv;
+          c.globalCompositeOperation='lighter';
+          [[.5,1.1,.85,1],[.18,1.04,.5,.7],[.84,1.06,.55,.6]].forEach(([cx,cy,rr,k],i)=>{const f=Math.max(.3,fl+.08*Math.sin(t*(4+i*3.1)+i)),x=W*cx+Math.sin(t*1.1+i*2)*W*.025,y=H*cy,r=H*rr,
+            g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,140,48,${.34*f*k})`);g.addColorStop(.35,`rgba(220,80,22,${.15*f*k})`);g.addColorStop(1,'rgba(120,30,5,0)');c.fillStyle=g;c.fillRect(0,0,W,H)});
+          for(const b of bok){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-b.r){b.y=H+b.r;b.x=R(0,W)}c.globalAlpha=b.a*(.75+.25*Math.sin(t*.7+b.p))*fl;c.drawImage(b.img,b.x-b.r,b.y-b.r,b.r*2,b.r*2)}
+          for(let i=0;i<emb.length;i++){const e=emb[i];e.life+=dt;e.y+=e.vy*dt;e.x+=(e.vx+Math.sin(t*e.w+e.p)*14)*dt;
+            if(e.life>e.max||e.y<-10){emb[i]=ember(false);continue}
+            const k=1-e.life/e.max,a=Math.min(1,e.life*2)*k*(.6+.4*Math.sin(t*9+e.p));c.globalAlpha=a*.35;c.drawImage(dot,e.x-e.s*4,e.y-e.s*4,e.s*8,e.s*8);
+            c.globalAlpha=a;c.fillStyle=`rgb(255,${e.g|0},90)`;c.fillRect(e.x-e.s/2,e.y-e.s/2,e.s,e.s)}
+          if(Math.random()<dt*.5){const e=ember(false);e.vy=-R(90,150);e.vx=R(-30,30);e.max=R(1.5,3);e.s=R(1.4,2.2);emb.push(e);if(emb.length>60)emb.shift()}
+          c.globalAlpha=1;c.globalCompositeOperation='source-over'}}},
     sea(){let bub=[],mote=[],ray=strip([[0,'rgba(200,255,250,.0)'],[.05,'rgba(200,255,250,.55)'],[.5,'rgba(160,240,240,.18)'],[1,'rgba(160,240,240,0)']]);
       return{init(){const n=Math.round(26*quality);bub=Array.from({length:n},()=>({x:R(0,W),y:R(0,H),r:R(1.5,5.5),v:R(14,42),w:R(.5,2),p:R(0,7)}));mote=Array.from({length:Math.round(36*quality)},()=>({x:R(0,W),y:R(0,H),r:R(.6,1.6),vx:R(-4,4),vy:R(-3,3),a:R(.15,.5)}))},
         draw(c,t,dt){c.globalCompositeOperation='lighter';
@@ -1156,7 +1251,7 @@ const FX=(()=>{
             c.beginPath();c.moveTo(s.x-z,s.y);c.lineTo(s.x,s.y+z*.25);c.lineTo(s.x+z,s.y);c.lineTo(s.x,s.y-z*.25);c.closePath();c.fill()}
           c.globalAlpha=1;c.globalCompositeOperation='source-over'}}}
   };
-  const COLS={sea:['#7ff3e0','#ffb36b','#ff7f50','#e8fbff','#46c9c0','#ffe08a'],glass:['#ffd3e0','#7b5cff','#00c2a8','#ff6f91','#fff','#9dffcf'],classic:['#ff7a1a','#8cbcff','#fff','#ffd23f','#84ffb0','#ff5c8a']};
+  const COLS={fire:['#ffc46b','#f08a3a','#f5c87a','#fbeedd','#ff6b3d','#c8f59a'],sea:['#7ff3e0','#ffb36b','#ff7f50','#e8fbff','#46c9c0','#ffe08a'],glass:['#ffd3e0','#7b5cff','#00c2a8','#ff6f91','#fff','#9dffcf'],classic:['#ff7a1a','#8cbcff','#fff','#ffd23f','#84ffb0','#ff5c8a']};
   function frame(now){if(!running)return;const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;const t=now/1000;
     /* the background runs at about 30 frames a second, at half resolution */
     bgAcc+=dt;if(scene&&!RM&&!document.body.classList.contains('lowfx')&&bgAcc>=1/31){
@@ -1177,7 +1272,7 @@ const FX=(()=>{
   const col=()=>{const c=COLS[skin]||COLS.sea;return c[Math.random()*c.length|0]};
   const centre=el=>{if(!el)return[W/2,H/3];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
   const api={
-    setSkin(k){skin=SCENES[k]?k:'sea';scene=SCENES[skin]();scene.init();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
+    setSkin(k){skin=SCENES[k]?k:'fire';scene=SCENES[skin]();scene.init();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
     /* glowing sparks bursting out of an element */
     sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
     /* confetti: a burst from a point, or (big) cannons from both bottom corners and a shower from the top */
@@ -1199,14 +1294,14 @@ const FX=(()=>{
   };
   size();return api})();
 FX.watch();
-window.__t={FX,setT:v=>{tLeft=v}};  /* used by the screenshot checks */
+window.__t={FX,FIRE,TEN,setT:v=>{tLeft=v}};  /* used by the screenshot checks */
 
-function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;FX.setSkin(k);document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
+function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'fire';S.skin=k;FX.setSkin(k);document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=SKIN_BARS[k][0];
   try{if(window.AndroidApp&&AndroidApp.setBars)AndroidApp.setBars(SKIN_BARS[k][0],SKIN_BARS[k][1],SKIN_BARS[k][2])}catch(e){}}
 try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres','skin'])if(p[k]!=null)S[k]=p[k]}catch(e){}
 applySkin();
-window.__appPause=()=>hush();
+window.__appPause=()=>{hush();FIRE.stop()};
 window.__testVoices=fresh=>{try{if(fresh)AndroidRex.reset();const t0=Date.now();const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));
   const any={voice:'*',pitch:.6754,rate:1.119,warmth:70};window.__rexVoice=m=>{console.log('[rex] '+Math.round((Date.now()-t0)/1000)+'s '+JSON.stringify(m).slice(0,90));if(m.ok){REXHAVE=new Set(m.ids);setTimeout(async()=>{audio();for(const id of ['welcome.1','t_952']){const ok=await playClip(id);console.log('[rex] played '+id+': '+ok)}},500)}};
   AndroidRex.prepare(JSON.stringify(lines),JSON.stringify({rex:any,nina:{...any,pitch:1,rate:1,warmth:0}}))}catch(e){console.log('[rex] test error '+e)}};

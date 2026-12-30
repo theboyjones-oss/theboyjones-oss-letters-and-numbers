@@ -135,6 +135,14 @@
 "who": "rex",
 "text": "Your sixty seconds start... now."
 },
+"clock_90.1": {
+"who": "rex",
+"text": "Ninety seconds on the clock... no rush at all. Off you go."
+},
+"clock_90.2": {
+"who": "rex",
+"text": "A minute and a half... sit back, take your time. Off you go."
+},
 "grace.1": {
 "who": "rex",
 "text": "And that's time! You've got seven seconds to lock it in."
@@ -426,6 +434,14 @@
 "n_clock_60.2": {
 "who": "nina",
 "text": "Your sixty seconds start now."
+},
+"n_clock_90.1": {
+"who": "nina",
+"text": "Ninety seconds. Plenty of time."
+},
+"n_clock_90.2": {
+"who": "nina",
+"text": "A minute and a half. Enjoy it."
 },
 "n_grace.1": {
 "who": "nina",
