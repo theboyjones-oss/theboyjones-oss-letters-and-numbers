@@ -237,6 +237,95 @@ body.skin-glass .words button{background:#fff!important;color:#22184a!important;
 .ach button{border:1px dashed rgba(255,255,255,.3);background:transparent;border-radius:999px;padding:3px 9px;font-size:12.5px;cursor:pointer;opacity:.55}
 .ach button.got{opacity:1;border-style:solid;border-color:var(--acc);background:rgba(255,154,92,.18);font-weight:700}
 @media(prefers-reduced-motion:reduce){.cap.on .av,.tile.pop,.entry input.shake{animation:none}#ring{transition:none}}
+/* ---------- visual effects layer: living backgrounds, tile flips and sheen, glowing clock, score pops, confetti ---------- */
+#fxbg,#fxtop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+#fxbg{z-index:0}#fxtop{z-index:50}
+.wrap{position:relative;z-index:1}
+h1{background:linear-gradient(100deg,var(--ink) 0 38%,var(--sky) 48%,#fff 50%,var(--sky) 52%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:h1sheen 6s ease-in-out 1s infinite}
+@keyframes h1sheen{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+/* tiles: 3D flip with a little overshoot, then a light sweep across the face */
+.board{perspective:700px}
+.tile,.ncard{position:relative;overflow:hidden;transform-style:preserve-3d}
+.tile::after,.ncard::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.75) 50%,transparent 60% 100%);background-size:300% 100%;background-position:100% 0;opacity:0}
+.tile.empty::after,.ncard.empty::after{display:none}
+.tile.pop{animation:flip .55s cubic-bezier(.2,.9,.25,1.25) both;animation-delay:var(--d,0ms)}
+.tile.pop::after{animation:sheen .7s ease-out both;animation-delay:calc(var(--d,0ms) + 380ms)}
+@keyframes flip{0%{transform:rotateY(-110deg) scale(.55);opacity:0}55%{opacity:1}75%{transform:rotateY(12deg) scale(1.06)}100%{transform:none}}
+@keyframes sheen{0%{opacity:1;background-position:100% 0}100%{opacity:1;background-position:0 0}}
+body:not(.playing) .board:not(.nums) .tile:not(.empty){animation:flip .55s cubic-bezier(.2,.9,.25,1.25) var(--d,0ms) both,bob 3.6s ease-in-out calc(var(--i,0) * .16s + .9s) infinite}
+body:not(.playing) .board:not(.nums) .tile:not(.empty)::after{animation:sheen 1.1s ease-in-out calc(var(--i,0) * .09s + 2.4s) infinite;animation-duration:7s}
+@keyframes bob{0%,100%{transform:none}40%{transform:translateY(-9%) rotate(-2deg)}60%{transform:translateY(-9%) rotate(2deg)}}
+.board.reveal .tile{animation:reveal .5s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--i,0) * 60ms)}
+.board.reveal .tile::after{animation:sheen .8s ease-out both;animation-delay:calc(var(--i,0) * 60ms + 250ms)}
+@keyframes reveal{0%{transform:scale(1)}45%{transform:scale(1.18) translateY(-8%)}100%{transform:none}}
+.board.dealt .ncard{animation:deal .45s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes deal{0%{transform:translateY(-40%) rotateX(70deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+button.ncard{transition:transform .15s}
+button.ncard:active{transform:scale(.93)}
+.ncard.on{animation:selpulse 1s ease-in-out infinite!important}
+@keyframes selpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
+.ncard.hit{animation:hit .7s cubic-bezier(.2,.9,.3,1.5) both!important}
+.ncard.hit::after{animation:sheen .8s .2s ease-out both}
+@keyframes hit{0%{transform:scale(.8)}50%{transform:scale(1.2) rotate(-4deg)}100%{transform:none}}
+/* the target: blurs while it spins, then lands with a flash */
+.board.spin .target{filter:blur(1.2px);transform:scale(.96)}
+.board.locked .target{animation:lock .9s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes lock{0%{transform:scale(1.35);filter:brightness(2.2)}35%{transform:scale(.94)}60%{transform:scale(1.04);filter:brightness(1.3)}100%{transform:none;filter:none}}
+.target{transition:transform .2s,filter .2s}
+/* clock: glowing ring, a bright head on the end of the arc, amber then red, a heartbeat in the last seconds */
+#ring{filter:drop-shadow(0 0 4px rgba(255,255,255,.35));transition:stroke-dashoffset .1s linear,stroke .5s}
+#ringdot{transition:opacity .3s}
+.clock.warn #ring{stroke:#ffc24a!important}
+.clock.hot #ring,.clock.grace #ring{stroke:#ff4d6d!important;filter:drop-shadow(0 0 7px rgba(255,77,109,.8))}
+.clock.hot b{color:#ff8fa3!important}
+.clock.beat{animation:beat .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes beat{0%{transform:scale(1)}30%{transform:scale(1.1)}100%{transform:scale(1)}}
+.clock b{transition:color .3s}
+/* score chips: a bump and a floating "+10" when points land */
+.chip{transition:box-shadow .3s}
+.chip.bump{animation:bump .7s cubic-bezier(.2,.9,.3,1.5)}
+.chip.bump b{animation:glowb 1.2s ease-out}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:none}}
+@keyframes glowb{0%{text-shadow:0 0 14px currentColor,0 0 4px #fff}100%{text-shadow:none}}
+.plus{position:fixed;z-index:60;pointer-events:none;font:400 22px "Archivo Black",Lexend,sans-serif;color:var(--acc);text-shadow:0 2px 10px rgba(0,0,0,.5),0 0 16px currentColor;animation:plus 1.4s cubic-bezier(.2,.8,.2,1) forwards;white-space:nowrap}
+@keyframes plus{0%{transform:translate(-50%,0) scale(.4);opacity:0}20%{transform:translate(-50%,-14px) scale(1.25);opacity:1}100%{transform:translate(-50%,-64px) scale(1);opacity:0}}
+/* new screens slide in; result rows and points arrive one after another */
+.sb.enter>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+.sb.enter>*:nth-child(2){animation-delay:.05s}.sb.enter>*:nth-child(3){animation-delay:.1s}.sb.enter>*:nth-child(4){animation-delay:.15s}.sb.enter>*:nth-child(5){animation-delay:.2s}.sb.enter>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{0%{opacity:0;transform:translateY(-10px) scale(.97)}100%{opacity:1;transform:none}}
+.res .r{animation:rin .5s cubic-bezier(.2,.8,.2,1) both}
+.res .r:nth-child(2){animation-delay:.25s}.res .r:nth-child(3){animation-delay:.5s}.res .r:nth-child(4){animation-delay:.75s}
+@keyframes rin{0%{opacity:0;transform:translateX(-18px)}100%{opacity:1;transform:none}}
+.res .pts{animation:ptspop .6s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:inherit}
+.res .r:nth-child(1) .pts{animation-delay:.3s}.res .r:nth-child(2) .pts{animation-delay:.55s}.res .r:nth-child(3) .pts{animation-delay:.8s}.res .r:nth-child(4) .pts{animation-delay:1.05s}
+@keyframes ptspop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
+.final{animation:rise .6s .15s cubic-bezier(.2,.8,.2,1) both}
+.final .t:not(.h){animation:ptspop .7s .9s cubic-bezier(.2,.9,.3,1.6) both}
+/* buttons: a soft light sweep on the main button, a springy press */
+.big,.buzz{position:relative;overflow:hidden;transition:transform .12s,filter .2s}
+.big::after,.buzz::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,transparent 0 40%,rgba(255,255,255,.5) 50%,transparent 60% 100%);background-size:300% 100%;background-position:100% 0;animation:btnsheen 5s ease-in-out 1.5s infinite}
+.big:disabled::after,.buzz:disabled::after{display:none}
+@keyframes btnsheen{0%,72%{background-position:100% 0}100%{background-position:0 0}}
+.big:not(:disabled):active,.buzz:not(:disabled):active{transform:translateY(3px) scale(.97)}
+.ghost,.seg button,.op{transition:transform .12s,background-color .2s,color .2s,border-color .2s}
+.ghost:active,.seg button:active,.op:active{transform:scale(.95)}
+.seg button[aria-pressed=true]{animation:segon .35s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes segon{0%{transform:scale(.9)}100%{transform:none}}
+.set{position:relative}
+.set::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 45%,transparent 60%);background-size:250% 100%;animation:setsheen 9s linear infinite}
+@keyframes setsheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.set>*{position:relative}
+/* a slow glowing light that travels round the edge of the board panel; it turns red and quickens in the last seconds */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.set::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 60%,var(--sky) 75%,#fff 80%,var(--acc) 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 7s linear infinite;opacity:.85}
+@keyframes spinb{to{--ang:360deg}}
+.set:has(.clock.hot)::after,.set:has(.clock.grace)::after{background:conic-gradient(from var(--ang),transparent 0 40%,#ff4d6d 60%,#fff 66%,#ff4d6d 72%,transparent 90%);animation-duration:1.6s;opacity:1}
+.set:has(.clock.hot){animation:hotglow 1s ease-in-out infinite}
+@keyframes hotglow{0%,100%{box-shadow:0 0 0 rgba(255,77,109,0),0 14px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 34px rgba(255,77,109,.45),0 14px 30px rgba(0,0,0,.35)}}
+@media(prefers-reduced-motion:reduce){.set::after,.set:has(.clock.hot){animation:none!important}}
+body.lowfx .set::after{animation:none}
+@media(prefers-reduced-motion:reduce){#fxbg{display:none}.tile,.tile::after,.ncard,.ncard::after,.big::after,.buzz::after,.set::before,h1,.sb.enter>*,.res .r,.res .pts,.final,.final .t,.chip.bump,.chip.bump b,.clock.beat,.board.locked .target,.seg button{animation:none!important}}
+body.lowfx #fxbg{display:none}body.lowfx .set::before,body.lowfx h1{animation:none}
 </style>
 </head>
 <body class="skin-sea">
@@ -256,7 +345,9 @@ body.skin-glass .words button{background:#fff!important;color:#22184a!important;
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="57" fill="#061245"/>
           <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="11"/>
+          <circle cx="60" cy="60" r="55.5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.4" stroke-dasharray="1.2 4.61" transform="rotate(-90.6 60 60)"/>
           <circle id="ring" cx="60" cy="60" r="47" fill="none" stroke="#ff7a1a" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="295.3" stroke-dashoffset="0"/>
+          <circle id="ringdot" cx="60" cy="13" r="6.5" fill="#fff" style="filter:drop-shadow(0 0 5px #fff)"/>
         </svg>
         <b id="secs">30</b>
       </div>
@@ -370,7 +461,11 @@ $('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}const m=$('#
 
 /* ---------- clock ---------- */
 const C=295.3;let timer=null,tLeft=30,total=30,last=0,onEnd=null,onTick=null,spin=null;
-const drawClock=()=>{ring.style.strokeDashoffset=C*(1-tLeft/total);secsEl.textContent=Math.ceil(tLeft);clockEl.classList.toggle('hot',tLeft<=5&&tLeft>0)};
+let lastSec=-1;const ringdot=$('#ringdot');
+const drawClock=()=>{const f=total?tLeft/total:0,a=f*2*Math.PI,sec=Math.ceil(tLeft),hot=tLeft<=5&&tLeft>0;ring.style.strokeDashoffset=C*(1-f);secsEl.textContent=sec;
+  ringdot.setAttribute('cx',(60+47*Math.sin(a)).toFixed(2));ringdot.setAttribute('cy',(60-47*Math.cos(a)).toFixed(2));ringdot.style.opacity=f>.01?1:0;
+  clockEl.classList.toggle('hot',hot);clockEl.classList.toggle('warn',!hot&&total>=10&&tLeft<=10&&tLeft>0);
+  if(hot&&timer&&sec!==lastSec){clockEl.classList.remove('beat');void clockEl.offsetWidth;clockEl.classList.add('beat')}lastSec=sec};
 const setClock=v=>{stopClock();clockEl.classList.remove('grace');total=tLeft=v;drawClock()};
 function tick(){const now=performance.now(),prev=tLeft;tLeft=Math.max(0,tLeft-(now-last)/1000);last=now;
   if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0&&tLeft<=5&&total>=10)woodTick();
@@ -385,10 +480,10 @@ const grace=(done,msgEl,g='grace')=>{say([g]);if(msgEl){msgEl.textContent='Time!
 const endNow=()=>{if(!onEnd)return;const f=onEnd;tLeft=0;drawClock();stopClock();f()};
 
 /* ---------- board ---------- */
-function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms">${esc(String(t).toUpperCase())}</div>`).join('')}
+function tiles(arr,pop='all',cls=''){board.className='board '+cls;board.innerHTML=arr.map((t,i)=>`<div class="tile${t?'':' empty'}${t&&(pop==='all'||pop===i)?' pop':''}" style="--d:${pop==='all'?i*45:0}ms;--i:${i}">${esc(String(t).toUpperCase())}</div>`).join('')}
 /* number tiles: smaller digits for 100s, smaller again for bigger working totals */
 const ncls=v=>{const n=String(v).length;return n>3?' sm':n===3?' d3':''};
-function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${ncls(nums[i])}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
+function numsBoard(target,nums){board.className='board nums';board.innerHTML=`<div class="target">${target===''?'&nbsp;':esc(target)}</div>`+Array.from({length:6},(_,i)=>nums[i]!=null?`<div class="ncard${ncls(nums[i])}" style="--i:${i}">${esc(nums[i])}</div>`:'<div class="ncard empty"></div>').join('')}
 
 /* ---------- presenters ---------- */
 const SCRIPT=__SCRIPT__;
@@ -447,9 +542,10 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey
 const solo=()=>S.opp!=='friend';
 const np=()=>S.daily?1:2;   /* players shown: the daily challenge is just you */
 const short=n=>Object.values(CPU).includes(n)?n.split(' ').pop():n;
-function renderScores(show=true){setTimeout(fitText,0);scoresEl.innerHTML=show?S.names.slice(0,np()).map((n,i)=>`<div class="chip"><span>${esc(short(n))}</span><b>${S.score[i]}</b></div>`).join(''):''}
+let shownScores=null;
+function renderScores(show=true){setTimeout(fitText,0);const prev=shownScores;shownScores=show?S.score.slice():null;scoresEl.innerHTML=show?S.names.slice(0,np()).map((n,i)=>`<div class="chip"><span>${esc(short(n))}</span><b>${S.score[i]}</b></div>`).join(''):'';if(show)FX.scores(prev,S.score)}
 const label=t=>(S.daily?'Daily · ':'')+(S.seq?`Round ${S.round+1} of ${S.seq.length}`:`Practice round ${S.round+1}`)+' · '+t;
-function award(type,pts){S.score[0]+=pts[0];S.score[1]+=pts[1];S.log.push({type,pts});renderScores()}
+function award(type,pts){S.score[0]+=pts[0];S.score[1]+=pts[1];S.log.push({type,pts});renderScores();if(pts[0]>=10||(!solo()&&pts[1]>=10))setTimeout(()=>FX.confetti(false,board),250)}
 function footer(){const lastR=S.seq&&S.round+1>=S.seq.length;return `<div class="row push"><button class="big" id="next">${lastR?'Final scores':'Next round'}</button>${S.seq?'':'<button class="ghost" id="menu">Back to menu</button>'}</div>`}
 function bindFooter(){$('#next').onclick=()=>{if(S.online)return onlineNext(S.round);S.round++;nextRound()};const m=$('#menu');if(m)m.onclick=setup;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();$('#next').click()}}}
 
@@ -597,8 +693,8 @@ function numbersRound(){say(S.seq?['handoff_n','nina_takes']:S.round?['nina_take
 function deal(nBig,P){keyFn=null;const big=shuffle([25,50,75,100]).slice(0,nBig),small=shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nBig);
   const nums=P?P.nums:big.concat(small),target=P?P.target:101+rand(899);
   stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>Here comes the target…</h2>`;
-  const tk=S.tok;clearInterval(spin);spin=setInterval(()=>{numsBoard(101+rand(899),nums);beep(400+rand(400),.03,.04)},70);
-  (async()=>{await Promise.all([say(P?['handoff_n','big_'+nBig,'target_intro']:['big_'+nBig,'target_intro']),sleep(1100)]);clearInterval(spin);if(tk!==S.tok)return;numsBoard(target,nums);
+  const tk=S.tok;clearInterval(spin);numsBoard(101+rand(899),nums);board.classList.add('dealt','spin');spin=setInterval(()=>{const tg=board.querySelector('.target');if(tg)tg.textContent=101+rand(899);beep(400+rand(400),.03,.04)},70);
+  (async()=>{await Promise.all([say(P?['handoff_n','big_'+nBig,'target_intro']:['big_'+nBig,'target_intro']),sleep(1100)]);clearInterval(spin);if(tk!==S.tok)return;numsBoard(target,nums);board.classList.add('locked');FX.sparks(board.querySelector('.target'),30,300);
     stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>The target is ${target}</h2>`;await say(['t_'+target,'n_clock_'+S.time]);if(tk!==S.tok)return;numbersGo(nums,target)})()}
 function builder(ctrl,nums,target,btn,onBtn){let tl=nums.map((v,i)=>({v,e:String(v),id:i})),nid=nums.length,hist=[],steps=[],sel=null,op=null,best=null,err='',dead=false;
   const note=t=>{const d=Math.abs(t.v-target);if(!best||d<best.d)best={v:t.v,e:t.e,d}};
@@ -700,7 +796,7 @@ function finale(){stopClock();keyFn=null;tiles([...'game','',...'over']);$('#qui
   <div class="row push">${S.online?'<button class="big" id="rmb">Rematch</button><button class="ghost" id="addf" hidden>Add friend</button>':''}<button class="${S.online?'ghost':'big'}" id="again">${S.online?'Online menu':'Play again'}</button><button class="ghost" id="menu">${S.online?'Menu':'Change settings'}</button></div>`;
   say([solo()?(win==null?'f_draw':win===0?(champ?'f_champ':ME()?'me_win_'+ME():'f_win'):'f_lose'):(win==null?'f_draw':'f_friend'),...(win===0&&!champ&&ST.streak>1&&!S.online&&solo()?['f_streak']:[]),'goodbye','nina_bye']);
   sfx(champ?'cheer':win===0||!solo()?'applause':'clap',.7);setTimeout(()=>{if(!document.body.classList.contains('playing'))sfx('theme_close',.5)},1800);
-  if(win===0)ding();$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup;
+  if(win===0)ding();if(win===0||(!solo()&&win!=null))setTimeout(()=>FX.confetti(true),400);$('#again').onclick=S.online?()=>{S.online=false;onlineHome()}:start;$('#menu').onclick=setup;
   if(solo()){const row=$('#menu').parentElement,b2=document.createElement('button');b2.className='ghost';b2.id='shr';b2.textContent='Share';row.insertBefore(b2,$('#menu'));
     const opp=S.names[1],res=win==null?`drew with ${opp}, ${a} all`:win===0?`beat ${opp} ${a} to ${b}`:`lost to ${opp} ${b} to ${a}`;
     b2.onclick=()=>shareText(`I just ${res} on Tiles & Targets!${champ?' Eight wins in a row: champion!':win===0&&ST.streak>1?` That's ${ST.streak} wins in a row.`:''}\n${roundLine(S.log.map(r=>[r.type[0],r.pts[0]]))}\n${APK_LINK}`)}
@@ -1016,7 +1112,96 @@ new MutationObserver(fitSoon).observe($('#stagewrap'),{childList:true,subtree:tr
 try{document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}catch(e){}setTimeout(fit,600);setTimeout(fit,2000);
 function saveSet(){try{localStorage.setItem('ln-set',JSON.stringify({mode:S.mode,opp:S.opp==='online'?(ON.prevOpp||'medium'):S.opp,time:S.time,pres:S.pres,skin:S.skin}))}catch(e){}}
 const SKIN_BARS={sea:['#0e6b86','#021a2b',false],glass:['#2a1f5c','#140f2e',false],classic:['#16339f','#0f2780',false]};
-function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
+/* ---------- visual effects: a living background for each look, confetti and sparks on top ---------- */
+const FX=(()=>{
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mk=id=>{const c=document.createElement('canvas');c.id=id;c.setAttribute('aria-hidden','true');document.body.insertBefore(c,document.body.firstChild);return c};
+  const bg=mk('fxbg'),top=mk('fxtop'),bx=bg.getContext('2d'),tx=top.getContext('2d');
+  let W=0,H=0,BS=.5,TD=1,skin='sea',scene=null,parts=[],running=false,lastT=0,bgAcc=0,slow=0,quality=1;
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function size(){W=innerWidth;H=innerHeight;TD=Math.min(devicePixelRatio||1,1.5);
+    bg.width=Math.round(W*BS);bg.height=Math.round(H*BS);top.width=Math.round(W*TD);top.height=Math.round(H*TD);
+    if(scene)scene.init()}
+  /* a soft vertical glow strip, drawn once and stretched for light rays and aurora curtains */
+  const strip=(cols)=>{const c=document.createElement('canvas');c.width=1;c.height=128;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);cols.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,1,128);return c};
+  const SCENES={
+    sea(){let bub=[],mote=[],ray=strip([[0,'rgba(200,255,250,.0)'],[.05,'rgba(200,255,250,.55)'],[.5,'rgba(160,240,240,.18)'],[1,'rgba(160,240,240,0)']]);
+      return{init(){const n=Math.round(26*quality);bub=Array.from({length:n},()=>({x:R(0,W),y:R(0,H),r:R(1.5,5.5),v:R(14,42),w:R(.5,2),p:R(0,7)}));mote=Array.from({length:Math.round(36*quality)},()=>({x:R(0,W),y:R(0,H),r:R(.6,1.6),vx:R(-4,4),vy:R(-3,3),a:R(.15,.5)}))},
+        draw(c,t,dt){c.globalCompositeOperation='lighter';
+          for(let i=0;i<5;i++){const x=W*(.1+i*.21)+Math.sin(t*.13+i*1.7)*W*.07,w=W*(.07+.05*Math.sin(t*.21+i)),a=.26+.16*Math.sin(t*.3+i*2.1);c.globalAlpha=a;
+            c.save();c.translate(x,-10);c.rotate(.18+Math.sin(t*.1+i)*.05);c.drawImage(ray,-w/2,0,w,H*1.05);c.restore()}
+          c.globalAlpha=1;
+          for(const m of mote){m.x+=m.vx*dt;m.y+=m.vy*dt;if(m.x<0)m.x+=W;if(m.x>W)m.x-=W;if(m.y<0)m.y+=H;if(m.y>H)m.y-=H;c.fillStyle=`rgba(180,255,240,${m.a*(.6+.4*Math.sin(t*2+m.x))})`;c.fillRect(m.x,m.y,m.r,m.r)}
+          for(const b of bub){b.y-=b.v*dt;if(b.y<-10){b.y=H+10;b.x=R(0,W)}const x=b.x+Math.sin(t*b.w+b.p)*6;
+            c.strokeStyle='rgba(190,255,245,.45)';c.lineWidth=1;c.beginPath();c.arc(x,b.y,b.r,0,7);c.stroke();
+            c.fillStyle='rgba(255,255,255,.6)';c.fillRect(x-b.r*.45,b.y-b.r*.5,Math.max(1,b.r*.35),Math.max(1,b.r*.35))}
+          c.globalCompositeOperation='source-over'}}},
+    glass(){let star=[],cur=[strip([[0,'rgba(0,255,190,0)'],[.35,'rgba(0,255,190,.5)'],[.7,'rgba(120,90,255,.25)'],[1,'rgba(120,90,255,0)']]),strip([[0,'rgba(255,110,170,0)'],[.4,'rgba(255,110,170,.4)'],[1,'rgba(255,110,170,0)']]),strip([[0,'rgba(140,110,255,0)'],[.45,'rgba(160,130,255,.45)'],[1,'rgba(90,200,255,0)']])];
+      return{init(){star=Array.from({length:Math.round(60*quality)},()=>({x:R(0,W),y:R(0,H*.75),r:R(.6,1.8),p:R(0,7),s:R(.6,2)}))},
+        draw(c,t){c.globalCompositeOperation='lighter';
+          for(const s of star){c.globalAlpha=.25+.75*Math.max(0,Math.sin(t*s.s+s.p));c.fillStyle='#fff';c.fillRect(s.x,s.y,s.r,s.r)}
+          const step=Math.max(4,W/48);
+          cur.forEach((img,k)=>{const base=H*(.18+k*.2),amp=H*.07,hgt=H*(.32+.06*k);
+            for(let x=-step;x<W+step;x+=step){const y=base+Math.sin(x*.006+t*(.25+k*.07)+k*2)*amp+Math.sin(x*.017-t*.4+k)*amp*.35,
+              a=.35+.35*Math.sin(x*.01+t*.6+k*1.3);c.globalAlpha=Math.max(0,a)*.55;c.drawImage(img,x,y,step+1,hgt)}});
+          c.globalAlpha=1;c.globalCompositeOperation='source-over'}}},
+    classic(){let spark=[],cone=strip([[0,'rgba(255,255,255,0)'],[.3,'rgba(190,215,255,.22)'],[1,'rgba(190,215,255,.5)']]);
+      return{init(){spark=Array.from({length:Math.round(30*quality)},()=>({x:R(0,W),y:R(0,H),s:R(2,5),p:R(0,7),v:R(.5,1.6),dy:R(4,12)}))},
+        draw(c,t,dt){c.globalCompositeOperation='lighter';
+          [[-.05,1],[1.05,-1]].forEach(([ox,dir],i)=>{const ang=dir*(.42+Math.sin(t*.22+i*2.4)*.28);c.save();c.translate(W*ox,H*1.02);c.rotate(Math.PI+ang);c.globalAlpha=.55;
+            const len=H*1.25;c.beginPath();c.moveTo(0,0);c.lineTo(-W*.28,len);c.lineTo(W*.28,len);c.closePath();c.clip();c.drawImage(cone,-W*.3,0,W*.6,len);c.restore()});
+          c.globalAlpha=1;
+          for(const s of spark){s.y-=s.dy*dt;if(s.y<-6){s.y=H+6;s.x=R(0,W)}const a=Math.max(0,Math.sin(t*s.v+s.p));if(a<.05)continue;
+            c.globalAlpha=a*.85;c.fillStyle='#fff';const z=s.s*a;c.beginPath();c.moveTo(s.x,s.y-z);c.lineTo(s.x+z*.25,s.y);c.lineTo(s.x,s.y+z);c.lineTo(s.x-z*.25,s.y);c.closePath();c.fill();
+            c.beginPath();c.moveTo(s.x-z,s.y);c.lineTo(s.x,s.y+z*.25);c.lineTo(s.x+z,s.y);c.lineTo(s.x,s.y-z*.25);c.closePath();c.fill()}
+          c.globalAlpha=1;c.globalCompositeOperation='source-over'}}}
+  };
+  const COLS={sea:['#7ff3e0','#ffb36b','#ff7f50','#e8fbff','#46c9c0','#ffe08a'],glass:['#ffd3e0','#7b5cff','#00c2a8','#ff6f91','#fff','#9dffcf'],classic:['#ff7a1a','#8cbcff','#fff','#ffd23f','#84ffb0','#ff5c8a']};
+  function frame(now){if(!running)return;const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;const t=now/1000;
+    /* the background runs at about 30 frames a second, at half resolution */
+    bgAcc+=dt;if(scene&&!RM&&!document.body.classList.contains('lowfx')&&bgAcc>=1/31){
+      if(bgAcc>.08)slow++;else if(slow>0)slow-=.25;   /* drop the detail if the phone is struggling */
+      if(slow>40&&quality>.5){quality=.5;slow=0;scene.init()}else if(slow>40&&quality<=.5){document.body.classList.add('lowfx');slow=0}
+      const step=bgAcc;bgAcc=0;bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H);scene.draw(bx,t,step)}
+    if(parts.length){tx.setTransform(TD,0,0,TD,0,0);tx.clearRect(0,0,W,H);
+      for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;if(p.life<=0){parts.splice(i,1);continue}
+        p.vy+=p.g*dt;p.vx*=1-p.drag*dt;p.vy*=1-p.drag*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;const a=Math.min(1,p.life/p.fade);
+        tx.globalAlpha=a;
+        if(p.k==='c'){tx.save();tx.translate(p.x,p.y);tx.rotate(p.rot);tx.scale(1,Math.cos(p.rot*1.7));tx.fillStyle=p.col;tx.fillRect(-p.s/2,-p.s*.3,p.s,p.s*.6);tx.restore()}
+        else{tx.globalCompositeOperation='lighter';tx.fillStyle=p.col;tx.beginPath();tx.arc(p.x,p.y,p.s*(.4+.6*a),0,7);tx.fill();tx.globalAlpha=a*.35;tx.beginPath();tx.arc(p.x,p.y,p.s*2.6,0,7);tx.fill();tx.globalCompositeOperation='source-over'}}
+      tx.globalAlpha=1;if(!parts.length)tx.clearRect(0,0,W,H)}
+    requestAnimationFrame(frame)}
+  function go(){if(running||document.hidden)return;running=true;lastT=performance.now();requestAnimationFrame(frame)}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)running=false;else go()});
+  addEventListener('resize',()=>{clearTimeout(size.t);size.t=setTimeout(size,150)});
+  const col=()=>{const c=COLS[skin]||COLS.sea;return c[Math.random()*c.length|0]};
+  const centre=el=>{if(!el)return[W/2,H/3];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+  const api={
+    setSkin(k){skin=SCENES[k]?k:'sea';scene=SCENES[skin]();scene.init();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
+    /* glowing sparks bursting out of an element */
+    sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
+    /* confetti: a burst from a point, or (big) cannons from both bottom corners and a shower from the top */
+    confetti(big,el){if(RM)return;const n=Math.round((big?150:60)*quality);
+      const add=(x,y,ang,spread,spd)=>{const a=ang+R(-spread,spread),v=R(.5,1)*spd;parts.push({k:'c',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:520,drag:1.6,rot:R(0,6),vr:R(-9,9),s:R(6,11),col:col(),life:R(2.2,3.6),fade:.8})};
+      if(el){const[x,y]=centre(el);for(let i=0;i<n;i++)add(x,y,-Math.PI/2,1.1,R(380,720))}
+      else{for(let i=0;i<n/2;i++){add(-10,H*.85,-1.05,.35,R(700,1150));add(W+10,H*.85,-Math.PI+1.05,.35,R(700,1150))}
+        if(big)for(let i=0;i<n/2;i++)parts.push({k:'c',x:R(0,W),y:R(-H*.5,-10),vx:R(-40,40),vy:R(60,200),g:120,drag:.6,rot:R(0,6),vr:R(-7,7),s:R(6,11),col:col(),life:R(3.5,5.5),fade:1})}
+      go()},
+    /* a floating "+10" above a score chip */
+    plus(el,txt){if(!el)return;const[x,y]=centre(el),d=document.createElement('div');d.className='plus';d.textContent=txt;d.style.left=x+'px';d.style.top=(y-18)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1500)},
+    /* score chips: count up to the new total with a bump */
+    scores(prev,cur){if(!prev)return;scoresEl.querySelectorAll('.chip').forEach((ch,i)=>{const a=prev[i],b=cur[i];if(a==null||b<=a)return;const el=ch.querySelector('b');
+      ch.classList.add('bump');api.plus(ch,'+'+(b-a));api.sparks(ch,b-a>=10?26:12,b-a>=10?260:170);
+      if(RM)return;const t0=performance.now(),dur=650;el.textContent=a;const st=now=>{const k=Math.min(1,(now-t0)/dur);el.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})},
+    /* new screens in the lower panel slide in; small updates (a new letter, a new step) don't */
+    watch(){let sig='';new MutationObserver(()=>{const k=stage.querySelector('.kicker'),h=stage.querySelector('h2'),s=(k?k.textContent:'')+'|'+(h?h.textContent.replace(/[\d,]+/g,'#'):'')+'|'+(stage.firstElementChild?stage.firstElementChild.className:'');
+      if(s===sig)return;sig=s;stage.classList.remove('enter');void stage.offsetWidth;stage.classList.add('enter');clearTimeout(FX.et);FX.et=setTimeout(()=>stage.classList.remove('enter'),750)}).observe(stage,{childList:true})}
+  };
+  size();return api})();
+FX.watch();
+window.__t={FX,setT:v=>{tLeft=v}};  /* used by the screenshot checks */
+
+function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'sea';S.skin=k;FX.setSkin(k);document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=SKIN_BARS[k][0];
   try{if(window.AndroidApp&&AndroidApp.setBars)AndroidApp.setBars(SKIN_BARS[k][0],SKIN_BARS[k][1],SKIN_BARS[k][2])}catch(e){}}
 try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres','skin'])if(p[k]!=null)S[k]=p[k]}catch(e){}
