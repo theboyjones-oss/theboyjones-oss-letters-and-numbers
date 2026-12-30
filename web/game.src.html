@@ -361,6 +361,30 @@ button.ncard:active{transform:scale(.93)}
 @keyframes hotglow{0%,100%{box-shadow:0 0 0 rgba(255,77,109,0),0 14px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 34px rgba(255,77,109,.45),0 14px 30px rgba(0,0,0,.35)}}
 @media(prefers-reduced-motion:reduce){.set::after,.set:has(.clock.hot){animation:none!important}}
 body.lowfx .set::after{animation:none}
+/* Fireside is calm: no red alarms, no heartbeat pulse, slower and softer movement */
+body .clock.free b{font-family:'Lexend',sans-serif!important;font-weight:400!important;font-size:1.9em!important;line-height:1;transform:translateY(-.04em)}
+.clock.free #ring{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+body.skin-fire .clock.warn #ring,body.skin-fire .clock.hot #ring,body.skin-fire .clock.grace #ring{stroke:#ffb347!important;filter:drop-shadow(0 0 6px rgba(255,170,70,.6))}
+body.skin-fire .clock.hot b{color:#ffd9a0!important}
+body.skin-fire .clock.beat{animation:none}
+body.skin-fire .set::after{animation-duration:16s;opacity:.55}
+body.skin-fire .set:has(.clock.hot)::after,body.skin-fire .set:has(.clock.grace)::after{background:conic-gradient(from var(--ang),transparent 0 60%,var(--sky) 75%,#fff 80%,var(--acc) 85%,transparent 95%);animation-duration:10s;opacity:.7}
+body.skin-fire .set:has(.clock.hot){animation:none}
+body.skin-fire .tile.pop{animation:flipsoft .9s cubic-bezier(.25,.8,.3,1) both;animation-delay:calc(var(--d,0ms) * 1.6)}
+body.skin-fire .tile.pop::after{animation-delay:calc(var(--d,0ms) * 1.6 + 600ms);animation-duration:1.2s}
+@keyframes flipsoft{0%{transform:rotateY(-90deg) translateY(-6%);opacity:0}60%{opacity:1}100%{transform:none}}
+body.skin-fire:not(.playing) .board:not(.nums) .tile:not(.empty){animation:flipsoft .9s cubic-bezier(.25,.8,.3,1) calc(var(--d,0ms) * 1.6) both,bobsoft 6s ease-in-out calc(var(--i,0) * .3s + 1.4s) infinite}
+@keyframes bobsoft{0%,100%{transform:none}50%{transform:translateY(-6%)}}
+body.skin-fire .big::after,body.skin-fire .buzz::after{animation-duration:10s}
+body.skin-fire .board.dealt .ncard{animation-duration:.8s;animation-timing-function:cubic-bezier(.25,.8,.3,1)}
+body.skin-fire .chip.bump{animation:bumpsoft 1s ease-out}
+@keyframes bumpsoft{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:none}}
+body.skin-fire .plus{animation-duration:2.2s;color:#ffc46b}
+body.skin-fire .sb.enter>*{animation-duration:.7s}
+body.skin-fire .res .r{animation-duration:.8s}
+body.skin-fire .board.locked .target{animation:locksoft 1.4s ease-out both}
+@keyframes locksoft{0%{filter:brightness(1.8);transform:scale(1.08)}100%{filter:none;transform:none}}
 @media(prefers-reduced-motion:reduce){#fxbg{display:none}.tile,.tile::after,.ncard,.ncard::after,.big::after,.buzz::after,.set::before,h1,.sb.enter>*,.res .r,.res .pts,.final,.final .t,.chip.bump,.chip.bump b,.clock.beat,.board.locked .target,.seg button{animation:none!important}}
 body.lowfx #fxbg{display:none}body.lowfx .set::before,body.lowfx h1{animation:none}
 </style>
@@ -433,7 +457,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem('ln-best')||'{}')}
 
 /* ---------- sound ---------- */
 let ac=null,muted=false;
-const audio=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'playback'})}catch(e){ac=new AC()}}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}try{FIRE.sync()}catch(e){}};
+const audio=()=>{try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'playback'})}catch(e){ac=new AC()}}if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}try{FIRE.sync();AMB.sync()}catch(e){}};
 const beep=(f,d,v=.08,type='square')=>{if(muted||!ac)return;if(S.skin==='fire'&&type!=='sine'){type=type==='sawtooth'?'sine':'triangle';v*=.85}try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
 /* ---------- clock soundtrack: heartbeat + tension music (all synthesised, D minor) ---------- */
 let BUS=null,NOISE=null,SHAPE=null;
@@ -464,7 +488,7 @@ function bell(t,f,v,dest){const o=ac.createOscillator(),o2=ac.createOscillator()
   o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.001;g2.gain.value=.18;
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.018);g.gain.setTargetAtTime(.0001,t+.03,.32);
   o.connect(g);o2.connect(g2).connect(g);g.connect(dest);o.start(t);o2.start(t);o.stop(t+1.8);o2.stop(t+1.8)}
-function tensionStart(){const B=bus();if(muted||!B||TEN.on)return;try{TEN.on=true;const t=ac.currentTime;
+function tensionStart(){const B=bus();if(muted||!B||TEN.on)return;try{TEN.on=true;try{AMB.stop()}catch(e){}const t=ac.currentTime;
   const mg=ac.createGain();mg.gain.setValueAtTime(.0001,t);mg.gain.linearRampToValueAtTime(.5,t+1.5);mg.connect(B.dry);mg.connect(B.verb);
   const pl=ac.createBiquadFilter();pl.type='lowpass';pl.frequency.value=420;pl.Q.value=.5;const pg=ac.createGain();pg.gain.value=.045;pg.connect(pl).connect(mg);
   const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=160;lfo.connect(lg).connect(pl.frequency);lfo.start(t);
@@ -493,21 +517,21 @@ function tensionTick(p){if(!TEN.on||!TEN.n)return;const t=ac.currentTime,N=TEN.n
   if(TEN.next<t+.03){const skip=Math.ceil((t+.03-TEN.next)/e8);TEN.next+=skip*e8;TEN.step+=skip}
   while(TEN.next<t+.7){const s=TEN.step;bell(TEN.next,note(pat[s%8]),(s%2?.045:.06)+.02*p,N.mg);TEN.step++;TEN.next+=e8}
   }catch(e){}}
-function tensionStop(){if(!TEN.on)return;TEN.on=false;const N=TEN.n;TEN.n=null;if(!N||!ac)return;try{const t=ac.currentTime;
+function tensionStop(){if(!TEN.on)return;TEN.on=false;setTimeout(()=>{try{AMB.sync()}catch(e){}},1200);const N=TEN.n;TEN.n=null;if(!N||!ac)return;try{const t=ac.currentTime;
   N.mg.gain.cancelScheduledValues(t);N.mg.gain.setValueAtTime(N.mg.gain.value,t);N.mg.gain.linearRampToValueAtTime(.0001,t+.35);N.pad.forEach(o=>o.stop(t+.4))}catch(e){}}
 function woodTick(){hap(12);if(muted||!ac)return;const B=bus();if(!B)return;try{const t=ac.currentTime,o=ac.createOscillator(),bp=ac.createBiquadFilter(),g=ac.createGain();
   o.type='sine';o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(900,t+.03);bp.type='bandpass';bp.frequency.value=1200;bp.Q.value=3;
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.003);g.gain.setTargetAtTime(.0001,t+.005,.02);o.connect(bp).connect(g).connect(B.dry);o.start(t);o.stop(t+.15)}catch(e){}}
-function soundtrack(){if(muted||!ac||!onEnd){tensionStop();return}
+function soundtrack(){if(muted||!ac||!onEnd||!isFinite(total)){tensionStop();return}
   if(total<10){tensionStop();heart(1);return}                     /* 7-second lock-in: heartbeat only */
   const p=Math.min(1,Math.max(0,1-tLeft/total));if(!TEN.on)tensionStart();heart(p);tensionTick(p)}
 /* ---------- Fireside: a quiet crackling fire (all synthesised: a low roar and random crackles and pops) ---------- */
 const FIRE={on:false,n:null,tm:null,
   want(){return S.skin==='fire'&&!muted&&!!ac&&!document.hidden},
   sync(){if(this.want())this.start();else this.stop()},
-  start(){if(this.on)return;const B=bus();if(!B||!NOISE)return;try{this.on=true;const t=ac.currentTime,m=ac.createGain();m.gain.setValueAtTime(.0001,t);m.gain.linearRampToValueAtTime(.55,t+2.5);m.connect(ac.destination);
+  start(){if(this.on)return;const B=bus();if(!B||!NOISE)return;try{this.on=true;const t=ac.currentTime,m=ac.createGain();m.gain.setValueAtTime(.0001,t);m.gain.linearRampToValueAtTime(.8,t+2.5);m.connect(ac.destination);
     const src=ac.createBufferSource();src.buffer=NOISE;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const rg=ac.createGain();rg.gain.value=.07;
-    const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.6;const hg=ac.createGain();hg.gain.value=.012;
+    const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.6;const hg=ac.createGain();hg.gain.value=.006;
     const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.23;lg.gain.value=.03;lfo.connect(lg).connect(rg.gain);
     src.connect(lp).connect(rg).connect(m);src.connect(bp).connect(hg).connect(m);src.start(t);lfo.start(t);
     this.n={m,src,lfo,next:t+.4};this.tm=setInterval(()=>this.tick(),120)}catch(e){this.on=false}},
@@ -515,17 +539,37 @@ const FIRE={on:false,n:null,tm:null,
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(hp).connect(g).connect(this.n.m);s.start(t,Math.random()*.9,len+.02)},
   tick(){if(!this.on||!this.n)return;if(!this.want())return this.stop();const t=ac.currentTime,N=this.n;
     /* quieter while the clock music plays */
-    N.m.gain.setTargetAtTime(onEnd?.32:.55,t,.6);
+    N.m.gain.setTargetAtTime(onEnd&&isFinite(total)?.45:.8,t,.6);
     if(N.next<t)N.next=t+.02;
     while(N.next<t+.25){const r=Math.random();
       if(r<.12){for(let i=0,n=3+(Math.random()*6|0),x=N.next;i<n;i++){x+=R2(.012,.06);this.click(x,R2(.05,.18),R2(1800,5200),R2(.003,.01))}}  /* a little burst */
       else if(r<.2)this.click(N.next,R2(.12,.3),R2(260,520),R2(.04,.09));                                                    /* a soft pop */
       else this.click(N.next,R2(.03,.14),R2(1500,6000),R2(.002,.009));                                                       /* a single crackle */
-      N.next+=-Math.log(1-Math.random())/5.5}},
+      N.next+=-Math.log(1-Math.random())/3.5}},
   stop(){if(!this.on)return;this.on=false;clearInterval(this.tm);const N=this.n;this.n=null;if(!N||!ac)return;try{const t=ac.currentTime;N.m.gain.cancelScheduledValues(t);N.m.gain.setValueAtTime(N.m.gain.value,t);N.m.gain.linearRampToValueAtTime(.0001,t+.6);N.src.stop(t+.7);N.lfo.stop(t+.7)}catch(e){}}};
 const R2=(a,b)=>a+Math.random()*(b-a);
+/* ---------- Fireside: calm music for the whole evening (soft electric piano, slow chords, a few gentle notes on top) ----------
+   It plays on the menu, between rounds and during rounds with no clock, and steps aside for the clock music. */
+const AMB={on:false,n:null,tm:null,next:0,bar:0,
+  CH:[[41,[57,60,64,67,72]],[40,[55,59,62,67,71]],[38,[53,57,60,64,69]],[36,[52,55,59,62,67]],[41,[57,60,64,69,72]],[43,[55,59,62,65,69]],[36,[55,59,64,67,71]],[36,[52,55,60,64,67]]],
+  MEL:[72,74,76,79,81,84],
+  want(){return S.skin==='fire'&&!muted&&!!ac&&!document.hidden&&!TEN.on},
+  sync(){if(this.want())this.start();else this.stop()},
+  start(){if(this.on)return;const B=bus();if(!B)return;try{this.on=true;const t=ac.currentTime,m=ac.createGain();m.gain.setValueAtTime(.0001,t);m.gain.linearRampToValueAtTime(1,t+3);m.connect(B.dry);
+    const w=ac.createGain();w.gain.value=1.6;m.connect(w).connect(B.verb);
+    this.n={m};this.next=t+.5;this.tm=setInterval(()=>this.tick(),200)}catch(e){this.on=false}},
+  tick(){if(!this.on||!this.n)return;if(!this.want())return this.stop();const t=ac.currentTime,beat=60/62;
+    if(this.next<t)this.next=t+.1;
+    while(this.next<t+1){const [b,ch]=this.CH[this.bar%8],at=this.next,dest=this.n.m;
+      ch.forEach((mn,i)=>epiano(at+i*.045,note(mn),.028+(i===ch.length-1?.01:0),dest,beat*4));       /* a slow rolled chord */
+      lbass(at,note(b),.17,dest);
+      for(let q=1;q<8;q++)if(Math.random()<.22){const mn=this.MEL[Math.random()*this.MEL.length|0];epiano(at+q*beat/2+(q%2?beat*.12:0),note(mn),.03+Math.random()*.02,dest,1.8)}
+      this.bar++;this.next+=beat*4}},
+  stop(){if(!this.on)return;this.on=false;clearInterval(this.tm);const N=this.n;this.n=null;if(!N||!ac)return;try{const t=ac.currentTime;N.m.gain.cancelScheduledValues(t);N.m.gain.setValueAtTime(N.m.gain.value,t);N.m.gain.linearRampToValueAtTime(.0001,t+1.5);setTimeout(()=>{try{N.m.disconnect()}catch(e){}},2000)}catch(e){}}};
+document.addEventListener('visibilitychange',()=>AMB.sync());
+
 document.addEventListener('visibilitychange',()=>FIRE.sync());
-const buzz=()=>{hap(220);beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
+const buzz=()=>{hap(S.skin==='fire'?40:220);beep(330,.5,.1,'sawtooth');setTimeout(()=>beep(247,.7,.1,'sawtooth'),170)};
 const ding=()=>{hap('30,60,30');beep(988,.15,.09,'triangle');setTimeout(()=>beep(1319,.35,.09,'triangle'),120)};
 /* studio audience and theme music (ElevenLabs recordings in voice/sfx_*.ogg); they follow the Presenters setting */
 let THEME=null;
@@ -535,22 +579,22 @@ function stopTheme(){if(THEME){fadeTo(THEME,0,500);THEME=null}}
 /* opening titles: the theme plays, then dips under the presenters */
 function titles(lines){stopTheme();THEME=sfx('theme_open',.85);const g=sayGen;
   if(!THEME){say(lines);return}const a=THEME;setTimeout(()=>{if(THEME!==a)return;fadeTo(a,.22,600);if(sayGen===g)say(lines)},2400)}
-$('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}FIRE.sync();const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
+$('#mute').onclick=()=>{muted=!muted;if(muted){hush();tensionStop()}FIRE.sync();AMB.sync();const m=$('#mute');m.setAttribute('aria-label',muted?'Sound off':'Sound on');m.setAttribute('aria-pressed',muted);$('#wave').setAttribute('display',muted?'none':'inline');$('#slash').setAttribute('display',muted?'inline':'none');audio()};
 
 /* ---------- clock ---------- */
 const C=295.3;let timer=null,tLeft=30,total=30,last=0,onEnd=null,onTick=null,spin=null;
 let lastSec=-1;const ringdot=$('#ringdot');
-const drawClock=()=>{const f=total?tLeft/total:0,a=f*2*Math.PI,sec=Math.ceil(tLeft),hot=tLeft<=5&&tLeft>0;ring.style.strokeDashoffset=C*(1-f);secsEl.textContent=sec;
-  ringdot.setAttribute('cx',(60+47*Math.sin(a)).toFixed(2));ringdot.setAttribute('cy',(60-47*Math.cos(a)).toFixed(2));ringdot.style.opacity=f>.01?1:0;
+const drawClock=()=>{const free=!isFinite(total),f=free?1:total?tLeft/total:0,a=f*2*Math.PI,sec=Math.ceil(tLeft),hot=!free&&tLeft<=5&&tLeft>0;ring.style.strokeDashoffset=C*(1-f);secsEl.textContent=free?'∞':sec;clockEl.classList.toggle('free',free);
+  ringdot.setAttribute('cx',(60+47*Math.sin(a)).toFixed(2));ringdot.setAttribute('cy',(60-47*Math.cos(a)).toFixed(2));ringdot.style.opacity=f>.01&&!free?1:0;
   clockEl.classList.toggle('hot',hot);clockEl.classList.toggle('warn',!hot&&total>=10&&tLeft<=10&&tLeft>0);
   if(hot&&timer&&sec!==lastSec){clockEl.classList.remove('beat');void clockEl.offsetWidth;clockEl.classList.add('beat')}lastSec=sec};
-const setClock=v=>{stopClock();clockEl.classList.remove('grace');total=tLeft=v;drawClock()};
+const setClock=v=>{stopClock();clockEl.classList.remove('grace');total=tLeft=v||Infinity;drawClock()};
 function tick(){const now=performance.now(),prev=tLeft;tLeft=Math.max(0,tLeft-(now-last)/1000);last=now;
   if(Math.ceil(prev)!==Math.ceil(tLeft)&&tLeft>0&&tLeft<=5&&total>=10)woodTick();
   soundtrack();
   drawClock();if(onTick)onTick(total-tLeft);
   if(tLeft<=0){const f=onEnd;stopClock();buzz();if(f)f()}}
-function startClock(end,tk,len){stopClock();nextBeat=0;total=tLeft=len||S.time;clockEl.classList.toggle('grace',!!len&&len<10);onEnd=end;onTick=tk||null;last=performance.now();drawClock();timer=setInterval(tick,100)}
+function startClock(end,tk,len){stopClock();nextBeat=0;total=tLeft=len||S.time||Infinity;clockEl.classList.toggle('grace',!!len&&len<10);onEnd=end;onTick=tk||null;last=performance.now();drawClock();timer=setInterval(tick,100)}
 function stopClock(){clearInterval(timer);timer=null;onEnd=null;onTick=null;tensionStop()}
 const pauseClock=()=>{clearInterval(timer);timer=null;tensionStop()};
 const resumeClock=()=>{last=performance.now();timer=setInterval(tick,100)};
@@ -638,12 +682,12 @@ function setup(){if(S.online||S.opp==='online'){stopOnline();S.online=false;S.op
   const seg=(k,opts)=>opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('');
   stage.innerHTML=`<div><span class="lab">Game</span><div class="seg">${seg('mode',[['quick','Quick · 7'],['full','Full · 15'],['L','Letters only'],['N','Numbers only'],['C','Conundrums']])}</div></div>
   <div><span class="lab">Opponent</span><div class="seg">${seg('opp',[['easy','Rob · easy'],['medium','Clara · med'],['hard','Pip · hard'],['friend','A friend']])}</div></div>
-  <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 sec'],[45,'45 sec'],[60,'60 sec'],[90,'90 sec']])}</div></div>
+  <div><span class="lab">Clock</span><div class="seg">${seg('time',[[30,'30 sec'],[45,'45 sec'],[60,'60 sec'],[90,'90 sec'],[0,'No clock']])}</div></div>
   <div><span class="lab">Presenters</span><div class="seg">${seg('pres',[['on','Rex and Nina'],['off','Off']])}</div></div>
   <div><span class="lab">Look</span><div class="seg">${seg('skin',[['fire','Fireside'],['sea','Deep Sea'],['glass','Aurora'],['classic','Classic']])}</div></div>
   <div class="names" id="names" ${solo()?'hidden':''}><label>Player 1<input id="n1" maxlength="14" value="${esc(S.n1)}"></label><label>Player 2<input id="n2" maxlength="14" value="${esc(S.n2)}"></label></div>
   <div class="row push"><button class="big" id="go" ${DICT?'':'disabled'}>${DICT?'Start':'Loading dictionary…'}</button><button class="ghost" id="daily" ${DICT?'':'disabled'}>Daily${ST.dailyDone===dayKey()?' ✓':''}</button><button class="ghost" id="onl">Play online</button><button class="ghost" id="stats">Stats</button><button class="ghost" id="getvoices" ${VOICES_MISSING&&window.AndroidRex?'':'hidden'}>Get Rex's voice</button><span class="note"><span id="rexprep">${esc(REXSTATE)}</span> ${ST.streak?`Winning streak ${ST.streak}. `:''}${b.game?`Best game ${b.game} pts. `:''}${b.word?`Longest word ${esc(b.word.toUpperCase())}.`:'British English dictionary.'}</span></div>`;
-  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet();FIRE.sync()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
+  stage.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{S[el.dataset.k]=el.dataset.k==='time'?+el.dataset.v:el.dataset.v;if(el.dataset.k==='skin'){applySkin();saveSet();FIRE.sync();AMB.sync()}stage.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===el));$('#names').hidden=solo()});
   $('#go').onclick=start;$('#onl').onclick=()=>{audio();onlineHome()};$('#daily').onclick=()=>{audio();daily()};$('#stats').onclick=statsScreen;$('#getvoices').onclick=()=>{window.__voicesAsked=true;try{AndroidRex.installVoices()}catch(e){}};
 }
 function start(){audio();
@@ -654,7 +698,7 @@ function start(){audio();
   saveSet();
   S.tok++;$('#quit').hidden=false;document.body.classList.add('playing');renderScores();
   if(!S.seq){say(['practice_'+S.mode.toLowerCase()]);return nextRound()}
-  tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Tonight's game</p><h2>${esc(S.names[0])} v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time} second clock</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
+  tiles([...'brainwave']);stage.innerHTML=`<p class="kicker">Tonight's game</p><h2>${esc(S.names[0])} v ${esc(S.names[1])}</h2><p class="note">${S.seq.length} rounds · ${S.time?S.time+' second clock':'no clock, take your time'}</p><div class="row push"><button class="big" id="play">Let's play</button></div>`;
   const go=()=>{hush();stopTheme();nextRound()};$('#play').onclick=go;keyFn=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
   titles(['welcome',...(solo()?meLine('me_hi'):[]),'nina_hello','opp_'+S.opp])}
 function nextRound(){keyFn=null;stopTheme();if(S.seq&&S.round>=S.seq.length)return finale();const t=S.seq?S.seq[S.round]:S.mode;
@@ -806,7 +850,7 @@ function numbersGo(nums,target){const all=solve(nums),opt=nearest(all,target);
     stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>Work it out in your heads</h2><p class="note">When the clock stops, ${esc(S.names[0])} builds their answer on the board first, then ${esc(S.names[1])}.</p>`;
     const build=(i,cb)=>{stage.innerHTML=`<p class="kicker">${label('Numbers')}</p><h2>${esc(S.names[i])}, show your working</h2><div id="bld" style="display:contents"></div>`;
       const B=builder($('#bld'),nums,target,'Declare',()=>cb(B.get()))};
-    startClock(()=>build(0,a=>handover(1,()=>build(1,b=>numbersResult(nums,target,[a,b],opt)))));
+    startClock(()=>build(0,a=>handover(1,()=>build(1,b=>numbersResult(nums,target,[a,b],opt)))),null,S.time||90);
   }}
 function cpuNums(all,opt,target){if(S.daily)return null;const p={easy:.3,medium:.65,hard:1}[S.opp];if(Math.random()<p)return opt;
   const off=opt.d+(S.opp==='easy'?3+rand(10):1+rand(6));const r=nearest(all,target+(Math.random()<.5?-off:off));return r?{v:r.v,e:r.e,d:Math.abs(r.v-target)}:null}
@@ -826,21 +870,21 @@ function numbersResult(nums,target,ans,opt){const ds=ans.map(a=>a?a.d:Infinity),
 
 /* ---------- conundrum ---------- */
 async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setClock(S.time);stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Fingers on buzzers…</h2>`;await say(S.seq?['conundrum']:S.round?[]:[]);if(tk!==S.tok)return;const word=P?P.word:CON[rand(CON.length)];let sc=P&&P.sc;if(!sc)do sc=shuffle([...word]).join('');while(sc===word||DICT.has(sc));
-  const c=cnt(word);tiles([...sc]);setClock(S.time);let over=false,out=[false,false];
+  const c=cnt(word);tiles([...sc]);setClock(S.time||60);let over=false,out=[false,false];
   const correct=g=>{g=String(g||'').toLowerCase().replace(/[^a-z]/g,'');return g.length===9&&fits(g,c)&&(g===word||DICT.has(g))};
   const reveal=(winner,how)=>{if(over)return;over=true;stopClock();keyFn=null;tiles([...word],'all','reveal');const pts=[0,0];if(winner!=null){pts[winner]=10;ding()}award('Conundrum',pts);say(winner==null?['c_nobody']:solo()?(winner===0?['c_right',...meLine('me_wow')]:['c_cpu']):['c_right',winner?'r_p2':'r_p1']);
     if(winner===0&&solo()){bump('cons');if(total-tLeft<5)bump('fastCon')}sfx(winner==null?'groan':winner===0||!solo()?'applause':'ooh',.6);
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${winner==null?'Nobody got it':`${esc(S.names[winner])} ${winner===0&&solo()?'get':'gets'} it`}</h2>
     <div class="res">${S.names.slice(0,np()).map((n,i)=>`<div class="r"><span class="who">${esc(short(n))}</span><span class="pts">+${pts[i]}</span><span class="what">${esc(how[i]||'')}</span></div>`).join('')}</div>
     <div class="best"><p>The word was</p><div class="words"><button type="button" data-w="${esc(word)}">${esc(word)}</button></div><p class="def" id="def"></p></div>${footer()}`;bindFooter();bindDefs(word)};
-  if(solo()){const cpuAt=S.daily?Infinity:{easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*S.time/30;const how=['',''];
+  if(solo()){const cpuAt=S.daily?Infinity:{easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*(S.time||60)/30;const how=['',''];
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2>
     <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Nine-letter word" aria-label="Your answer"><button class="big">Buzz</button></form>
     <p class="err" id="hint"></p><p class="note">${S.daily?"One guess only, so make it count.":esc(S.names[1])+" is thinking too. One wrong answer and you're out."}</p>`;
     const w=$('#w');w.focus();
     $('#f').onsubmit=e=>{e.preventDefault();if(out[0]||over)return;if(correct(w.value)){how[0]=`Buzzed at ${Math.floor(total-tLeft)}s with ${w.value.toUpperCase()}`;reveal(0,how)}
       else{out[0]=true;say(['c_wrong']);sfx('groan',.5);how[0]=`Wrong guess: ${w.value.toUpperCase()||'(blank)'}`;w.disabled=true;beep(150,.4,.1,'sawtooth');if(S.daily){how[1]='';return reveal(null,how)}$('#hint').textContent=`Wrong. The clock keeps running for ${S.names[1]}.`}};
-    startClock(()=>{how[0]=how[0]||'No answer';how[1]='No answer';reveal(null,how)},el=>{if(!over&&el>=cpuAt){how[1]=`Buzzed at ${Math.floor(el)}s`;how[0]=how[0]||'Beaten to the buzzer';reveal(1,how)}});
+    startClock(()=>{how[0]=how[0]||'No answer';how[1]='No answer';reveal(null,how)},el=>{if(!over&&el>=cpuAt){how[1]=`Buzzed at ${Math.floor(el)}s`;how[0]=how[0]||'Beaten to the buzzer';reveal(1,how)}},S.time||60);
   }else{const how=['',''];
     const panel=()=>{stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Buzz when you've got it</h2>
       <div class="buzzers">${S.names.map((n,i)=>`<button class="buzz" data-i="${i}" ${out[i]?'disabled':''}>${esc(n)}<small>${out[i]?'Out':`Key ${i?'L':'A'}`}</small></button>`).join('')}</div>`;
@@ -851,7 +895,7 @@ async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setCloc
       $('#w').focus();$('#f').onsubmit=e=>{e.preventDefault();const g=$('#w').value;
         if(correct(g)){how[i]=`Buzzed at ${Math.floor(total-tLeft)}s with ${g.toUpperCase()}`;how[1-i]=how[1-i]||'Beaten to the buzzer';reveal(i,how)}
         else{out[i]=true;say(['c_wrong']);how[i]=`Wrong guess: ${g.toUpperCase()||'(blank)'}`;beep(150,.4,.1,'sawtooth');if(out[0]&&out[1])return reveal(null,how);panel();resumeClock()}}};
-    panel();startClock(()=>{how[0]=how[0]||'No answer';how[1]=how[1]||'No answer';reveal(null,how)});
+    panel();startClock(()=>{how[0]=how[0]||'No answer';how[1]=how[1]||'No answer';reveal(null,how)},null,S.time||60);
   }}
 
 /* ---------- finale ---------- */
@@ -994,7 +1038,7 @@ function makeRounds(){const vow=pile(VW),con=pile(CW),words=shuffle(CON).slice(0
     if(t==='N'){const nb=[0,1,1,2,2,2,2,3,3,4][rand(10)];return{t,nums:shuffle([25,50,75,100]).slice(0,nb).concat(shuffle([1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10]).slice(0,6-nb)),target:101+rand(899)}}
     const word=words[0];let sc;do sc=shuffle([...word]).join('');while(sc===word||(DICT&&DICT.has(sc)));return{t,word,sc}})}
 
-function onlineHome(msg){if(S.time>60)S.time=60;  /* online games use a 30, 45 or 60 second clock */
+function onlineHome(msg){if(S.time>60||!S.time)S.time=60;  /* online games use a 30, 45 or 60 second clock */
   stopOnline();S.tok++;hush();caption(null);stopClock();keyFn=null;setClock(S.time);tiles([...'brainwave']);renderScores(false);document.body.classList.remove('playing');$('#quit').hidden=true;
   const back='<button class="ghost" id="back">Back</button>';
   if(!NET.available()){stage.innerHTML=`<p class="kicker">Play online</p><h2>Online play is in the Android app</h2><p class="note">Install the app to sign in with Google and play friends or random opponents.</p><div class="row push">${back}</div>`;$('#back').onclick=setup;return}
@@ -1251,7 +1295,7 @@ const FX=(()=>{
             c.beginPath();c.moveTo(s.x-z,s.y);c.lineTo(s.x,s.y+z*.25);c.lineTo(s.x+z,s.y);c.lineTo(s.x,s.y-z*.25);c.closePath();c.fill()}
           c.globalAlpha=1;c.globalCompositeOperation='source-over'}}}
   };
-  const COLS={fire:['#ffc46b','#f08a3a','#f5c87a','#fbeedd','#ff6b3d','#c8f59a'],sea:['#7ff3e0','#ffb36b','#ff7f50','#e8fbff','#46c9c0','#ffe08a'],glass:['#ffd3e0','#7b5cff','#00c2a8','#ff6f91','#fff','#9dffcf'],classic:['#ff7a1a','#8cbcff','#fff','#ffd23f','#84ffb0','#ff5c8a']};
+  const COLS={fire:['#ffc46b','#f08a3a','#f5c87a','#fbeedd','#ff6b3d','#ffe3a3'],sea:['#7ff3e0','#ffb36b','#ff7f50','#e8fbff','#46c9c0','#ffe08a'],glass:['#ffd3e0','#7b5cff','#00c2a8','#ff6f91','#fff','#9dffcf'],classic:['#ff7a1a','#8cbcff','#fff','#ffd23f','#84ffb0','#ff5c8a']};
   function frame(now){if(!running)return;const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;const t=now/1000;
     /* the background runs at about 30 frames a second, at half resolution */
     bgAcc+=dt;if(scene&&!RM&&!document.body.classList.contains('lowfx')&&bgAcc>=1/31){
@@ -1274,9 +1318,12 @@ const FX=(()=>{
   const api={
     setSkin(k){skin=SCENES[k]?k:'fire';scene=SCENES[skin]();scene.init();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
     /* glowing sparks bursting out of an element */
-    sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
+    sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;if(skin==='fire'){n=Math.round(n*.7);spd*=.5}for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
     /* confetti: a burst from a point, or (big) cannons from both bottom corners and a shower from the top */
     confetti(big,el){if(RM)return;const n=Math.round((big?150:60)*quality);
+      if(skin==='fire'){const m=Math.round((big?110:45)*quality),[ex,ey]=el?centre(el):[W/2,H];
+        for(let i=0;i<m;i++){const x=el?ex+R(-W*.3,W*.3):R(0,W),y=el?ey+R(-10,30):H+R(0,60);parts.push({k:'s',x,y,vx:R(-12,12),vy:-R(40,big?120:90),g:-6,drag:.25,rot:0,vr:0,s:R(1.6,3.4),col:col(),life:R(2.5,big?6:4.5),fade:1.6})}
+        return go()}
       const add=(x,y,ang,spread,spd)=>{const a=ang+R(-spread,spread),v=R(.5,1)*spd;parts.push({k:'c',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:520,drag:1.6,rot:R(0,6),vr:R(-9,9),s:R(6,11),col:col(),life:R(2.2,3.6),fade:.8})};
       if(el){const[x,y]=centre(el);for(let i=0;i<n;i++)add(x,y,-Math.PI/2,1.1,R(380,720))}
       else{for(let i=0;i<n/2;i++){add(-10,H*.85,-1.05,.35,R(700,1150));add(W+10,H*.85,-Math.PI+1.05,.35,R(700,1150))}
@@ -1294,14 +1341,14 @@ const FX=(()=>{
   };
   size();return api})();
 FX.watch();
-window.__t={FX,FIRE,TEN,setT:v=>{tLeft=v}};  /* used by the screenshot checks */
+window.__t={FX,FIRE,TEN,AMB,setT:v=>{tLeft=v}};  /* used by the screenshot checks */
 
 function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'fire';S.skin=k;FX.setSkin(k);document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=SKIN_BARS[k][0];
   try{if(window.AndroidApp&&AndroidApp.setBars)AndroidApp.setBars(SKIN_BARS[k][0],SKIN_BARS[k][1],SKIN_BARS[k][2])}catch(e){}}
 try{const p=JSON.parse(localStorage.getItem('ln-set')||'{}');for(const k of ['mode','opp','time','pres','skin'])if(p[k]!=null)S[k]=p[k]}catch(e){}
 applySkin();
-window.__appPause=()=>{hush();FIRE.stop()};
+window.__appPause=()=>{hush();FIRE.stop();AMB.stop()};
 window.__testVoices=fresh=>{try{if(fresh)AndroidRex.reset();const t0=Date.now();const lines=Object.entries(SCRIPT).map(([id,l])=>({id,who:l.who,text:l.text}));
   const any={voice:'*',pitch:.6754,rate:1.119,warmth:70};window.__rexVoice=m=>{console.log('[rex] '+Math.round((Date.now()-t0)/1000)+'s '+JSON.stringify(m).slice(0,90));if(m.ok){REXHAVE=new Set(m.ids);setTimeout(async()=>{audio();for(const id of ['welcome.1','t_952']){const ok=await playClip(id);console.log('[rex] played '+id+': '+ok)}},500)}};
   AndroidRex.prepare(JSON.stringify(lines),JSON.stringify({rex:any,nina:{...any,pitch:1,rate:1,warmth:0}}))}catch(e){console.log('[rex] test error '+e)}};
