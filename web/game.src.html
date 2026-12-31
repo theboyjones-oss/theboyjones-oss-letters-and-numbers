@@ -799,7 +799,7 @@ const HOSTS=(()=>{const setEl=$('.set'),RMh=matchMedia('(prefers-reduced-motion:
     look(where,ms=2500){lookAt=where;lookUntil=performance.now()/1000+ms/1000;Object.values(H).forEach(o=>o.gaze.until=0)}};
   setTimeout(place,300);return api})();
 /* ---------- game state ---------- */
-const S={mode:'quick',opp:'medium',time:30,pres:'on',skin:'fire',tok:0,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
+const S={mode:'quick',opp:'medium',time:30,pres:'on',skin:'sea',tok:0,n1:'Player 1',n2:'Player 2',names:['You','Clever Clara'],score:[0,0],round:0,seq:null,log:[]};
 let keyFn=null;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey)return;if(keyFn)keyFn(e)});
 const solo=()=>S.opp!=='friend';
