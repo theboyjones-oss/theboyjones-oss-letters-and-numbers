@@ -360,6 +360,14 @@ button.ncard:active{transform:scale(.93)}
 @keyframes hotglow{0%,100%{box-shadow:0 0 0 rgba(255,77,109,0),0 14px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 34px rgba(255,77,109,.45),0 14px 30px rgba(0,0,0,.35)}}
 @media(prefers-reduced-motion:reduce){.set::after,.set:has(.clock.hot){animation:none!important}}
 body.lowfx .set::after{animation:none}
+/* ---------- spell by tapping the tiles (so the phone keyboard doesn't cover the screen) ---------- */
+body.tk .board .tile:not(.empty){cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.tk .board .tile:not(.empty):not(.used):active{filter:brightness(1.25)}
+.board .tile.used{opacity:.28!important;filter:grayscale(.5) brightness(.8)}
+.tkbar{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;min-width:0}
+.tkbar button{min-height:38px;padding:0 13px;font-size:14px;flex:none}
+.tkbar .tkhint{font-size:13px;color:var(--mute);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.t2 .tkbar .tkhint,body.t3 .tkbar .tkhint{display:none}
 /* ---------- Rex and Nina on screen, either side of the clock ---------- */
 .host{position:absolute;bottom:0;left:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .6s,filter .4s;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 body.hosts .host.fit{opacity:1}
@@ -688,6 +696,36 @@ async function say(groups){hush();if(!presOn())return;const g0=sayGen;let prevWh
 capEl.onclick=hush;capEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hush()}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
+/* ---------- spell by tapping the tiles: the letters on the board are the keyboard ----------
+   Word boxes don't open the phone keyboard (so the fireplace stays in view); tap a tile to add its letter, it dims once used.
+   The keyboard button switches back to typing, and the choice is remembered. A physical keyboard always works. */
+const TK=(()=>{let kb=false;try{kb=localStorage.getItem('ln-kb')==='1'}catch(e){}
+  const inputs=()=>[...stage.querySelectorAll('input[data-tk]')];
+  let lastIn=null;
+  const active=()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input[data-tk]')&&!a.disabled)return a;if(lastIn&&lastIn.isConnected&&!lastIn.disabled)return lastIn;return inputs().find(i=>!i.disabled&&i.offsetParent)};
+  function sync(){const ins=inputs(),on=ins.length>0;document.body.classList.toggle('tk',on&&!kb);
+    const tl=[...board.querySelectorAll('.tile:not(.empty)')];tl.forEach(t=>t.classList.remove('used'));
+    const a=active();if(!on||kb||!a||a.type==='password')return;      /* in pass-and-play the letters stay secret */
+    for(const ch of a.value.toLowerCase()){const t=tl.find(t=>!t.classList.contains('used')&&t.textContent.trim().toLowerCase()===ch);if(t)t.classList.add('used')}}
+  function bar(){const ins=inputs();ins.forEach(i=>i.setAttribute('inputmode',kb?'text':'none'));
+    if(!ins.length||stage.querySelector('.tkbar'))return sync();const forms=stage.querySelectorAll('form.entry'),f=forms[forms.length-1];if(!f)return;
+    const d=document.createElement('div');d.className='tkbar';
+    d.innerHTML=`<button type="button" class="ghost" data-a="del" aria-label="Delete a letter">⌫</button><button type="button" class="ghost" data-a="clr">Clear</button><button type="button" class="ghost" data-a="kb" aria-label="${kb?'Tap tiles instead':'Use the keyboard'}">${kb?'Tiles':'⌨'}</button><span class="tkhint">${kb?'':'Tap the tiles to spell'}</span>`;
+    f.after(d);
+    d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=active();
+      if(b.dataset.a==='kb'){kb=!kb;try{localStorage.setItem('ln-kb',kb?'1':'0')}catch(e){}d.remove();bar();if(a){a.blur();a.setAttribute('inputmode',kb?'text':'none');setTimeout(()=>a.focus(),60)}return}
+      if(!a)return;if(b.dataset.a==='del')a.value=a.value.slice(0,-1);else a.value='';a.dispatchEvent(new Event('input',{bubbles:true}));a.focus();woodTick()};
+    sync()}
+  new MutationObserver(bar).observe(stage,{childList:true,subtree:true});
+  new MutationObserver(()=>{if(inputs().length)sync()}).observe(board,{childList:true});
+  stage.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[data-tk]'))sync()});
+  stage.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[data-tk]')){lastIn=e.target;sync()}});
+  board.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('empty')||kb)return;const a=active();if(!a||a.disabled)return;
+    if(t.classList.contains('used')&&a.type!=='password')return;const max=+a.getAttribute('maxlength')||9;if(a.value.length>=max)return;
+    a.value+=t.textContent.trim().toLowerCase();a.dispatchEvent(new Event('input',{bubbles:true}));woodTick();
+    if(a.type==='password'){t.animate([{transform:'scale(.9)'},{transform:'none'}],{duration:160})}
+    sync()});
+  return{sync}})();
 /* ---------- Rex and Nina on screen ----------
    A little animation engine: each presenter's head moves on its own with a natural sway, nods and tilts; they turn
    towards whoever is talking, glance at the tiles and the clock, blink, raise their brows, laugh, gasp and shake their heads. */
@@ -822,7 +860,7 @@ function lettersRound(){say(['letters_start']);const R={L:[],V:pile(VW),C:pile(C
 async function lettersGo(L){keyFn=null;const tk=S.tok;stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Get ready…</h2>`;await say(['clock_'+S.time]);if(tk!==S.tok)return;const c=cnt(L);const valid=WORDS.filter(w=>w.length>1&&fits(w,c)).sort((a,b)=>b.length-a.length);
   if(solo()){
     stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Find the longest word</h2>
-    <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="Your word" aria-label="Your word"><button class="big">Lock in</button></form>
+    <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" inputmode="none" data-tk placeholder="Your word" aria-label="Your word"><button class="big">Lock in</button></form>
     <p class="err" id="hint"></p>`;
     const w=$('#w');w.focus();
     w.oninput=()=>{const v=w.value.toLowerCase().replace(/[^a-z]/g,'');if(!$('#hint').classList.contains('grace-msg'))$('#hint').textContent=v&&!fits(v,c)?"That uses letters that aren't on the board.":''};
@@ -831,7 +869,7 @@ async function lettersGo(L){keyFn=null;const tk=S.tok;stage.innerHTML=`<p class=
     startClock(()=>{if(!done)grace(finish,$('#hint'))});
   }else{
     stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Type your words, then lock in</h2>
-    ${[0,1].map(i=>`<form class="entry" data-i="${i}"><input id="w${i}" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="${esc(S.names[i])}'s word" aria-label="${esc(S.names[i])}'s word"><button class="big" id="b${i}">Lock in</button></form>`).join('')}
+    ${[0,1].map(i=>`<form class="entry" data-i="${i}"><input id="w${i}" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" inputmode="none" data-tk placeholder="${esc(S.names[i])}'s word" aria-label="${esc(S.names[i])}'s word"><button class="big" id="b${i}">Lock in</button></form>`).join('')}
     <p class="err" id="hint">Words are hidden, so you can take turns without peeking.</p>`;
     const ans=[null,null];let done=false;
     const finish=()=>{if(done)return;done=true;stopClock();lettersResult(L,[0,1].map(i=>ans[i]??$('#w'+i).value),valid)};
@@ -976,7 +1014,7 @@ async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setCloc
     <div class="best"><p>The word was</p><div class="words"><button type="button" data-w="${esc(word)}">${esc(word)}</button></div><p class="def" id="def"></p></div>${footer()}`;bindFooter();bindDefs(word)};
   if(solo()){const cpuAt=S.daily?Infinity:{easy:16+rand(26),medium:8+rand(20),hard:3+rand(11)}[S.opp]*(S.time||60)/30;const how=['',''];
     stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2>
-    <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Nine-letter word" aria-label="Your answer"><button class="big">Buzz</button></form>
+    <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" inputmode="none" data-tk placeholder="Nine-letter word" aria-label="Your answer"><button class="big">Buzz</button></form>
     <p class="err" id="hint"></p><p class="note">${S.daily?"One guess only, so make it count.":esc(S.names[1])+" is thinking too. One wrong answer and you're out."}</p>`;
     const w=$('#w');w.focus();
     $('#f').onsubmit=e=>{e.preventDefault();if(out[0]||over)return;if(correct(w.value)){how[0]=`Buzzed at ${Math.floor(total-tLeft)}s with ${w.value.toUpperCase()}`;reveal(0,how)}
@@ -988,7 +1026,7 @@ async function conundrumRound(P){const tk=S.tok;tiles(Array(9).fill(''));setCloc
       stage.querySelectorAll('.buzz').forEach(b=>b.onclick=()=>buzzIn(+b.dataset.i));keyFn=e=>{const k=e.key.toLowerCase();if(k==='a')buzzIn(0);if(k==='l')buzzIn(1)}};
     const buzzIn=i=>{if(out[i]||over||!timer)return;pauseClock();beep(1200,.12,.1,'square');keyFn=null;
       stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>${esc(S.names[i])}, your answer?</h2>
-      <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" aria-label="Answer"><button class="big">Answer</button></form>`;
+      <form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" inputmode="none" data-tk aria-label="Answer"><button class="big">Answer</button></form>`;
       $('#w').focus();$('#f').onsubmit=e=>{e.preventDefault();const g=$('#w').value;
         if(correct(g)){how[i]=`Buzzed at ${Math.floor(total-tLeft)}s with ${g.toUpperCase()}`;how[1-i]=how[1-i]||'Beaten to the buzzer';reveal(i,how)}
         else{out[i]=true;say(['c_wrong']);how[i]=`Wrong guess: ${g.toUpperCase()||'(blank)'}`;beep(150,.4,.1,'sawtooth');if(out[0]&&out[1])return reveal(null,how);panel();resumeClock()}}};
@@ -1269,7 +1307,7 @@ async function onlineRound(r,start){const tk=++S.tok,R=ON.rounds[r],T=S.time;S.r
   const left=Math.max(1,T-(sNow()-start)/1000),endAt=start+(T+7)*1000;
   if(R.t==='L'){
     const L=R.letters,c=cnt(L),valid=WORDS.filter(w=>w.length>1&&fits(w,c)).sort((a,b)=>b.length-a.length);tiles([...L]);say(['clock_'+T]);
-    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Find the longest word</h2><form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="Your word" aria-label="Your word"><button class="big" id="lk">Lock in</button></form><p class="err" id="hint"></p>`;
+    stage.innerHTML=`<p class="kicker">${label('Letters')}</p><h2>Find the longest word</h2><form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9" inputmode="none" data-tk placeholder="Your word" aria-label="Your word"><button class="big" id="lk">Lock in</button></form><p class="err" id="hint"></p>`;
     const w=$('#w');w.focus();let sent=false;
     const send=async()=>{if(sent)return;sent=true;stopClock();w.disabled=true;$('#lk').disabled=true;$('#hint').className='note';$('#hint').textContent=`Locked in. Waiting for ${S.names[1]}…`;
       await submit(r,{w:w.value.toLowerCase().replace(/[^a-z]/g,'')});const m=await waitBoth(r,endAt+4000,tk);if(!m||tk!==S.tok)return;
@@ -1289,7 +1327,7 @@ async function onlineRound(r,start){const tk=++S.tok,R=ON.rounds[r],T=S.time;S.r
   }else{
     const{word,sc}=R,c=cnt(word);tiles([...sc]);let done=false,mine=null;
     const ok=g=>{g=String(g||'').toLowerCase().replace(/[^a-z]/g,'');return g.length===9&&fits(g,c)&&(g===word||DICT.has(g))};
-    stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2><form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" placeholder="Nine-letter word" aria-label="Your answer"><button class="big" id="bz">Buzz</button></form><p class="err" id="hint">One guess each. First correct answer wins.</p>`;
+    stage.innerHTML=`<p class="kicker">${label('Conundrum')}</p><h2>Unscramble all nine letters</h2><form id="f" class="entry"><input id="w" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="9" inputmode="none" data-tk placeholder="Nine-letter word" aria-label="Your answer"><button class="big" id="bz">Buzz</button></form><p class="err" id="hint">One guess each. First correct answer wins.</p>`;
     const w=$('#w');w.focus();
     const finish=m=>{if(done||tk!==S.tok)return;done=true;stopClock();
       const rows=Object.values(m).filter(x=>ok(x.answer.g)).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));
