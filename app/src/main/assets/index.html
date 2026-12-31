@@ -407,8 +407,8 @@ body.skin-fire .sb.enter>*{animation-duration:.7s}
 body.skin-fire .res .r{animation-duration:.8s}
 body.skin-fire .board.locked .target{animation:locksoft 1.4s ease-out both}
 @keyframes locksoft{0%{filter:brightness(1.8);transform:scale(1.08)}100%{filter:none;transform:none}}
-@media(prefers-reduced-motion:reduce){#fxbg{display:none}.tile,.tile::after,.ncard,.ncard::after,.big::after,.buzz::after,.set::before,h1,.sb.enter>*,.res .r,.res .pts,.final,.final .t,.chip.bump,.chip.bump b,.clock.beat,.board.locked .target,.seg button{animation:none!important}}
-body.lowfx #fxbg{display:none}body.lowfx .set::before,body.lowfx h1{animation:none}
+@media(prefers-reduced-motion:reduce){body:not(.skin-fire) #fxbg{display:none}.tile,.tile::after,.ncard,.ncard::after,.big::after,.buzz::after,.set::before,h1,.sb.enter>*,.res .r,.res .pts,.final,.final .t,.chip.bump,.chip.bump b,.clock.beat,.board.locked .target,.seg button{animation:none!important}}
+body.lowfx:not(.skin-fire) #fxbg{display:none}body.lowfx .set::before,body.lowfx h1{animation:none}
 </style>
 </head>
 <body class="skin-sea">
@@ -1507,7 +1507,8 @@ const FX=(()=>{
   const COLS={fire:['#ffc46b','#f08a3a','#f5c87a','#fbeedd','#ff6b3d','#ffe3a3'],sea:['#7ff3e0','#ffb36b','#ff7f50','#e8fbff','#46c9c0','#ffe08a'],glass:['#ffd3e0','#7b5cff','#00c2a8','#ff6f91','#fff','#9dffcf'],classic:['#ff7a1a','#8cbcff','#fff','#ffd23f','#84ffb0','#ff5c8a']};
   function frame(now){if(!running)return;const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;const t=now/1000;
     /* the background runs at about 30 frames a second, at half resolution */
-    bgAcc+=dt;if(scene&&!RM&&!document.body.classList.contains('lowfx')&&bgAcc>=1/31){
+    if(!bg.width||Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1)size();   /* catch any missed size change */
+    bgAcc+=dt;if(scene&&(skin==='fire'||(!RM&&!document.body.classList.contains('lowfx')))&&bgAcc>=1/31){   /* the fireplace always shows in Fireside */
       if(bgAcc>.08)slow++;else if(slow>0)slow-=.25;   /* drop the detail if the phone is struggling */
       if(slow>40&&quality>.5){quality=.5;slow=0;scene.init()}else if(slow>40&&quality<=.5){slow=0;if(skin==='fire'&&BS>.5){BS=.5;size()}else if(skin!=='fire')document.body.classList.add('lowfx')}  /* the fireplace stays, just drawn at a lower resolution */
       const step=bgAcc;bgAcc=0;bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H);scene.draw(bx,t,step)}
@@ -1521,11 +1522,12 @@ const FX=(()=>{
     requestAnimationFrame(frame)}
   function go(){if(running||document.hidden)return;running=true;lastT=performance.now();requestAnimationFrame(frame)}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)running=false;else go()});
+  setInterval(go,2000);   /* make sure the drawing loop is running (some phones start the page 'hidden') */
   addEventListener('resize',()=>{clearTimeout(size.t);size.t=setTimeout(size,150)});
   const col=()=>{const c=COLS[skin]||COLS.sea;return c[Math.random()*c.length|0]};
   const centre=el=>{if(!el)return[W/2,H/3];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
   const api={
-    setSkin(k){skin=SCENES[k]?k:'fire';BS=skin==='fire'?Math.min(1,Math.max(.5,(devicePixelRatio||1)*.5)):.5;scene=SCENES[skin]();size();if(RM){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
+    setSkin(k){skin=SCENES[k]?k:'fire';BS=skin==='fire'?Math.min(1,Math.max(.5,(devicePixelRatio||1)*.5)):.5;scene=SCENES[skin]();size();if(RM&&skin!=='fire'){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
     /* glowing sparks bursting out of an element */
     sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;if(skin==='fire'){n=Math.round(n*.7);spd*=.5}for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
     /* confetti: a burst from a point, or (big) cannons from both bottom corners and a shower from the top */
