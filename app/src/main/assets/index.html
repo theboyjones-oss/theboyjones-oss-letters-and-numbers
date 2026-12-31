@@ -1461,7 +1461,7 @@ const FX=(()=>{
       let flames=[];
       return{init(){geom();build();emb=Array.from({length:Math.round(16*quality)},()=>ember(true));flames=[];
           bok=Array.from({length:Math.round(6*quality)},()=>({x:R(0,W),y:R(0,G.my),r:R(18,50),vx:R(-3,3),vy:R(-3,-1),p:R(0,7),a:R(.04,.1),img:Math.random()<.5?bokA:bokB}))},
-        draw(c,t,dt){const g=G;
+        draw(c,t,dt){return;const g=G;
           fv+=(Math.random()-.5)*dt*3;fv*=.96;fl=.8+.09*Math.sin(t*6.9)+.06*Math.sin(t*12.7+1.3)+.05*Math.sin(t*21.3+.4)+fv;
           c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(stat,0,0);c.restore();
           c.globalCompositeOperation='lighter';
