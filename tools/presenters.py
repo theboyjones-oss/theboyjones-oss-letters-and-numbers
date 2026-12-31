@@ -137,12 +137,13 @@ def svg(p):
            '</defs>',
            ]
     if not p.get('clear'): out += ['<rect width="300" height="362" fill="url(#bg)"/>','<circle cx="250" cy="330" r="160" fill="url(#warm)"/>']
-    out.append(hair_back(p))
+    out.append('<g class="hd">'+hair_back(p)+'</g>')
     # neck and shoulders
     out.append(f'<path d="M{CX-27},214 L{CX-29},296 C{CX-10},306 {CX+10},306 {CX+29},296 L{CX+27},214Z" fill="url(#neck)"/>')
     out.append(clothes(p))
     if p.get('necklace'):
         out.append(f'<path d="M{CX-30},294 C{CX-16},318 {CX+16},318 {CX+30},294" stroke="#e8c37a" stroke-width="2" fill="none"/><circle cx="{CX}" cy="316" r="4" fill="#f2d48c"/>')
+    out.append('<g class="hd">')
     # ears
     for s in (-1, 1):
         x = CX + s * (w - 2)
@@ -206,6 +207,7 @@ def svg(p):
                    f'<path d="M{CX-mw+2},{my+1} C{CX-10},{my+12} {CX+10},{my+12} {CX+mw-2},{my+1} C{CX+10},{my+4} {CX-10},{my+4} {CX-mw+2},{my+1}Z" fill="{shade(lip,.1)}"/>'
                    f'<path d="M{CX-mw-2},{my-1} q-3,1 -4,-3 M{CX+mw+2},{my-1} q3,1 4,-3" stroke="{sdd}" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>')
       out.append('</g>')
+    out.append(f'<g class="m m3"><ellipse cx="{CX}" cy="{my+3}" rx="9" ry="11" fill="#4a1616" stroke="{lip}" stroke-width="4.5"/><path d="M{CX-6},{my-4} q6,-3 12,0" stroke="#fff" stroke-width="1.4" opacity=".35" fill="none"/></g>')
     out.append(f'<path d="M{CX-5},{my+22} C{CX-2},{my+24} {CX+2},{my+24} {CX+5},{my+22}" stroke="{sdd}" stroke-width="1.4" fill="none" opacity=".3"/>')
     out.append(hair_front(p))
     # glasses
@@ -216,6 +218,7 @@ def svg(p):
             out.append(f'<rect x="{x-19}" y="{ey-13}" width="38" height="26" rx="{9 if g!="round" else 13}" fill="rgba(255,255,255,.06)" stroke="{p.get("frame","#2a1a12")}" stroke-width="3"/>')
         out.append(f'<path d="M{CX-12},{ey-4} C{CX-5},{ey-9} {CX+5},{ey-9} {CX+12},{ey-4}" stroke="{p.get("frame","#2a1a12")}" stroke-width="3" fill="none"/>'
                    f'<path d="M{CX-ex-19},{ey-6} L{CX-w+4},{ey-10} M{CX+ex+19},{ey-6} L{CX+w-4},{ey-10}" stroke="{p.get("frame","#2a1a12")}" stroke-width="3"/>')
+    out.append('</g>')
     out.append('</svg>')
     res = ''.join(out)
     if p.get('prefix'):
