@@ -396,23 +396,9 @@ body .clock.free b{font-family:'Lexend',sans-serif!important;font-weight:400!imp
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
 body.skin-fire .clock.warn #ring,body.skin-fire .clock.hot #ring,body.skin-fire .clock.grace #ring{stroke:#ffb347!important;filter:drop-shadow(0 0 6px rgba(255,170,70,.6))}
 body.skin-fire .clock.hot b{color:#ffd9a0!important}
-body.skin-fire .clock.beat{animation:none}
-body.skin-fire .set::after{animation-duration:16s;opacity:.55}
-body.skin-fire .set:has(.clock.hot)::after,body.skin-fire .set:has(.clock.grace)::after{background:conic-gradient(from var(--ang),transparent 0 60%,var(--sky) 75%,#fff 80%,var(--acc) 85%,transparent 95%);animation-duration:10s;opacity:.7}
-body.skin-fire .set:has(.clock.hot){animation:none}
-body.skin-fire .tile.pop{animation:flipsoft .9s cubic-bezier(.25,.8,.3,1) both;animation-delay:calc(var(--d,0ms) * 1.6)}
-body.skin-fire .tile.pop::after{animation-delay:calc(var(--d,0ms) * 1.6 + 600ms);animation-duration:1.2s}
 @keyframes flipsoft{0%{transform:rotateY(-90deg) translateY(-6%);opacity:0}60%{opacity:1}100%{transform:none}}
-body.skin-fire:not(.playing) .board:not(.nums) .tile:not(.empty){animation:flipsoft .9s cubic-bezier(.25,.8,.3,1) calc(var(--d,0ms) * 1.6) both,bobsoft 6s ease-in-out calc(var(--i,0) * .3s + 1.4s) infinite}
 @keyframes bobsoft{0%,100%{transform:none}50%{transform:translateY(-6%)}}
-body.skin-fire .big::after,body.skin-fire .buzz::after{animation-duration:10s}
-body.skin-fire .board.dealt .ncard{animation-duration:.8s;animation-timing-function:cubic-bezier(.25,.8,.3,1)}
-body.skin-fire .chip.bump{animation:bumpsoft 1s ease-out}
 @keyframes bumpsoft{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:none}}
-body.skin-fire .plus{animation-duration:2.2s;color:#ffc46b}
-body.skin-fire .sb.enter>*{animation-duration:.7s}
-body.skin-fire .res .r{animation-duration:.8s}
-body.skin-fire .board.locked .target{animation:locksoft 1.4s ease-out both}
 @keyframes locksoft{0%{filter:brightness(1.8);transform:scale(1.08)}100%{filter:none;transform:none}}
 @media(prefers-reduced-motion:reduce){body:not(.skin-fire) #fxbg{display:none}.tile,.tile::after,.ncard,.ncard::after,.big::after,.buzz::after,.set::before,h1,.sb.enter>*,.res .r,.res .pts,.final,.final .t,.chip.bump,.chip.bump b,.clock.beat,.board.locked .target,.seg button{animation:none!important}}
 body.lowfx:not(.skin-fire) #fxbg{display:none}body.lowfx .set::before,body.lowfx h1{animation:none}
