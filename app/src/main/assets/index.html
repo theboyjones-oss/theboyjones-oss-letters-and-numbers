@@ -264,7 +264,7 @@ body.skin-fire .buzz{box-shadow:0 6px 0 #9c4a1c,0 10px 26px rgba(240,138,58,.3)!
 body.skin-fire .entry input,body.skin-fire .names input{background:#fbeedd!important;color:#3a1d0c!important}
 body.skin-fire .cap .av.rex{background:#f5c87a!important;color:#2a1205!important}
 body.skin-fire .cap .av.nina{background:#ff9a5c!important;color:#2a1205!important}
-body.skin-fire .seg button{border-color:rgba(245,200,122,.32)!important;font-size:13.5px!important;padding:0 6px!important;letter-spacing:-.01em}
+body.skin-fire .seg button{border-color:rgba(245,200,122,.32)!important;font-size:14px;padding:0 10px!important;letter-spacing:-.01em}
 body.skin-fire .seg button[aria-pressed=true]{background:#f5c87a!important;color:#2a1205!important;border-color:#f5c87a!important}
 body.skin-fire .res .r{background:rgba(255,190,120,.07)!important}
 body.skin-fire .res .pts,body.skin-fire .closest b{color:#ffb347!important}
@@ -272,7 +272,7 @@ body.skin-fire .best,body.skin-fire .final{background:rgba(26,12,7,.5)!important
 body.skin-fire .words span,body.skin-fire .words button{background:#f5c87a!important;color:#2a1205!important;font-family:'Lexend',sans-serif!important;font-weight:700!important}
 /* a row of four choices sits on one line */
 .seg:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
-.seg:has(>button:nth-child(4):last-child) button{padding:0 4px}
+.seg:has(>button:nth-child(4):last-child) button{padding:0 8px!important}
 /* ---------- visual effects layer: living backgrounds, tile flips and sheen, glowing clock, score pops, confetti ---------- */
 #fxbg,#fxtop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #fxbg{z-index:0}#fxtop{z-index:50}
@@ -360,6 +360,13 @@ button.ncard:active{transform:scale(.93)}
 @keyframes hotglow{0%,100%{box-shadow:0 0 0 rgba(255,77,109,0),0 14px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 34px rgba(255,77,109,.45),0 14px 30px rgba(0,0,0,.35)}}
 @media(prefers-reduced-motion:reduce){.set::after,.set:has(.clock.hot){animation:none!important}}
 body.lowfx .set::after{animation:none}
+/* the tightest fit, for very short screens */
+body.t5 .stage{gap:4px!important;padding:6px 10px!important}body.t5 .sb{gap:4px!important}
+body:not(.playing).t5 .seg button{min-height:30px!important;font-size:13px}body:not(.playing).t5 .lab{font-size:12px;margin:0!important}
+body.t5 .big,body.t5 .ghost,body.t5 .buzz{min-height:36px}body.t5 .row{gap:6px}
+body.playing.t5 .clock{height:34px}body.playing.t5 .clock b{font-size:15px}body.t5 .cap{font-size:12.5px;padding-bottom:4px}
+body.t5 .res .r{padding:3px 8px}body.t5 .words button{font-size:11.5px;padding:1px 6px}body.t5 h2{font-size:16px}
+body.t5 .stats b{font-size:14px}body.t5 .li{min-height:34px}
 /* ---------- spell by tapping the tiles (so the phone keyboard doesn't cover the screen) ---------- */
 body.tk .board .tile:not(.empty){cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.tk .board .tile:not(.empty):not(.used):active{filter:brightness(1.25)}
@@ -371,7 +378,7 @@ body.t2 .tkbar .tkhint,body.t3 .tkbar .tkhint{display:none}
 /* ---------- Rex and Nina on screen, either side of the clock ---------- */
 .host{position:absolute;bottom:0;left:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .6s,filter .4s;z-index:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 body.hosts .host.fit{opacity:1}
-body.hosts .clock{height:clamp(70px,15vh,175px)}      /* a little more room on the desk for the presenters */
+body.hosts:not(.t2):not(.t3):not(.t4):not(.t5) .clock{height:clamp(70px,15vh,175px)}      /* a little more room on the desk for the presenters */
 .host svg{width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 100%}
 .host .m{display:none}.host[data-m="0"] .m0,.host[data-m="1"] .m1,.host[data-m="2"] .m2,.host[data-m="3"] .m3{display:inline}
 .host .hd{transform-box:view-box;transform-origin:150px 236px}
@@ -1353,17 +1360,27 @@ function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnlin
 
 /* single-line text that would spill out of its box gets a smaller font instead (never below 10px) */
 const FIT_SEL='.chip span,.chip b,.stats b,.li .s,.li .m,.res .who,.res .pts,.final .h,.final b,.closest b,.target,.words button,.ach button,.seg button,.big,.ghost,.buzz';
-function fitText(){for(const el of document.querySelectorAll(FIT_SEL)){if(!el.offsetParent)continue;el.style.removeProperty('font-size');el.style.removeProperty('white-space');if(el.scrollWidth<=el.clientWidth+1)continue;
-  let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>10){fs-=.5;el.style.setProperty('font-size',fs+'px','important')}
-    if(el.scrollWidth>el.clientWidth+1){el.style.removeProperty('font-size');el.style.setProperty('white-space','normal','important');el.style.overflowWrap='anywhere'}}  /* still too long: wrap onto two lines instead */
+const fitRange=document.createRange();
+function spills(el){if(el.scrollWidth>el.clientWidth+1)return true;const cs=getComputedStyle(el),room=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  fitRange.selectNodeContents(el);const r=fitRange.getBoundingClientRect(),b=el.getBoundingClientRect(),k=b.width&&el.offsetWidth?b.width/el.offsetWidth:1;  /* undo any scale animation */
+  return r.width/k>room+.5}
+function fitText(){for(const el of document.querySelectorAll(FIT_SEL)){if(!el.offsetParent)continue;el.style.removeProperty('font-size');el.style.removeProperty('white-space');if(!spills(el))continue;
+  let fs=parseFloat(getComputedStyle(el).fontSize);while(spills(el)&&fs>10){fs-=.5;el.style.setProperty('font-size',fs+'px','important')}
+    if(spills(el)){el.style.removeProperty('font-size');el.style.setProperty('white-space','normal','important');el.style.overflowWrap='anywhere'}}  /* still too long: wrap onto two lines instead */
   /* presenter captions: up to two lines, shrinking the text a little before allowing a third line */
   const ct=document.querySelector('.cap .ct');if(ct){ct.style.fontSize='';ct.style.webkitLineClamp='';let fs=parseFloat(getComputedStyle(ct).fontSize);
     while(ct.scrollHeight>ct.clientHeight+1&&fs>12){fs-=.5;ct.style.fontSize=fs+'px'}if(ct.scrollHeight>ct.clientHeight+1){ct.style.webkitLineClamp='3';
       while(ct.scrollHeight>ct.clientHeight+1&&fs>11){fs-=.5;ct.style.fontSize=fs+'px'}}}}
-const fit=()=>{const B=document.body,W=$('#stagewrap');B.classList.remove('t1','t2','t3','t4');fitText();const over=()=>W.scrollHeight-W.clientHeight>1;if(over()){B.classList.add('t1');if(over()){B.classList.add('t2');if(over()){B.classList.add('t3');fitText();if(over())B.classList.add('t4')}}}fitText();
+/* fit the lower panel on one screen: step through tighter layouts (t1..t5), then as a last resort shrink its contents a touch */
+const TIERS=['t1','t2','t3','t4','t5'];
+function escalate(){const B=document.body,W=$('#stagewrap'),over=()=>W.scrollHeight-W.clientHeight>1;let i=TIERS.findIndex(t=>!B.classList.contains(t));
+  while(over()&&i>=0&&i<TIERS.length){B.classList.add(TIERS[i]);if(i>=2)fitText();i++}
+  if(over()){let z=parseFloat(stage.style.zoom)||1;while(over()&&z>.8){z-=.02;stage.style.zoom=z}}}
+const fit=()=>{const B=document.body;B.classList.remove(...TIERS);stage.style.zoom='';fitText();escalate();fitText();
   /* a font used for the first time on this screen may still be loading: fit again once it's in */
   try{if(document.fonts.status!=='loaded'&&!fit.wait){fit.wait=1;document.fonts.ready.then(()=>{fit.wait=0;fit()})}}catch(e){}
-  clearTimeout(fit.later);fit.later=setTimeout(fitText,400)};
+  /* things slide and grow in as a screen appears, so check again once they've settled */
+  clearTimeout(fit.later);fit.later=setTimeout(()=>{fitText();escalate()},1900)};
 const fitSoon=()=>{if(fitSoon.r)return;fitSoon.r=requestAnimationFrame(()=>{fitSoon.r=0;fit()})};
 new MutationObserver(fitSoon).observe($('#stagewrap'),{childList:true,subtree:true});const fro=new ResizeObserver(fitSoon);fro.observe(document.body);
 /* fonts load a moment after the page: re-check the fit when they arrive */
@@ -1552,7 +1569,7 @@ const FX=(()=>{
   };
   size();return api})();
 FX.watch();
-window.__t={FX,FIRE,TEN,AMB,setT:v=>{tLeft=v}};  /* used by the screenshot checks */
+window.__t={FX,FIRE,TEN,AMB,setT:v=>{tLeft=v},screens:()=>({S,finale,statsScreen,nameScreen,onlineHome,setup})};  /* used by the screenshot checks */
 
 function applySkin(){const k=SKIN_BARS[S.skin]?S.skin:'fire';S.skin=k;FX.setSkin(k);document.body.className=document.body.className.replace(/\bskin-\w+/g,'').trim()+' skin-'+k;
   let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=SKIN_BARS[k][0];
