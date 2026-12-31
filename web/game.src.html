@@ -208,8 +208,8 @@ body.skin-glass .closest b{color:#ffd3e0!important}
 body.skin-glass .ghost{color:#fff}
 html:has(body.skin-sea){background:#021a2b}html:has(body.skin-glass){background:#140f2e}
 /* very small screens: each settings group becomes one swipeable row */
-body:not(.playing).t4 .seg{display:flex;overflow-x:auto;scrollbar-width:none;gap:5px}body:not(.playing).t4 .seg::-webkit-scrollbar{display:none}
-body:not(.playing).t4 .seg button{flex:none;min-height:34px}body:not(.playing).t4 .lab{margin-bottom:2px;font-size:13px}body:not(.playing).t4 .stage{gap:6px}
+body:not(.playing).t4 .seg{gap:5px}   /* options wrap rather than scroll sideways, so none are cut off */
+body:not(.playing).t4 .seg button{min-height:34px}body:not(.playing).t4 .lab{margin-bottom:2px;font-size:13px}body:not(.playing).t4 .stage{gap:6px}
 body:not(.playing).t4 .stats{grid-template-columns:repeat(3,1fr)}body:not(.playing).t4 .stats b{font-size:16px}
 /* ---------- daily, stats, friends, rankings, toasts ---------- */
 .words button{border:0;background:#fff;color:var(--tink);border-radius:6px;padding:1px 7px;font:400 13px "Archivo Black";letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
@@ -249,9 +249,9 @@ body.skin-fire button:focus-visible,body.skin-fire input:focus-visible{outline-c
 body.skin-fire .chip{background:rgba(26,12,7,.55);border:1px solid rgba(245,200,122,.35)}
 body.skin-fire .chip b{color:#ffb347}
 body.skin-fire .icon,body.skin-fire .ghost{border-color:rgba(245,200,122,.45)!important;color:#f8dcae}
-body.skin-fire .set{background:linear-gradient(rgba(62,30,15,.74),rgba(26,12,7,.86))!important;border:1px solid rgba(255,190,120,.24);box-shadow:0 0 50px rgba(255,140,50,.1),inset 0 1px 0 rgba(255,220,170,.08),0 20px 40px rgba(0,0,0,.5)!important}
+body.skin-fire .set{background:linear-gradient(rgba(62,30,15,.74),rgba(26,12,7,.86))!important;border:1px solid rgba(255,190,120,.24);box-shadow:inset 0 1px 0 rgba(255,220,170,.08),0 12px 24px rgba(0,0,0,.45)!important}
 body.skin-fire .stage{background:rgba(26,12,7,.6)!important;border:1px solid rgba(255,190,120,.17);box-shadow:inset 0 1px 0 rgba(255,220,170,.06)}
-body.skin-fire .tile,body.skin-fire .ncard,body.skin-fire .op{background:repeating-linear-gradient(97deg,rgba(130,75,30,.07) 0 2px,transparent 2px 6px,rgba(130,75,30,.05) 6px 7px,transparent 7px 11px),linear-gradient(160deg,#f8e6c0,#e6c189 58%,#cf9f5f)!important;color:#3a1d0c!important;border-radius:9px!important;box-shadow:inset 0 2px 0 rgba(255,250,235,.75),inset 0 -3px 0 rgba(120,66,26,.38),0 6px 14px rgba(20,8,2,.55)!important}
+body.skin-fire .tile,body.skin-fire .ncard,body.skin-fire .op{background:repeating-linear-gradient(97deg,rgba(130,75,30,.07) 0 2px,transparent 2px 6px,rgba(130,75,30,.05) 6px 7px,transparent 7px 11px),linear-gradient(160deg,#f8e6c0,#e6c189 58%,#cf9f5f)!important;color:#3a1d0c!important;border-radius:9px!important;box-shadow:inset 0 2px 0 rgba(255,250,235,.75),inset 0 -3px 0 rgba(120,66,26,.38),0 4px 6px rgba(20,8,2,.5)!important}
 body.skin-fire .tile.empty,body.skin-fire .ncard.empty{background:rgba(255,190,120,.07)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)!important;border:1px solid rgba(255,190,120,.16)}
 body.skin-fire .board.reveal .tile,body.skin-fire .ncard.hit,body.skin-fire .op.on{background:linear-gradient(#ffc46b,#f08a3a)!important;color:#2a1205!important}
 body.skin-fire .ncard.on{outline-color:#ff9a5c!important}
@@ -259,9 +259,9 @@ body.skin-fire #ring{stroke:#f0b552!important}
 body.skin-fire .clock svg circle:first-child{fill:#1a0c06}
 body.skin-fire .clock svg circle:nth-child(2){stroke:rgba(240,181,82,.15)!important}
 body.skin-fire .clock b{color:#fbeedd}
-body.skin-fire .target{background:linear-gradient(#24110a,#160904)!important;color:#ffb347!important;text-shadow:0 0 14px rgba(255,150,50,.65);box-shadow:inset 0 0 0 2px rgba(240,181,82,.3),0 0 28px rgba(255,150,50,.18)!important}
-body.skin-fire .big,body.skin-fire .buzz{background:linear-gradient(#ffc46b,#f08a3a)!important;color:#2a1205!important;box-shadow:0 4px 0 #9c4a1c,0 8px 22px rgba(240,138,58,.25)!important}
-body.skin-fire .buzz{box-shadow:0 6px 0 #9c4a1c,0 10px 26px rgba(240,138,58,.3)!important}
+body.skin-fire .target{background:linear-gradient(#24110a,#160904)!important;color:#ffb347!important;text-shadow:0 0 8px rgba(255,150,50,.6);box-shadow:inset 0 0 0 2px rgba(240,181,82,.3)!important}
+body.skin-fire .big,body.skin-fire .buzz{background:linear-gradient(#ffc46b,#f08a3a)!important;color:#2a1205!important;box-shadow:0 4px 0 #9c4a1c!important}
+body.skin-fire .buzz{box-shadow:0 6px 0 #9c4a1c!important}
 body.skin-fire .entry input,body.skin-fire .names input{background:#fbeedd!important;color:#3a1d0c!important}
 body.skin-fire .cap .av.rex{background:#f5c87a!important;color:#2a1205!important}
 body.skin-fire .cap .av.nina{background:#ff9a5c!important;color:#2a1205!important}
@@ -274,6 +274,7 @@ body.skin-fire .words span,body.skin-fire .words button{background:#f5c87a!impor
 /* a row of four choices sits on one line */
 .seg:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg:has(>button:nth-child(4):last-child) button{padding:0 8px!important}
+@media(max-width:340px){body.t4 .seg:has(>button:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}   /* very narrow phones: four choices as two rows of two */
 /* ---------- visual effects layer: living backgrounds, tile flips and sheen, glowing clock, score pops, confetti ---------- */
 #fxbg,#fxtop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #fxbg{z-index:0}#fxtop{z-index:50}
@@ -388,8 +389,8 @@ body.hosts:not(.t2):not(.t3):not(.t4):not(.t5) .clock{height:clamp(70px,15vh,175
 .set>.board,.set>.clock{position:relative;z-index:1}
 /* Fireside: the lower panel fades to clear so the fireplace shows through wherever there's room */
 body.skin-fire .stage{background:linear-gradient(rgba(26,12,7,.72) 0,rgba(26,12,7,.62) 38%,rgba(26,12,7,.12) 78%,rgba(26,12,7,.04) 100%)!important;border-color:rgba(255,190,120,.14)!important;box-shadow:none!important}
-body.skin-fire .ghost,body.skin-fire .seg button:not([aria-pressed=true]),body.skin-fire .icon{background:rgba(26,12,7,.62)!important;backdrop-filter:blur(2px)}
-body.skin-fire .stage .note,body.skin-fire .stage p{text-shadow:0 1px 6px rgba(10,4,2,.9)}
+body.skin-fire .ghost,body.skin-fire .seg button:not([aria-pressed=true]),body.skin-fire .icon{background:rgba(26,12,7,.62)!important}
+body.skin-fire .stage .note,body.skin-fire .stage p{text-shadow:0 1px 2px rgba(10,4,2,.9)}
 body.skin-fire::after{background:radial-gradient(130% 95% at 50% 40%,transparent 55%,rgba(8,3,1,.55) 100%)}
 /* Fireside is calm: no red alarms, no heartbeat pulse, slower and softer movement */
 body .clock.free b{font-family:'Lexend',sans-serif!important;font-weight:400!important;font-size:1.9em!important;line-height:1;transform:translateY(-.04em)}
