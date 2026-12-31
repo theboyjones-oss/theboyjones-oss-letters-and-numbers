@@ -1400,7 +1400,7 @@ const FX=(()=>{
   /* a soft vertical glow strip, drawn once and stretched for light rays and aurora curtains */
   const strip=(cols)=>{const c=document.createElement('canvas');c.width=1;c.height=128;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);cols.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,1,128);return c};
   const SCENES={
-    fire(){/* a real fireplace at the bottom of the screen: stone surround, wooden mantel with candles and a glass of wine, logs, moving flames */
+    fireX(){/* a real fireplace at the bottom of the screen: stone surround, wooden mantel with candles and a glass of wine, logs, moving flames */
       let G=null,stat=null,emb=[],bok=[],fl=1,fv=0,acc=0;
       const spr=(r,g,b,mid=.35)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.5,`rgba(${r},${g},${b},${mid})`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c};
       const FL=[spr(255,248,215,.5),spr(255,206,96,.45),spr(255,140,40,.38),spr(210,62,18,.3)],dot=spr(255,190,110),bokA=spr(255,170,80),bokB=spr(255,120,50);
@@ -1544,7 +1544,7 @@ const FX=(()=>{
   const col=()=>{const c=COLS[skin]||COLS.sea;return c[Math.random()*c.length|0]};
   const centre=el=>{if(!el)return[W/2,H/3];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
   const api={
-    setSkin(k){skin=SCENES[k]?k:'fire';BS=skin==='fire'?Math.min(1,Math.max(.5,(devicePixelRatio||1)*.5)):.5;scene=SCENES[skin]();size();if(RM&&skin!=='fire'){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
+    setSkin(k){if(k==='fire')k='sea';skin=SCENES[k]?k:'fire';BS=skin==='fire'?Math.min(1,Math.max(.5,(devicePixelRatio||1)*.5)):.5;scene=SCENES[skin]();size();if(RM&&skin!=='fire'){bx.setTransform(BS,0,0,BS,0,0);bx.clearRect(0,0,W,H)}go()},
     /* glowing sparks bursting out of an element */
     sparks(el,n=18,spd=220){const[x,y]=centre(el);if(RM)return;if(skin==='fire'){n=Math.round(n*.7);spd*=.5}for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.35,1)*spd;parts.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:260,drag:2.2,rot:0,vr:0,s:R(1.5,3.2),col:col(),life:R(.5,1),fade:.4})}go()},
     /* confetti: a burst from a point, or (big) cannons from both bottom corners and a shower from the top */
