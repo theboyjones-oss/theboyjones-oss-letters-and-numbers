@@ -32,6 +32,8 @@ jobs:
           script: |
             adb install -r app/build/outputs/apk/release/app-release.apk
             adb logcat -c
+            nohup sh -c 'adb logcat -v brief > live.txt 2>&1' >/dev/null 2>&1 &
+            nohup sh -c 'for i in $(seq 1 40); do free -m | sed -n 2p >> mem.txt; sleep 1; done' >/dev/null 2>&1 &
             adb shell am start -n com.theboyjones.lettersnumbers/.MainActivity --es autotest fitlog
             sleep 25
             adb exec-out screencap -p > screen.png
@@ -41,6 +43,12 @@ jobs:
             adb logcat -d > logcat.txt
             echo "===== CRASHES =====" ; grep -E "FATAL EXCEPTION|E AndroidRuntime" logcat.txt | head -20 || true
             echo "===== WEBVIEW CONSOLE =====" ; grep -iE "chromium.*(console|Uncaught)|\\[fit\\]" logcat.txt | tail -15 || true
+      - name: What happened (live log and memory)
+        if: always()
+        run: |
+          echo "===== HOST MEMORY (used/free each second) =====" ; cat mem.txt 2>/dev/null | tail -40 || true
+          echo "===== KERNEL =====" ; sudo dmesg 2>/dev/null | grep -iE "oom|killed|qemu|emulator" | tail -15 || true
+          echo "===== LAST LOG LINES =====" ; tail -80 live.txt 2>/dev/null || true
       - name: Print small screenshots into the log
         if: always()
         run: |
