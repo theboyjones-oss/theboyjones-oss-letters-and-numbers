@@ -1362,11 +1362,15 @@ function onlineNext(r){clearTimeout(ON.auto);if(r+1>=ON.rounds.length){stopOnlin
 /* single-line text that would spill out of its box gets a smaller font instead (never below 10px) */
 const FIT_SEL='.chip span,.chip b,.stats b,.li .s,.li .m,.res .who,.res .pts,.final .h,.final b,.closest b,.target,.words button,.ach button,.seg button,.big,.ghost,.buzz';
 const fitRange=document.createRange();
-function spills(el){if(el.scrollWidth>el.clientWidth+1)return true;const cs=getComputedStyle(el),room=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+/* how much too wide the text is (1 = just fits); >1 means it spills into the padding or past the edge */
+function overBy(el){const cs=getComputedStyle(el),room=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   fitRange.selectNodeContents(el);const r=fitRange.getBoundingClientRect(),b=el.getBoundingClientRect(),k=b.width&&el.offsetWidth?b.width/el.offsetWidth:1;  /* undo any scale animation */
-  return r.width/k>room+.5}
-function fitText(){for(const el of document.querySelectorAll(FIT_SEL)){if(!el.offsetParent)continue;el.style.removeProperty('font-size');el.style.removeProperty('white-space');if(!spills(el))continue;
-  let fs=parseFloat(getComputedStyle(el).fontSize);while(spills(el)&&fs>10){fs-=.5;el.style.setProperty('font-size',fs+'px','important')}
+  const w=r.width/k;return Math.max(el.scrollWidth>el.clientWidth+1?(el.scrollWidth/Math.max(1,el.clientWidth)):0,room>0?(w+.5)/room:9)}
+const spills=el=>overBy(el)>1;
+function fitText(){for(const el of document.querySelectorAll(FIT_SEL)){if(!el.offsetParent)continue;el.style.removeProperty('font-size');el.style.removeProperty('white-space');const o=overBy(el);if(o<=1)continue;
+  /* jump straight to about the right size, then fine-tune (measuring the page is slow, so only a step or two) */
+  let fs=parseFloat(getComputedStyle(el).fontSize)||14;fs=Math.max(10,Math.floor(fs/o*2)/2);el.style.setProperty('font-size',fs+'px','important');
+  for(let n=0;n<4&&spills(el)&&fs>10;n++){fs-=.5;el.style.setProperty('font-size',fs+'px','important')}
     if(spills(el)){el.style.removeProperty('font-size');el.style.setProperty('white-space','normal','important');el.style.overflowWrap='anywhere'}}  /* still too long: wrap onto two lines instead */
   /* presenter captions: up to two lines, shrinking the text a little before allowing a third line */
   const ct=document.querySelector('.cap .ct');if(ct){ct.style.fontSize='';ct.style.webkitLineClamp='';let fs=parseFloat(getComputedStyle(ct).fontSize);
